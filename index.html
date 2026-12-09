@@ -251,14 +251,14 @@
           <!-- 4. Harrison Presidential Bridge -->
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">Presidents William Henry &amp; Benjamin Harrison</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--error)] text-[var(--error)] font-medium">Possible &mdash; Needs Verification</span>
+              <span class="text-xs font-semibold">Presidents William Henry &amp; Benjamin Harrison (Charles City Co., VA)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--error)] text-[var(--error)] font-medium">Possible &mdash; New Paths Found</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Your paternal grandmother <strong class="text-[var(--foreground)]">Dorothy Jean Harrison (1930&ndash;2011)</strong> was daughter of <strong class="text-[var(--foreground)]">Thomas Ivey Harrison</strong> of Sandersville, Washington Co., GA. The 1890 Washington Co. index confirms <strong class="text-[var(--foreground)]">Ivey W. Harrison</strong> (Book 5, p. 64). Because Benjamin Harrison V's presidential line moved to OH/IN, a Georgia connection would be a <strong class="text-[var(--foreground)]">collateral Virginia Berkeley Plantation branch</strong> migrating through NC into central Georgia post-1784.
+              <strong class="text-[var(--foreground)]">Thomas Ivey "T. I." Harrison</strong> built the 8-acre Sandersville estate at 730 W Church St (1940) and co-operated Sandersville's turf runway (1940&ndash;1960). The handwritten <strong class="text-[var(--foreground)]">1890 Washington Co. Census (1350 Militia Dist., Book 5, p. 64)</strong> reveals <strong class="text-[var(--foreground)]">Augustus M. Harrison (27)</strong>, <strong class="text-[var(--foreground)]">Elizabeth T. (25)</strong>, <strong class="text-[var(--foreground)]">Ivey W. (5)</strong>, and <strong class="text-[var(--foreground)]">Veetta (3)</strong>, next to <strong class="text-[var(--foreground)]">Nolan D. Harrison (22)</strong> and <strong class="text-[var(--foreground)]">Thomas J. Ivey (p. 62)</strong>. Collateral Sandersville cousin <strong class="text-[var(--foreground)]">Harvey G. Harrison, Sr.</strong> also named a descendant <strong class="text-[var(--foreground)]">Thomas Ivey "Sonny" Harrison, II</strong>. Among early Washington Co. patriarchs, <strong class="text-[var(--foreground)]">Capt. Benjamin Harrison (1755&ndash;1811)</strong> traces back to <strong class="text-[var(--foreground)]">Charles City County, VA</strong>&mdash;the exact county of Berkeley Plantation.
             </p>
             <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Unlock:</strong> 1900&ndash;1940 Washington Co. Federal Censuses + Brownwood Cemetery records.
+              <strong>Unlock:</strong> 1900&ndash;1940 Washington Co. Censuses linking T. I. Harrison &amp; Harvey G. Harrison, Sr. to Augustus M. Harrison (1890) and one of the 3 founding Washington Co. lines (Capt. Benjamin, Joseph Washington, or Rev. John Emmett/Green B. Harrison).
             </div>
           </div>
 
@@ -350,19 +350,20 @@
     };
 
     const PEOPLE = [
-      { id: '1', ahn: 1, gen: 1, branch: 'anchor', name: 'John Lamar King III', dates: 'b. Jun 10, 1995', location: 'Atlanta, GA', occupation: 'Subject Anchor', status: 'Confirmed', tag: 'Anchor', sources: ['User record', 'Dorothy Jean Harrison King 2011 obituary'], notes: 'Sibling listed in 2011 grandmother obituary: Augusta Ashcraft King.', parents: ['2', '3'] },
+      { id: '1', ahn: 1, gen: 1, branch: 'anchor', name: 'John Lamar King III', dates: 'b. Jun 10, 1995', location: 'Atlanta, GA', occupation: 'Subject Anchor', status: 'Confirmed', tag: 'Anchor', sources: ['User record', 'Dorothy Jean Harrison King 2011 obituary'], notes: 'Sister: Augusta Ashcraft King (Gen 1).', parents: ['2', '3'] },
+      { id: '1b', ahn: '1b', gen: 1, branch: 'anchor', name: 'Augusta Ashcraft King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Sister of John Lamar King III', status: 'Confirmed', tag: 'Sister', sources: ['User record', 'Dorothy Jean Harrison King 2011 obituary'], notes: 'Daughter of John Lamar King Jr. and Rebecca "Becky" McGinnis King; named after maternal Ashcraft lineage.', parents: ['2', '3'] },
 
       // Paternal King
-      { id: '2', ahn: 2, gen: 2, branch: 'king', name: 'John Lamar King Jr.', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married Rebecca "Becky" McGinnis', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obituary'], notes: 'Sister: Ivey Harrison King (resided in Switzerland).', parents: ['4', '5'] },
+      { id: '2', ahn: 2, gen: 2, branch: 'king', name: 'John Lamar King Jr.', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married Rebecca "Becky" McGinnis', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obituary'], notes: 'Sister: Ivey Harrison King (resided in Switzerland). Children: John Lamar King III & Augusta Ashcraft King.', parents: ['4', '5'] },
       { id: '4', ahn: 4, gen: 3, branch: 'king', name: 'Dr. John Lamar King (Sr.)', dates: 'c. 1920s – bef. 2013', location: 'Crawford → Griffin, GA', occupation: 'Physician', status: 'Confirmed', sources: ['Dr. W. R. King Jr. 2013 obit', 'Dorothy King 2011 obit'], notes: 'One of three physician brothers with Dr. William Russell King Jr. (1917–2013) and Dr. Harry Crawford King.', parents: ['8', '9'] },
       { id: '8', ahn: 8, gen: 4, branch: 'king', name: 'William Russell King, Sr.', dates: 'c. 1880s–1890s', location: 'Crawford, Oglethorpe Co., GA', occupation: 'Father of 3 physicians', status: 'Confirmed', sources: ['Dr. W. R. King Jr. 2013 obit'], notes: 'Next step: 1910–1940 Oglethorpe Co. Federal Censuses.', parents: [] },
       { id: '9', ahn: 9, gen: 4, branch: 'king', name: 'Emilee (Emily) Crawford', dates: 'TBD', location: 'Crawford, Oglethorpe Co., GA', occupation: 'Wife of William Russell King Sr.', status: 'Confirmed', tag: 'Crawford Lead', sources: ['Dr. W. R. King Jr. 2013 obit'], notes: 'Possible connection to U.S. Sen. & Treasury Sec. William H. Crawford (1772–1834), namesake of Crawford, GA.', parents: [] },
 
       // Paternal Harrison
-      { id: '5', ahn: 5, gen: 3, branch: 'harrison', name: 'Dorothy Jean Harrison King', dates: '1930 – 2011', location: 'Sandersville → Griffin, GA', occupation: 'First Baptist Church of Griffin; buried Sandersville', status: 'Confirmed', sources: ['Conner-Westbury Funeral Home obit (Feb 2011)'], notes: 'b. Jan 30, 1930 in Sandersville, GA; d. Feb 26, 2011 in Griffin, GA.', parents: ['10', '11'] },
-      { id: '10', ahn: 10, gen: 4, branch: 'harrison', name: 'Thomas Ivey Harrison', dates: 'est. 1890s–1905 – bef. 2011', location: 'Sandersville, Washington Co., GA', occupation: 'Sandersville resident', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obit'], notes: 'Key anchor for the Washington Co. Harrison/Ivey bridge.', parents: ['20'] },
-      { id: '20', ahn: 20, gen: 5, branch: 'harrison', name: 'Harrison / Ivey Bridge (VA Presidential Lead)', dates: '19th Century (Gap)', location: 'Washington Co., GA ↔ Charles City Co., VA', occupation: 'Research Gap (1890 Index: Ivey W. Harrison)', status: 'Needs Verification', tag: 'Presidential Lead', sources: ['1890 Washington Co. Index Book 5, p. 64 (Ivey W. Harrison)'], notes: 'Washington Co. courthouse fires (1855, 1864) destroyed early deeds/wills. Pull 1900–1940 censuses & Brownwood Cemetery records to test collateral link to Berkeley Plantation Harrisons.', parents: [] },
-      { id: '11', ahn: 11, gen: 4, branch: 'harrison', name: 'Eugenia Patrick Harrison', dates: 'TBD – bef. 2011', location: 'Sandersville, Washington Co., GA', occupation: 'Wife of Thomas Ivey Harrison', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obit'], notes: 'Needs 1930 & 1940 Washington Co. Census lookup.', parents: [] },
+      { id: '5', ahn: 5, gen: 3, branch: 'harrison', name: 'Dorothy Jean Harrison King', dates: '1930 – 2011', location: 'Sandersville → Griffin, GA', occupation: 'First Baptist Church of Griffin; buried Sandersville', status: 'Confirmed', sources: ['Conner-Westbury Funeral Home obit (Feb 2011)'], notes: 'b. Jan 30, 1930 in Sandersville, GA; d. Feb 26, 2011 in Griffin, GA. Surviving cousin: Beverly Langston Stacy (Atlanta).', parents: ['10', '11'] },
+      { id: '10', ahn: 10, gen: 4, branch: 'harrison', name: 'Thomas Ivey "T. I." Harrison', dates: 'est. 1890s–1905 – bef. 2011', location: '730 W Church St, Sandersville, GA', occupation: 'Sandersville estate owner & aviation pioneer (1940–1960 turf runway)', status: 'Confirmed', tag: 'Aviation / Estate', sources: ['Dorothy King 2011 obit', 'Washington Co. Airport Authority', 'Zillow historic listing (730 W Church St, built 1940)'], notes: 'Built the 8-acre T. I. Harrison estate on W Church St (1940) and operated Sandersville\'s turf runway with Bud Barron (1940–1960). Collateral Sandersville cousin Harvey G. Harrison, Sr. (father of Rev. George "Tom" Harrison, 1928–2024) has a descendant named Thomas Ivey "Sonny" Harrison, II.', parents: ['20'] },
+      { id: '20', ahn: 20, gen: 5, branch: 'harrison', name: 'Washington Co. Harrison / Ivey Bridge', dates: '1790 – 1890 (3 Patriarch Lines)', location: '1350 Militia Dist., Washington Co., GA ↔ Charles City Co., VA', occupation: '1890 Household: Augustus M. (27), Elizabeth T. (25), Ivey W. (5), Veetta (3)', status: 'Needs Verification', tag: '1890 Anchor', sources: ['1890 Washington Co. Census Book 5, p. 64 & 65 (Brantley Assoc.)', 'FamilySearch / WikiTree Washington Co. Patriarchs'], notes: '1890 Census p. 64 (1350 Militia Dist.) shows Augustus M. Harrison (27), Elizabeth T. (25), Ivey W. (5), Veetta (3); adjacent p. 65: Nolan D. (22) & Minnie L. (20); nearby p. 62: Thomas J. Ivey. Three founding Washington Co. lines to test: (1) Capt. Benjamin Harrison (1755–1811, roots in Charles City Co., VA — same county as Berkeley Plantation); (2) Joseph Washington Harrison (1783–1857, Warthen); (3) Rev. John Emmett Harrison & Green B. Harrison (founder of Harrison, GA).', parents: [] },
+      { id: '11', ahn: 11, gen: 4, branch: 'harrison', name: 'Eugenia Patrick Harrison', dates: 'TBD – bef. 2011', location: 'Sandersville, GA (Patrick/Wynne AL link)', occupation: 'Wife of Thomas Ivey Harrison', status: 'Confirmed', tag: 'Patrick/Wynne Lead', sources: ['Dorothy King 2011 obit', 'Beverly Langston Stacy 2016 obit (Dignity Memorial)'], notes: 'FAN-club breakthrough: Dorothy\'s cousin Beverly Langston Stacy (1939–2016) was the only child of Mary Wynne Patrick Langston & Thomas Robert Langston (Montgomery, AL) — making Mary Wynne Patrick likely Eugenia\'s sister or first cousin.', parents: [] },
 
       // Maternal McGinnis / Seitzinger / Ashcroft
       { id: '3', ahn: 3, gen: 2, branch: 'mcginnis', name: 'Rebecca "Becky" McGinnis King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married John Lamar King Jr.', status: 'Confirmed', sources: ['Claude McGinnis III 2022 obit', 'Jean Lincoln 2025 obit'], notes: 'Siblings: Kim, Bill, Cary (Lemelin).', parents: ['6', '7'] },
@@ -423,9 +424,10 @@
     ];
 
     const CHECKLIST_ITEMS = [
-      { id: 'c1', branch: 'Harrison (Priority 1)', text: 'Pull 1930 & 1940 Federal Censuses for Thomas Ivey Harrison & Eugenia Patrick in Sandersville, Washington Co., GA (ED 150-8 to 150-13).' },
-      { id: 'c2', branch: 'Harrison (Priority 1)', text: 'Check Brownwood Cemetery (Sandersville, GA) & Washington County Historical Society files for Thomas Ivey Harrison\'s parents (link to 1890 Ivey W. Harrison).' },
-      { id: 'c3', branch: 'Harrison (Priority 1)', text: 'Ask John Lamar King Jr. or Ivey Harrison King for any family Bible, Sandersville DAR/SAR certificate, or handwritten lineage chart.' },
+      { id: 'c1', branch: 'Harrison (Priority 1)', text: 'Pull 1900–1940 Washington Co. Censuses (Sandersville / 1350 Militia Dist.) to link Thomas Ivey "T. I." Harrison & Harvey G. Harrison, Sr. to 1890 household Augustus M. Harrison (27), Elizabeth T. (25), Ivey W. (5), Veetta (3), & Nolan D. (22).' },
+      { id: 'c2', branch: 'Harrison (Priority 1)', text: 'Test which of the 3 founding Washington Co. lines Augustus M. Harrison descends from: Capt. Benjamin Harrison (1755–1811, Charles City Co., VA), Joseph Washington Harrison (1783–1857, Warthen), or Rev. John Emmett / Green B. Harrison.' },
+      { id: 'c2b', branch: 'Patrick / Wynne (Priority 1)', text: 'Pull 1910–1930 Georgia/Alabama censuses for Mary Wynne Patrick Langston (Montgomery, AL; mother of cousin Beverly Langston Stacy) & Eugenia Patrick to confirm Eugenia\'s parents.' },
+      { id: 'c3', branch: 'Harrison (Priority 1)', text: 'Ask John Lamar King Jr., Augusta Ashcraft King, or Ivey Harrison King for any Sandersville family Bible, Brownwood Cemetery plot info, or DAR/SAR papers.' },
       { id: 'c5', branch: 'King / Crawford (Priority 2)', text: 'Pull 1910–1940 Oglethorpe Co., GA Federal Censuses for William Russell King Sr. & Emilee Crawford to test link to William H. Crawford.' },
       { id: 'c6', branch: 'McGinnis (Priority 3)', text: 'Verify Claude Augustus McGinnis Sr.\'s marriage record(s) (Mamie Seitzinger vs. Mary Bennett) and test Forsyth Co. kinship to James McGinnis (McGinnis Ferry).' },
       { id: 'c7', branch: 'Martin / Kimball (Priority 4)', text: 'Pull 1940 & 1950 Boston Federal Censuses and MA Vital Records for William Curry Martin, Alice Kimball Martin, and Jean Cutler Martin (b. 1935).' },
@@ -474,6 +476,18 @@
       }
 
       assign('1');
+      // Place Gen 1 sibling(s) cleanly stacked with John Lamar King III
+      const gen1Siblings = PEOPLE.filter(p => p.gen === 1 && p.id !== '1');
+      if (gen1Siblings.length > 0 && positions['1']) {
+        const centerY = positions['1'].y;
+        const step = NODE_H + ROW_GAP;
+        const groupCount = 1 + gen1Siblings.length;
+        const startY = centerY - ((groupCount - 1) * step) / 2;
+        positions['1'].y = startY;
+        gen1Siblings.forEach((sib, idx) => {
+          positions[sib.id] = { x: positions['1'].x, y: startY + (idx + 1) * step };
+        });
+      }
       const maxGen = Math.max(...PEOPLE.map(p => p.gen));
       totalW = PAD_X * 2 + maxGen * (NODE_W + COL_GAP);
       totalH = leafY + PAD_Y;
@@ -481,21 +495,25 @@
 
     function getLineageSet(targetId) {
       const set = new Set([targetId]);
-      // Walk down to subject (descendants)
-      let curr = targetId;
-      for (let i = 0; i < 20; i++) {
-        const child = PEOPLE.find(p => (p.parents || []).includes(curr));
-        if (!child) break;
-        set.add(child.id);
-        curr = child.id;
+      // Walk down to all descendants
+      function addDescendants(id) {
+        PEOPLE.filter(p => (p.parents || []).includes(id)).forEach(child => {
+          if (!set.has(child.id)) {
+            set.add(child.id);
+            addDescendants(child.id);
+          }
+        });
       }
+      addDescendants(targetId);
       // Walk up to all ancestors
       function addAncestors(id) {
         const p = peopleMap[id];
         if (!p) return;
         (p.parents || []).forEach(pid => {
-          set.add(pid);
-          addAncestors(pid);
+          if (!set.has(pid)) {
+            set.add(pid);
+            addAncestors(pid);
+          }
         });
       }
       addAncestors(targetId);
@@ -597,7 +615,7 @@
         });
       });
 
-      document.getElementById('tree-stats').textContent = `${PEOPLE.length} ancestors`;
+      document.getElementById('tree-stats').textContent = `${PEOPLE.length} people`;
     }
 
     function focusOnNode(id, targetScale = 0.95) {
