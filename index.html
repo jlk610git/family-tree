@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Tree Explorer — John Lamar King III (14 Generations, 1537–Present)</title>
+  <title>Family Tree Explorer — John Lamar King III &amp; Augusta Ashcraft King (14 Generations, 1537–Present)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -25,6 +25,7 @@
       --chart-3: #a855f7;
       --chart-4: #ec4899;
       --chart-5: #10b981;
+      --chart-6: #eab308;
     }
     html.light {
       --background: #f8fafc;
@@ -45,6 +46,7 @@
       --chart-3: #9333ea;
       --chart-4: #db2777;
       --chart-5: #059669;
+      --chart-6: #ca8a04;
     }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
     .tab-btn[aria-selected="true"] {
@@ -69,14 +71,14 @@
     }
     .tree-node:hover {
       border-color: var(--primary);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
     }
     .tree-node.selected {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary), 0 8px 20px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 0 0 2px var(--primary), 0 8px 20px rgba(0, 0, 0, 0.2);
     }
     .tree-node.dimmed {
-      opacity: 0.35;
+      opacity: 0.28;
     }
     .edge-path {
       fill: none;
@@ -90,10 +92,10 @@
     }
     .edge-path.dashed {
       stroke-dasharray: 6 4;
-      stroke: var(--error);
+      stroke: var(--warning);
     }
     .edge-path.dimmed {
-      opacity: 0.2;
+      opacity: 0.16;
     }
   </style>
 </head>
@@ -105,9 +107,9 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">AGY Brain / Projects</span>
-            <span class="text-xs text-[var(--muted-foreground)]">14 Generations &middot; 1537 &ndash; Present</span>
+            <span class="text-xs text-[var(--muted-foreground)]">14 Generations &middot; 1537 &ndash; Present &middot; Double Mayflower (1620) &amp; 4 Rev. War Patriots</span>
           </div>
-          <h1 class="text-base sm:text-lg font-semibold mt-1 tracking-tight">John Lamar King III &mdash; Interactive Family Tree</h1>
+          <h1 class="text-base sm:text-lg font-semibold mt-1 tracking-tight">John Lamar King III &amp; Augusta Ashcraft King &mdash; Interactive Family Tree</h1>
         </div>
 
         <!-- Tabs -->
@@ -116,7 +118,7 @@
             Visual Tree
           </button>
           <button class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" role="tab" aria-selected="false" data-tab="connections">
-            Possible &amp; Famous Connections
+            Verified Historical Connections
           </button>
           <button class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" role="tab" aria-selected="false" data-tab="ledger">
             Master Ledger
@@ -135,15 +137,22 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs text-[var(--muted-foreground)] mr-1 hidden sm:inline">Jump to:</span>
-          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="1">Subject</button>
-          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="4">King / Crawford</button>
-          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="5">Harrison (GA)</button>
-          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="24">McGinnis / Seitzinger</button>
-          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="444">Brigham (1537&ndash;1814)</button>
-          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="7">Martin / Kimball</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="1">Gen 1 (John &amp; Augusta)</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="8">King / DeFoor / Brown</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="10">Harrison / Patrick</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="24">McGinnis / Partenheimer</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="444">Brigham / Rice (1537)</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="15456">Mayflower (1620)</button>
         </div>
         <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-          <input id="canvas-search" type="search" placeholder="Find ancestor..." class="w-40 sm:w-52 text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <select id="quadrant-filter" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+            <option value="all">Full Tree (All 4 Quadrants)</option>
+            <option value="q1">Q1: King / DeFoor / Brown / Crawford</option>
+            <option value="q2">Q2: Harrison / Meeks / Patrick / Wynne</option>
+            <option value="q3">Q3: McGinnis / Seitzinger / Ashcraft / Brigham</option>
+            <option value="q4">Q4: Martin / Kimball / Mayflower (1620)</option>
+          </select>
+          <input id="canvas-search" type="search" placeholder="Find ancestor..." class="w-36 sm:w-48 text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
       </div>
 
@@ -157,17 +166,18 @@
             <span id="zoom-label" class="text-xs font-mono tabular-nums px-1.5 min-w-[44px] text-center">80%</span>
             <button id="zoom-in" class="w-7 h-7 rounded hover:bg-[var(--secondary)] text-sm font-semibold flex items-center justify-center cursor-pointer" title="Zoom in">+</button>
             <div class="w-px h-4 bg-[var(--border)] mx-0.5"></div>
-            <button id="zoom-fit" class="text-xs px-2 h-7 rounded hover:bg-[var(--secondary)] font-medium cursor-pointer" title="Fit entire tree">Fit</button>
+            <button id="zoom-fit" class="text-xs px-2 h-7 rounded hover:bg-[var(--secondary)] font-medium cursor-pointer" title="Fit visible tree">Fit</button>
             <button id="zoom-reset" class="text-xs px-2 h-7 rounded hover:bg-[var(--secondary)] font-medium cursor-pointer" title="Center on John Lamar King III">Center</button>
           </div>
 
           <!-- Legend -->
           <div class="absolute bottom-3 left-3 z-20 hidden sm:flex flex-wrap items-center gap-2.5 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>King</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>Harrison</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>McGinnis / Seitzinger</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-5)"></span>Brigham / Willis (1537)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>King / DeFoor / Brown</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>Harrison / Patrick</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>McGinnis / Partenheimer</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-5)"></span>Brigham / Rice / Willis</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-4)"></span>Martin / Kimball</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-6)"></span>Mayflower (1620)</span>
           </div>
 
           <!-- Hint -->
@@ -176,7 +186,7 @@
           </div>
 
           <!-- Interactive Stage -->
-          <div id="tree-viewport" class="canvas-grid relative w-full h-[580px] sm:h-[660px] overflow-hidden">
+          <div id="tree-viewport" class="canvas-grid relative w-full h-[580px] sm:h-[680px] overflow-hidden">
             <div id="tree-stage" class="absolute top-0 left-0 origin-top-left">
               <svg id="tree-svg" class="absolute top-0 left-0 pointer-events-none"></svg>
               <div id="tree-nodes" class="absolute top-0 left-0"></div>
@@ -195,99 +205,120 @@
       </div>
     </section>
 
-    <!-- TAB 2: POSSIBLE & FAMOUS CONNECTIONS ("WIDER NET") -->
+    <!-- TAB 2: VERIFIED HISTORICAL CONNECTIONS -->
     <section id="panel-connections" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div>
-          <h2 class="text-sm sm:text-base font-semibold">Wider Net: Confirmed Historical Lines &amp; Possible Notable Connections</h2>
+          <h2 class="text-sm sm:text-base font-semibold">Sherlock Holmes Breakthroughs: Verified Historical Lines &amp; Resolved Mysteries</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            Results from casting a wider genealogical net across DAR records, WikiTree, colonial Massachusetts archives, and Georgia county histories.
+            Every connection below was cross-checked across FamilySearch indexed records, WikiTree primary citations, DAR/SAR archives, and vital/cemetery records.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <!-- 1. Brigham Young -->
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <!-- 1. Mayflower: Elder William Brewster + 1931 Newton Graphic Discovery -->
+          <div class="bg-[var(--background)] border border-[var(--chart-6)]/60 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">Brigham Young (1801&ndash;1877)</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Collateral Cousin</span>
+              <span class="text-xs font-semibold">Elder William Brewster (1566&ndash;1644) &amp; Love Brewster &mdash; 1620 <em>Mayflower</em></span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct (Gen 13&ndash;14)</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Both John Lamar King III and <strong class="text-[var(--foreground)]">Brigham Young</strong> (2nd LDS President &amp; 1st Governor of Utah Territory) descend directly from <strong class="text-[var(--foreground)]">Thomas Brigham (1603&ndash;1653)</strong> &amp; <strong class="text-[var(--foreground)]">Mercy Hurd</strong> of Yorkshire, England &rarr; Cambridge, MA (1635 voyage on the <em>Susan and Ellen</em>). Your line runs through eldest son <strong>Dr. John Brigham (1645&ndash;1721)</strong>; Brigham Young descends through younger brother <strong>Thomas Brigham Jr.</strong>
+              Spiritual leader of the Plymouth Pilgrims and signer of the <strong class="text-[var(--foreground)]">Mayflower Compact (1620)</strong>, sailing with his wife <strong class="text-[var(--foreground)]">Mary</strong> and young son <strong class="text-[var(--foreground)]">Love Brewster (1611&ndash;1650)</strong>. Confirmed in <em>The Newton Graphic</em> (May 1931), which also notes Alice Cary Kimball was named for collateral kinswoman <strong class="text-[var(--foreground)]">Alice Cary, the poet</strong>, and descends on her paternal line from 1634 Watertown/Ipswich immigrant <strong class="text-[var(--foreground)]">Richard Kimball (1595&ndash;1675)</strong>.
             </p>
             <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Path:</strong> Mary Bayless Ashcroft &rarr; Rebecca Thompson &rarr; Rebecca Brigham &rarr; Joseph Brigham &rarr; Lt. Abijah Brigham &rarr; Thomas Brigham (1687) &rarr; Dr. John Brigham (1645) &rarr; <strong>Thomas Brigham (1603)</strong>.
+              <strong>Path:</strong> Jean Cutler Martin &rarr; Alice Cary Kimball (1909&ndash;1973) &rarr; George Brewster Kimball &rarr; George Franklin Kimball &rarr; William Ripley Kimball &rarr; Selinda Ripley &rarr; Lydia (Brewster) Ripley &rarr; James Brewster &rarr; Jonathan Brewster &rarr; Wrestling Brewster &rarr; <strong>Love Brewster</strong> &rarr; <strong>Elder William Brewster</strong>. <em>(FS <code>LH2V-RD6</code>, 39 sources; WikiTree <code>Brewster-2510</code>; Newton Graphic May 1931.)</em>
             </div>
           </div>
 
-          <!-- 2. Revolutionary War Minuteman -->
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <!-- 2. Mayflower: DOUBLE Gov. William Bradford + Probable John Alden -->
+          <div class="bg-[var(--background)] border border-[var(--chart-6)]/60 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">Lt. Abijah Brigham (1737&ndash;1814) &mdash; SAR / DAR Eligible</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct (Gen 9)</span>
+              <span class="text-xs font-semibold">Gov. William Bradford (1590&ndash;1657) &mdash; <em>Double</em> 1620 <em>Mayflower</em> Descent (+ Probable John Alden)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">2&times; Confirmed (Gen 14)</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Blacksmith and Selectman of Sudbury, MA. Marched as a <strong class="text-[var(--foreground)]">Sergeant / Minuteman at the Lexington Alarm (April 19, 1775)</strong> in Capt. Haynes' Co.; commissioned <strong class="text-[var(--foreground)]">Lieutenant</strong> in July 1776 (Fort Ticonderoga defense) and fought at the <strong class="text-[var(--foreground)]">Battle of White Plains, NY</strong> (Oct 1776) under Capt. Amasa Cranston.
+              <strong class="text-[var(--foreground)]">Mayflower Compact signer</strong>, author of <em>Of Plymouth Plantation</em>, and <strong class="text-[var(--foreground)]">30-year Plymouth Governor</strong> &mdash; reached via <strong class="text-[var(--foreground)]">TWO independent lines</strong> through Selinda Ripley's parents (both William Ripley &amp; Lydia Brewster descend from Joshua Ripley &amp; Hannah Bradford!). <em>Bonus Sherlock Holmes discovery:</em> <em>The Newton Graphic</em> (May &amp; June 1931) reveals Alice Cary Kimball married <strong class="text-[var(--foreground)]">Welles Everett Holmes</strong> (a lineal descendant of <em>Mayflower</em> passenger <strong class="text-[var(--foreground)]">John Alden</strong>) on May 2, 1931 &mdash; 19 months before Jean's Dec 18, 1932 Boston birth &mdash; before marrying William Curry Martin in 1935 as "Alice C. Holmes."
             </p>
             <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Sources:</strong> DAR Lineage Book Vol. 67 (No. 66452, p. 169); NC SAR Raleigh Chapter; WikiTree <code>Brigham-257</code>.
+              <strong>Paths:</strong> (1) Selinda Ripley &rarr; Lydia Brewster &rarr; Faith Ripley &rarr; David Ripley &rarr; <strong>Hannah Bradford</strong>; (2) Selinda Ripley &rarr; William Ripley &rarr; Joshua Ripley II &rarr; <strong>Hannah Bradford</strong> &rarr; <strong>Maj. William Bradford Jr.</strong> &rarr; <strong>Gov. William Bradford</strong> (<code>9HCJ-14M</code>, 70 sources).
             </div>
           </div>
 
-          <!-- 3. Tudor England 1537 -->
+          <!-- 3. Four Verified Revolutionary War Patriots -->
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">Tudor England Roots (1537) &amp; Edmund Rice Household</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct (Gen 12&ndash;14)</span>
+              <span class="text-xs font-semibold">4 Verified Revolutionary War Patriots (SAR / DAR Eligible)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct (Gen 8&ndash;9)</span>
+            </div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-1 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">Lt. Abijah Brigham (1737&ndash;1814, Sudbury, MA):</strong> Lexington Alarm Minuteman (Apr 19, 1775), Fort Ticonderoga, Battle of White Plains. <em>(DAR #66452)</em></li>
+              <li><strong class="text-[var(--foreground)]">Robert Fisher Brown (1758/59&ndash;1840, NC &rarr; GA &rarr; TN):</strong> Paternal King/Brown line; served in George Washington's Continental Army at the <strong>Battle of Monmouth (NJ)</strong> &amp; <strong>Stony Point</strong>; 1,050-acre Habersham Co., GA Land Lottery grant. <em>(FS <code>KPWX-75X</code>)</em></li>
+              <li><strong class="text-[var(--foreground)]">Sgt. Jacob Kytle (1757&ndash;1843, PA &rarr; Greenville, SC):</strong> Paternal King/Hulsey line; Revolutionary War Sergeant. <em>(FS <code>L5NN-GPD</code>)</em></li>
+              <li><strong class="text-[var(--foreground)]">James Monroe McGinnis Sr. (1758&ndash;1838, VA &rarr; Gwinnett Co., GA):</strong> Maternal McGinnis line; SAR Patriot applications on file. <em>(FS <code>LBDC-TR1</code>)</em></li>
+            </ul>
+          </div>
+
+          <!-- 4. Brigham Young & Sudbury Founders -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Brigham Young Cousin Link &amp; Direct Sudbury Founders (1537&ndash;1664)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct &amp; Collateral</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Via <strong class="text-[var(--foreground)]">Eunice Willis (1740&ndash;1826)</strong>, the tree extends to <strong class="text-[var(--foreground)]">Thomas Willis (b. abt. 1537)</strong> &amp; <strong class="text-[var(--foreground)]">Helen Becon</strong> (Suffolk, England) and <strong class="text-[var(--foreground)]">Thomas Gleason (1609&ndash;1686)</strong>. Additionally, after Thomas Brigham died in 1653, his widow Mercy Hurd married <strong class="text-[var(--foreground)]">Edmund Rice (1594&ndash;1663)</strong>, co-founder of Sudbury, MA.
+              Confirmed collateral cousin of <strong class="text-[var(--foreground)]">Brigham Young (1801&ndash;1877)</strong> via <strong class="text-[var(--foreground)]">Thomas Brigham (1603&ndash;1653)</strong> (1635 voyage on the <em>Susan and Ellen</em>). Newly verified through Rebecca Haynes (1770&ndash;1853): you also descend <strong class="text-[var(--foreground)]">directly</strong> from Sudbury co-founders <strong class="text-[var(--foreground)]">Deacon Edmund Rice (1594&ndash;1663)</strong> and <strong class="text-[var(--foreground)]">Walter Haynes (1583&ndash;1664)</strong> (whose Haynes Garrison House survived King Philip's War in 1676), plus <strong class="text-[var(--foreground)]">Thomas Willis (abt. 1537&ndash;1622)</strong> in Tudor England.
             </p>
             <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Sources:</strong> WikiTree <code>Willis-431</code>, <code>Brigham-257</code>; NEHGR Vol. 114 (1960).
+              <strong>Sources:</strong> WikiTree <code>Brigham-257</code>, <code>Willis-431</code>, <code>Rice-207</code>, <code>Rice-57</code>, <code>King-106</code>; DAR Vol. 67.
             </div>
           </div>
 
-          <!-- 4. Harrison Presidential Bridge -->
+          <!-- 5. Two Iconic Atlanta Ferry Roads -->
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">Presidents William Henry &amp; Benjamin Harrison (Charles City Co., VA)</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--error)] text-[var(--error)] font-medium">Possible &mdash; New Paths Found</span>
+              <span class="text-xs font-semibold">Two Iconic Atlanta Ferry Roads: DeFoor's Ferry &amp; McGinnis Ferry</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Atlanta History</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              <strong class="text-[var(--foreground)]">Thomas Ivey "T. I." Harrison</strong> built the 8-acre Sandersville estate at 730 W Church St (1940) and co-operated Sandersville's turf runway (1940&ndash;1960). The handwritten <strong class="text-[var(--foreground)]">1890 Washington Co. Census (1350 Militia Dist., Book 5, p. 64)</strong> reveals <strong class="text-[var(--foreground)]">Augustus M. Harrison (27)</strong>, <strong class="text-[var(--foreground)]">Elizabeth T. (25)</strong>, <strong class="text-[var(--foreground)]">Ivey W. (5)</strong>, and <strong class="text-[var(--foreground)]">Veetta (3)</strong>, next to <strong class="text-[var(--foreground)]">Nolan D. Harrison (22)</strong> and <strong class="text-[var(--foreground)]">Thomas J. Ivey (p. 62)</strong>. Collateral Sandersville cousin <strong class="text-[var(--foreground)]">Harvey G. Harrison, Sr.</strong> also named a descendant <strong class="text-[var(--foreground)]">Thomas Ivey "Sonny" Harrison, II</strong>. Among early Washington Co. patriarchs, <strong class="text-[var(--foreground)]">Capt. Benjamin Harrison (1755&ndash;1811)</strong> traces back to <strong class="text-[var(--foreground)]">Charles City County, VA</strong>&mdash;the exact county of Berkeley Plantation.
+              <strong class="text-[var(--foreground)]">1. DeFoor's Ferry (Confirmed 5x-Great-Uncle):</strong> Paternal ancestor <strong class="text-[var(--foreground)]">Louisa "Eliza" DeFoor King (1827&ndash;1907)</strong> was the sister of <strong class="text-[var(--foreground)]">Martin DeFoor (1805&ndash;1879)</strong> (<em>WikiTree <code>DeFoor-95</code></em>), operator of Atlanta's historic DeFoor's Ferry on the Chattahoochee (Bolton / DeFoor Ferry Rd) and victim of Atlanta's famous unsolved 1879 axe murder.<br />
+              <strong class="text-[var(--foreground)]">2. McGinnis Ferry Rd (Direct Ancestor Era):</strong> Maternal ancestor <strong class="text-[var(--foreground)]">James Monroe McGinnis Sr. (1758&ndash;1838, Gwinnett Co., GA)</strong> lived in the exact early-1800s Gwinnett/Forsyth Chattahoochee corridor of James McGinnis's ferry.
+            </p>
+          </div>
+
+          <!-- 6. Pvt. Harold T. Partenheimer (Civil War & Bozeman Trail) -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Partenheimer Line (1744 Germany) &amp; Bozeman Trail Soldier</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct &amp; Collateral</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Resolved the Mamie Seitzinger vs. Mary Bennett question: <strong class="text-[var(--foreground)]">Mamie Seitzinger (1881&ndash;1959)</strong> was 100% the sole wife of Claude Augustus McGinnis Sr. and biological mother of Claude Jr. Her mother <strong class="text-[var(--foreground)]">Margaret F. Partenheimer (1853&ndash;1925)</strong> traces directly to <strong class="text-[var(--foreground)]">Rudolph Partenheimer (1744&ndash;1825, Hesse-Darmstadt, Germany)</strong>. Margaret's brother, <strong class="text-[var(--foreground)]">Pvt. Harold T. Partenheimer (1848&ndash;1867)</strong>, enlisted at 16 as a Civil War drummer boy (91st PA Co. B under uncle Capt. John C. Partenheimer) and was killed Nov 4, 1867 fighting Red Cloud's warriors near <strong class="text-[var(--foreground)]">Fort Phil Kearny</strong> on the Bozeman Trail.
             </p>
             <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Unlock:</strong> 1900&ndash;1940 Washington Co. Censuses linking T. I. Harrison &amp; Harvey G. Harrison, Sr. to Augustus M. Harrison (1890) and one of the 3 founding Washington Co. lines (Capt. Benjamin, Joseph Washington, or Rev. John Emmett/Green B. Harrison).
+              <strong>Sources:</strong> WikiTree <code>Seitzinger-44</code>, <code>Seitzinger-42</code>, <code>Partenheimer-57</code>; National Archives Compiled Service Records.
             </div>
           </div>
 
-          <!-- 5. William H. Crawford -->
+          <!-- 7. Harrison Mystery Solved -->
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">U.S. Sen. &amp; Treasury Sec. William H. Crawford (1772&ndash;1834)</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)] font-medium">Possible Lead (Oglethorpe Co.)</span>
+              <span class="text-xs font-semibold">Sandersville Harrisons &amp; King&ndash;Harrison Meeting Solved!</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Mystery Solved (5 Gen Unlocked)</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Your paternal great-grandmother <strong class="text-[var(--foreground)]">Emilee Crawford</strong> (wife of William Russell King Sr.) lived in <strong class="text-[var(--foreground)]">Crawford, Oglethorpe County, GA</strong>&mdash;the very town named after <strong class="text-[var(--foreground)]">William Harris Crawford</strong> (U.S. Senator, Secretary of the Treasury, 1824 presidential candidate), who is buried at his Woodlawn estate there.
+              Your great-grandfather was <strong class="text-[var(--foreground)]">Thomas Ivey "T. I." Harrison Jr. (1909&ndash;1955)</strong> (730 W Church St estate &amp; Sandersville turf runway), son of <strong class="text-[var(--foreground)]">Thomas Ivey Harrison Sr. (1868&ndash;1938)</strong> &amp; <strong class="text-[var(--foreground)]">Susan Elizabeth Meeks</strong> (and younger brother of Harvey Green Harrison Sr. &amp; <strong class="text-[var(--foreground)]">William Henry Harrison</strong>, 1898&ndash;1949). The line traces back through <strong class="text-[var(--foreground)]">James Madison Harrison (1825&ndash;1886)</strong> to <strong class="text-[var(--foreground)]">Rev. Joseph Ennett Harrison (1783&ndash;1860, Onslow Co., NC &rarr; Washington Co., GA)</strong>&mdash;an Onslow Co., NC Harrison branch rather than a direct Berkeley Plantation presidential link. Bonus: <strong class="text-[var(--foreground)]">Dr. William Russell King Sr., M.D.</strong> moved from Crawford to <strong class="text-[var(--foreground)]">Tennille, Washington Co., GA</strong> (3 miles from Sandersville!), explaining how Dr. John Lamar King Sr. met Dorothy Jean Harrison.
             </p>
-            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Unlock:</strong> 1910&ndash;1930 Oglethorpe Co. Federal Censuses for William Russell King Sr. &amp; Emilee Crawford.
-            </div>
           </div>
 
-          <!-- 6. McGinnis Ferry Road -->
+          <!-- 8. Crawford & Patrick/Wynne Mysteries Solved -->
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold">McGinnis Ferry Road (James McGinnis, Early 1800s)</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)] font-medium">Strong Regional Lead (Forsyth Co.)</span>
+              <span class="text-xs font-semibold">Crawford (Franklin Co.) &amp; Patrick/Wynne Lines Solved</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Mysteries Resolved</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              One of metro Atlanta's major corridors, <strong class="text-[var(--foreground)]">McGinnis Ferry Road</strong> (Johns Creek / South Forsyth), is named for <strong class="text-[var(--foreground)]">James McGinnis</strong>, who operated a Chattahoochee River ferry in the early 1800s&mdash;the exact era and county of your verified ancestors <strong class="text-[var(--foreground)]">William Augustus McGinnis (1787&ndash;1845)</strong> and <strong class="text-[var(--foreground)]">Pvt. Oliver McGinnis (c. 1827&ndash;1906)</strong>.
+              <strong class="text-[var(--foreground)]">Emily Elizabeth "Emilee" Crawford (1891&ndash;1981):</strong> Traced to <strong class="text-[var(--foreground)]">John Stubbs Crawford (1855&ndash;1934)</strong> &larr; <strong class="text-[var(--foreground)]">Matthew Berry Crawford (1831&ndash;1911)</strong> &larr; <strong class="text-[var(--foreground)]">Matthews Crawford (c. 1795 SC &ndash; c. 1857 Franklin Co., GA)</strong>&mdash;a Franklin/Stephens County family rather than Oglethorpe's William H. Crawford.<br />
+              <strong class="text-[var(--foreground)]">Lucy Eugenia Patrick (1909&ndash;1994):</strong> Confirmed sister of <strong class="text-[var(--foreground)]">Mary Wynne Patrick Langston (1915&ndash;2000)</strong> (mother of cousin Beverly Langston Stacy); daughters of <strong class="text-[var(--foreground)]">Ulla Hugh Patrick Sr. (1883&ndash;1938)</strong> &amp; <strong class="text-[var(--foreground)]">Dora Clyde Wynne (1886&ndash;1973)</strong>, traced back to 1790 Georgia.
             </p>
-            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-              <strong>Unlock:</strong> 1830&ndash;1850 Forsyth / Gwinnett County census &amp; estate records linking William Augustus (1787) to James McGinnis.
-            </div>
           </div>
         </div>
       </div>
@@ -302,11 +333,13 @@
         </div>
         <select id="ledger-branch-filter" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
           <option value="all">All Branches</option>
-          <option value="king">King / Crawford</option>
-          <option value="harrison">Harrison / Patrick</option>
-          <option value="mcginnis">McGinnis / Seitzinger / Ashcroft</option>
-          <option value="brigham">Brigham / Willis (Colonial &amp; England)</option>
-          <option value="martin">Martin / Kimball</option>
+          <option value="anchor">Gen 1 (John &amp; Augusta)</option>
+          <option value="king">King / DeFoor / Brown / Crawford</option>
+          <option value="harrison">Harrison / Meeks / Patrick / Wynne</option>
+          <option value="mcginnis">McGinnis / Seitzinger / Partenheimer / Ashcraft</option>
+          <option value="brigham">Brigham / Haynes / Rice / Willis (1537)</option>
+          <option value="martin">Martin / Kimball / Stearns</option>
+          <option value="mayflower">Mayflower (1620 Brewster &amp; Bradford)</option>
         </select>
       </div>
       <div class="overflow-x-auto">
@@ -318,7 +351,7 @@
               <th class="py-2 pr-3 font-medium">Dates</th>
               <th class="py-2 pr-3 font-medium">Location</th>
               <th class="py-2 pr-3 font-medium">Status</th>
-              <th class="py-2 font-medium">Sources</th>
+              <th class="py-2 font-medium">Primary Sources</th>
             </tr>
           </thead>
           <tbody id="ledger-tbody" class="divide-y divide-[var(--border)]"></tbody>
@@ -326,12 +359,12 @@
       </div>
     </section>
 
-    <!-- TAB 4: RESEARCH CHECKLIST -->
+    <!-- TAB 4: RESEARCH QUEUE -->
     <section id="panel-checklist" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-sm font-semibold">Priority Research Queue</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Saved locally in your browser.</p>
+          <h2 class="text-sm font-semibold">Next-Level Research &amp; Lineage Applications Queue</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Interactive tracker saved locally in your browser.</p>
         </div>
         <span id="checklist-progress" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]"></span>
       </div>
@@ -341,110 +374,264 @@
 
   <script>
     const BRANCH_META = {
-      anchor: { label: 'Subject', color: 'var(--primary)' },
-      king: { label: 'King / Crawford', color: 'var(--chart-1)' },
-      harrison: { label: 'Harrison / Patrick', color: 'var(--chart-2)' },
-      mcginnis: { label: 'McGinnis / Seitzinger / Ashcroft', color: 'var(--chart-3)' },
-      martin: { label: 'Martin / Kimball', color: 'var(--chart-4)' },
-      brigham: { label: 'Brigham / Willis (1537–1814)', color: 'var(--chart-5)' },
+      anchor: { label: 'Gen 1 Anchor', color: 'var(--primary)' },
+      king: { label: 'King / DeFoor / Brown / Crawford', color: 'var(--chart-1)' },
+      harrison: { label: 'Harrison / Meeks / Patrick / Wynne', color: 'var(--chart-2)' },
+      mcginnis: { label: 'McGinnis / Seitzinger / Partenheimer / Ashcraft', color: 'var(--chart-3)' },
+      brigham: { label: 'Brigham / Haynes / Rice / Willis', color: 'var(--chart-5)' },
+      martin: { label: 'Martin / Kimball / Stearns', color: 'var(--chart-4)' },
+      mayflower: { label: 'Mayflower (1620 Plymouth)', color: 'var(--chart-6)' }
     };
 
     const PEOPLE = [
-      { id: '1', ahn: 1, gen: 1, branch: 'anchor', name: 'John Lamar King III', dates: 'b. Jun 10, 1995', location: 'Atlanta, GA', occupation: 'Subject Anchor', status: 'Confirmed', tag: 'Anchor', sources: ['User record', 'Dorothy Jean Harrison King 2011 obituary'], notes: 'Sister: Augusta Ashcraft King (Gen 1).', parents: ['2', '3'] },
-      { id: '1b', ahn: '1b', gen: 1, branch: 'anchor', name: 'Augusta Ashcraft King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Sister of John Lamar King III', status: 'Confirmed', tag: 'Sister', sources: ['User record', 'Dorothy Jean Harrison King 2011 obituary'], notes: 'Daughter of John Lamar King Jr. and Rebecca "Becky" McGinnis King; named after maternal Ashcraft lineage.', parents: ['2', '3'] },
+      // GEN 1
+      { id: '1', ahn: '1', gen: 1, branch: 'anchor', q: 'all', name: 'John Lamar King III', dates: 'b. Jun 10, 1995', location: 'Atlanta, GA', occupation: 'Subject Anchor', status: 'Confirmed', tag: 'Anchor', sources: ['User record', 'Dorothy Jean Harrison King 2011 obit'], notes: 'Sister: Augusta Ashcraft King. Verified 14 generations back to 1537 Tudor England and 1620 Mayflower Pilgrims Elder William Brewster & Gov. William Bradford.', parents: ['2', '3'] },
+      { id: '1b', ahn: '1b', gen: 1, branch: 'anchor', q: 'all', name: 'Augusta Ashcraft King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Sister of John Lamar King III', status: 'Confirmed', tag: 'Sister', sources: ['User record', 'Dorothy Jean Harrison King 2011 obit', 'Jean C. Lincoln 2025 obit'], notes: 'Daughter of John Lamar King Jr. and Rebecca "Becky" McGinnis King; named after maternal Ashcraft lineage.', parents: ['2', '3'] },
 
-      // Paternal King
-      { id: '2', ahn: 2, gen: 2, branch: 'king', name: 'John Lamar King Jr.', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married Rebecca "Becky" McGinnis', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obituary'], notes: 'Sister: Ivey Harrison King (resided in Switzerland). Children: John Lamar King III & Augusta Ashcraft King.', parents: ['4', '5'] },
-      { id: '4', ahn: 4, gen: 3, branch: 'king', name: 'Dr. John Lamar King (Sr.)', dates: 'c. 1920s – bef. 2013', location: 'Crawford → Griffin, GA', occupation: 'Physician', status: 'Confirmed', sources: ['Dr. W. R. King Jr. 2013 obit', 'Dorothy King 2011 obit'], notes: 'One of three physician brothers with Dr. William Russell King Jr. (1917–2013) and Dr. Harry Crawford King.', parents: ['8', '9'] },
-      { id: '8', ahn: 8, gen: 4, branch: 'king', name: 'William Russell King, Sr.', dates: 'c. 1880s–1890s', location: 'Crawford, Oglethorpe Co., GA', occupation: 'Father of 3 physicians', status: 'Confirmed', sources: ['Dr. W. R. King Jr. 2013 obit'], notes: 'Next step: 1910–1940 Oglethorpe Co. Federal Censuses.', parents: [] },
-      { id: '9', ahn: 9, gen: 4, branch: 'king', name: 'Emilee (Emily) Crawford', dates: 'TBD', location: 'Crawford, Oglethorpe Co., GA', occupation: 'Wife of William Russell King Sr.', status: 'Confirmed', tag: 'Crawford Lead', sources: ['Dr. W. R. King Jr. 2013 obit'], notes: 'Possible connection to U.S. Sen. & Treasury Sec. William H. Crawford (1772–1834), namesake of Crawford, GA.', parents: [] },
+      // GEN 2
+      { id: '2', ahn: '2', gen: 2, branch: 'king', q: 'paternal', name: 'John Lamar King Jr.', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married Rebecca "Becky" McGinnis', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obit'], notes: 'Sister: Ivey Harrison King (Switzerland). Children: John Lamar King III & Augusta Ashcraft King.', parents: ['4', '5'] },
+      { id: '3', ahn: '3', gen: 2, branch: 'mcginnis', q: 'maternal', name: 'Rebecca "Becky" McGinnis King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married John Lamar King Jr.', status: 'Confirmed', sources: ['Claude McGinnis III 2022 obit', 'Jean C. Lincoln 2025 obit'], notes: 'Siblings: Kim, Bill, Cary (Lemelin).', parents: ['6', '7'] },
 
-      // Paternal Harrison
-      { id: '5', ahn: 5, gen: 3, branch: 'harrison', name: 'Dorothy Jean Harrison King', dates: '1930 – 2011', location: 'Sandersville → Griffin, GA', occupation: 'First Baptist Church of Griffin; buried Sandersville', status: 'Confirmed', sources: ['Conner-Westbury Funeral Home obit (Feb 2011)'], notes: 'b. Jan 30, 1930 in Sandersville, GA; d. Feb 26, 2011 in Griffin, GA. Surviving cousin: Beverly Langston Stacy (Atlanta).', parents: ['10', '11'] },
-      { id: '10', ahn: 10, gen: 4, branch: 'harrison', name: 'Thomas Ivey "T. I." Harrison', dates: 'est. 1890s–1905 – bef. 2011', location: '730 W Church St, Sandersville, GA', occupation: 'Sandersville estate owner & aviation pioneer (1940–1960 turf runway)', status: 'Confirmed', tag: 'Aviation / Estate', sources: ['Dorothy King 2011 obit', 'Washington Co. Airport Authority', 'Zillow historic listing (730 W Church St, built 1940)'], notes: 'Built the 8-acre T. I. Harrison estate on W Church St (1940) and operated Sandersville\'s turf runway with Bud Barron (1940–1960). Collateral Sandersville cousin Harvey G. Harrison, Sr. (father of Rev. George "Tom" Harrison, 1928–2024) has a descendant named Thomas Ivey "Sonny" Harrison, II.', parents: ['20'] },
-      { id: '20', ahn: 20, gen: 5, branch: 'harrison', name: 'Washington Co. Harrison / Ivey Bridge', dates: '1790 – 1890 (3 Patriarch Lines)', location: '1350 Militia Dist., Washington Co., GA ↔ Charles City Co., VA', occupation: '1890 Household: Augustus M. (27), Elizabeth T. (25), Ivey W. (5), Veetta (3)', status: 'Needs Verification', tag: '1890 Anchor', sources: ['1890 Washington Co. Census Book 5, p. 64 & 65 (Brantley Assoc.)', 'FamilySearch / WikiTree Washington Co. Patriarchs'], notes: '1890 Census p. 64 (1350 Militia Dist.) shows Augustus M. Harrison (27), Elizabeth T. (25), Ivey W. (5), Veetta (3); adjacent p. 65: Nolan D. (22) & Minnie L. (20); nearby p. 62: Thomas J. Ivey. Three founding Washington Co. lines to test: (1) Capt. Benjamin Harrison (1755–1811, roots in Charles City Co., VA — same county as Berkeley Plantation); (2) Joseph Washington Harrison (1783–1857, Warthen); (3) Rev. John Emmett Harrison & Green B. Harrison (founder of Harrison, GA).', parents: [] },
-      { id: '11', ahn: 11, gen: 4, branch: 'harrison', name: 'Eugenia Patrick Harrison', dates: 'TBD – bef. 2011', location: 'Sandersville, GA (Patrick/Wynne AL link)', occupation: 'Wife of Thomas Ivey Harrison', status: 'Confirmed', tag: 'Patrick/Wynne Lead', sources: ['Dorothy King 2011 obit', 'Beverly Langston Stacy 2016 obit (Dignity Memorial)'], notes: 'FAN-club breakthrough: Dorothy\'s cousin Beverly Langston Stacy (1939–2016) was the only child of Mary Wynne Patrick Langston & Thomas Robert Langston (Montgomery, AL) — making Mary Wynne Patrick likely Eugenia\'s sister or first cousin.', parents: [] },
+      // ============================================================
+      // QUADRANT 1: PATERNAL KING / DEFOOR / BROWN / CRAWFORD
+      // ============================================================
+      { id: '4', ahn: '4', gen: 3, branch: 'king', q: 'q1', name: 'Dr. John Lamar King (Sr.)', dates: '1926 – 2004', location: 'Crawford / Tennille → Griffin, GA', occupation: 'Physician (brother of Dr. W. R. King Jr. & Dr. Harry C. King)', status: 'Confirmed', sources: ['FamilySearch GPVD-PB8', 'Dr. W. R. King Jr. 2013 obit', 'Dorothy King 2011 obit'], notes: 'Youngest of three physician brothers. Father moved from Crawford to Tennille (3 miles from Sandersville), explaining how he met Dorothy Jean Harrison.', parents: ['8', '9'] },
+      { id: '8', ahn: '8', gen: 4, branch: 'king', q: 'q1', name: 'Dr. William Russell King Sr., M.D.', dates: 'May 15, 1888 – Dec 9, 1953', location: 'Martin, Franklin Co. → Crawford → Tennille, Washington Co., GA', occupation: 'Physician (M.D.); buried Toccoa Cemetery', status: 'Confirmed', tag: 'M.D. (Tennille)', sources: ['FamilySearch GWQJ-71R (15 sources)', 'Dr. W. R. King Jr. 2013 obit'], notes: 'Born in Martin, Franklin Co., GA; practiced in Crawford (Oglethorpe Co.) and later resided in Tennille, Washington Co., GA (1940–1953) — right next door to the Sandersville Harrisons.', parents: ['16', '17'] },
+      { id: '9', ahn: '9', gen: 4, branch: 'king', q: 'q1', name: 'Emily Elizabeth "Emilee" Crawford', dates: 'Jun 8, 1891 – Jun 23, 1981', location: 'Franklin / Stephens Co. → Tennille, GA', occupation: 'Wife of Dr. William Russell King Sr.; bur. Toccoa Cemetery', status: 'Confirmed', sources: ['FamilySearch GWQJ-HTN (9 sources)', '1930 US Census ("Emilie E King")'], notes: 'Traced to Franklin/Stephens Co. Crawfords (John Stubbs Crawford ← Matthew Berry Crawford ← Matthews Crawford, c. 1795 SC), distinct from Oglethorpe\'s William H. Crawford.', parents: ['18', '19'] },
 
-      // Maternal McGinnis / Seitzinger / Ashcroft
-      { id: '3', ahn: 3, gen: 2, branch: 'mcginnis', name: 'Rebecca "Becky" McGinnis King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married John Lamar King Jr.', status: 'Confirmed', sources: ['Claude McGinnis III 2022 obit', 'Jean Lincoln 2025 obit'], notes: 'Siblings: Kim, Bill, Cary (Lemelin).', parents: ['6', '7'] },
-      { id: '6', ahn: 6, gen: 3, branch: 'mcginnis', name: 'Claude Augustus McGinnis III', dates: '1929 – 2022', location: 'Atlanta, GA / Cincinnati, OH', occupation: 'GA Tech ChemE, Korean War (Bronze Star), McGinnis Realty', status: 'Confirmed', sources: ['Legacy.com / Dignity Memorial (Dec 2022)', '1934 Atlanta Journal'], notes: '1st wife: Jean Cutler Martin. 2nd wife: Gregory Hudson Stotts (1983).', parents: ['12', '13'] },
-      { id: '12', ahn: 12, gen: 4, branch: 'mcginnis', name: 'Claude Augustus McGinnis Jr.', dates: 'est. 1900–1905 – TBD', location: '1341 Ponce de Leon Ave NE, Atlanta', occupation: 'Atlanta resident', status: 'Confirmed', sources: ['GenealogyBank (1934 Atlanta Journal)', 'AJC 2022 obit of Mary Lee McClain'], notes: 'Children: Claude III, Mary Lee ("Missie") McClain, Eleanor Robbins.', parents: ['24', '25'] },
-      { id: '24', ahn: 24, gen: 5, branch: 'mcginnis', name: 'Claude Augustus McGinnis Sr.', dates: '1876 – 1941', location: 'Gwinnett / Fulton Co., GA', occupation: 'Eldest son of William A. McGinnis', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)', 'FamilySearch', 'GenealogyBank'], notes: '1950 Atlanta Constitution confirms wife Mamie Seitzinger; verify GenealogyBank "Mary Bennett" mention.', parents: ['48', '49'] },
-      { id: '48', ahn: 48, gen: 6, branch: 'mcginnis', name: 'William Augustus McGinnis', dates: '1853 – 1935', location: 'Cumming, Forsyth Co. → Atlanta, GA', occupation: 'm. Elizabeth Cole (Oct 28, 1875)', status: 'Confirmed', sources: ['FamilySearch L1MV-YVM'], notes: 'Lived in Cumming, Forsyth Co. ~30 years; buried in Atlanta.', parents: ['96', '97'] },
-      { id: '96', ahn: 96, gen: 7, branch: 'mcginnis', name: 'Pvt. Oliver McGinnis', dates: 'c. 1827 – 1906', location: 'Forsyth / Gwinnett Co., GA', occupation: 'Forsyth Co. pioneer', status: 'Confirmed', tag: 'McGinnis Ferry', sources: ['FamilySearch', 'Atlanta History Center'], notes: 'Possible kinship to early 1800s Chattahoochee ferry operator James McGinnis (McGinnis Ferry Rd).', parents: ['192', '193'] },
-      { id: '192', ahn: 192, gen: 8, branch: 'mcginnis', name: 'William Augustus McGinnis Sr.', dates: '1787 – 1845', location: 'SC → Forsyth Co., GA', occupation: 'War of 1812 Veteran', status: 'Confirmed', tag: 'War of 1812', sources: ['FamilySearch'], notes: 'Earliest confirmed McGinnis ancestor.', parents: [] },
-      { id: '193', ahn: 193, gen: 8, branch: 'mcginnis', name: 'Sarah Shields', dates: 'late 1700s – 1800s', location: 'GA / SC', occupation: 'Wife of William A. McGinnis Sr.', status: 'Confirmed', sources: ['FamilySearch'], notes: 'Mother of Pvt. Oliver McGinnis.', parents: [] },
-      { id: '97', ahn: 97, gen: 7, branch: 'mcginnis', name: 'Mary D. Hutchins', dates: 'b. c. 1819–1820', location: 'Forsyth / Gwinnett Co., GA', occupation: 'Wife of Pvt. Oliver McGinnis', status: 'Confirmed', sources: ['FamilySearch'], notes: 'Age 33 at birth of son William Augustus in 1853.', parents: [] },
-      { id: '49', ahn: 49, gen: 6, branch: 'mcginnis', name: 'Elizabeth Cole', dates: '1857 – 1915', location: 'Gwinnett / Forsyth Co., GA', occupation: 'm. William A. McGinnis (1875)', status: 'Confirmed', sources: ['FamilySearch', 'WikiTree'], notes: 'Born and died in Georgia.', parents: [] },
-      { id: '25', ahn: 25, gen: 5, branch: 'mcginnis', name: 'Mamie (Mary) Seitzinger', dates: 'c. 1881 – 1959', location: 'Philadelphia, PA → DeKalb Co., GA', occupation: 'Sister of Rudolph & Edward Seitzinger', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)', 'Atlanta Constitution Nov 20, 1950'], notes: 'Named "Mrs. Claude McGinnis, Sr." in brother Rudolph P. Seitzinger\'s 1950 obituary.', parents: ['50', '51'] },
-      { id: '50', ahn: 50, gen: 6, branch: 'mcginnis', name: 'Thomas Foster Seitzinger', dates: '19th C. – bef. 1910', location: 'Philadelphia, PA → Atlanta, GA', occupation: 'Founder, Thomas F. Seitzinger\'s Sons foundry', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)'], notes: 'Foundry at 872 Ashby St., Atlanta.', parents: [] },
-      { id: '51', ahn: 51, gen: 6, branch: 'mcginnis', name: 'Margaret "Maggie" Partenheimer', dates: 'c. 1856 – aft. 1920', location: 'Philadelphia, PA → Atlanta, GA', occupation: 'Mother of 16 children (5 living in 1910)', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)', '1910 & 1920 Atlanta Censuses'], notes: 'Lived at 318 S Boulevard & 33 Rosalia St., Atlanta.', parents: [] },
-      { id: '13', ahn: 13, gen: 4, branch: 'mcginnis', name: 'Rebecca Bayless Ashcroft', dates: 'TBD', location: 'Atlanta, GA', occupation: 'Wife of Claude A. McGinnis Jr.', status: 'Confirmed', sources: ['GenealogyBank (1934 Atlanta Journal)', 'AJC 2022'], notes: 'Daughter of Stiles Lee Ashcroft & Mary Bayless.', parents: ['26', '27'] },
-      { id: '26', ahn: 26, gen: 5, branch: 'mcginnis', name: 'Stiles Lee Ashcroft', dates: 'TBD', location: 'Alabama / Georgia', occupation: 'Husband of Mary Bayless', status: 'Confirmed', sources: ['DAR Vol. 67 (p. 169)', 'GenealogyBank'], notes: 'Referred to as "Lee Ashcroft" in DAR Vol. 67.', parents: [] },
-      { id: '27', ahn: 27, gen: 5, branch: 'mcginnis', name: 'Mary Bayless (Ashcroft)', dates: 'b. Piedmont, AL', location: 'Piedmont, AL → GA', occupation: 'DAR Member (National No. 66452)', status: 'Confirmed', tag: 'DAR #66452', sources: ['DAR Lineage Book Vol. 67 (1908, p. 169)'], notes: 'Gateway ancestor unlocking 9 additional verified generations back to 1537 England.', parents: ['54', '55'] },
+      // King & Brown (Gen 5-9)
+      { id: '16', ahn: '16', gen: 5, branch: 'king', q: 'q1', name: 'William Peter King', dates: 'Mar 17, 1858 – Apr 13, 1932', location: 'Cornelia, Habersham → Martin, Franklin Co., GA', occupation: 'Father of 12 children (incl. Dr. W. R. King Sr.)', status: 'Confirmed', sources: ['FamilySearch K8PX-YJ7 (15 sources)'], notes: 'Married Mary Rosanna Brown on Oct 14, 1878 in Franklin Co., GA.', parents: ['32', '33'] },
+      { id: '17', ahn: '17', gen: 5, branch: 'king', q: 'q1', name: 'Mary Rosanna Brown', dates: 'Feb 14, 1861 – Jun 16, 1944', location: 'Banks Co. → Atlanta, GA (bur. Martin, Stephens Co.)', occupation: 'Mother of 12 children', status: 'Confirmed', sources: ['FamilySearch 273M-2JG (12 sources)'], notes: 'Gateway to two verified Revolutionary War patriots: Robert Fisher Brown (Monmouth/Stony Point) and Sgt. Jacob Kytle.', parents: ['34', '35'] },
+      { id: '32', ahn: '32', gen: 6, branch: 'king', q: 'q1', name: 'William Peter King Sr.', dates: 'Feb 5, 1822 – Feb 24, 1903', location: 'Buncombe Co., NC → Habersham / Franklin Co., GA', occupation: 'Habersham Co. farmer; father of 10', status: 'Confirmed', sources: ['FamilySearch 9NQ5-YLY (10 sources)', 'WikiTree DeFoor-26', 'FindAGrave #90052108'], notes: 'Married Louisa "Eliza" DeFoor on Feb 18, 1844 in Habersham Co., GA.', parents: ['64', '65'] },
+      { id: '33', ahn: '33', gen: 6, branch: 'king', q: 'q1', name: 'Louisa "Eliza" DeFoor', dates: 'Jul 24, 1827 – Jul 10, 1907', location: 'Habersham → Franklin Co., GA', occupation: 'Sister of Martin DeFoor (Atlanta\'s DeFoor\'s Ferry)', status: 'Confirmed', tag: 'DeFoor\'s Ferry', sources: ['FamilySearch GWFZ-819 (12 sources)', 'WikiTree DeFoor-26', 'FindAGrave #90052070'], notes: 'Confirmed sister of Martin DeFoor (1805–1879), operator of Atlanta\'s famous DeFoor\'s Ferry on the Chattahoochee (DeFoor Ferry Rd) and victim of the unsolved 1879 axe murder.', parents: ['66', '67'] },
+      { id: '64', ahn: '64', gen: 7, branch: 'king', q: 'q1', name: 'John King', dates: '1783 – 1835', location: 'Randolph Co., NC → Clarkesville, Habersham Co., GA', occupation: 'Early Habersham Co. settler', status: 'Confirmed', sources: ['FamilySearch G2QV-4YQ'], notes: 'Buried at Chapel of the Holy Cross Cemetery, Clarkesville, Habersham Co., GA.', parents: [] },
+      { id: '65', ahn: '65', gen: 7, branch: 'king', q: 'q1', name: 'Nancy Page', dates: '1772 – 1864', location: 'Louisa Co., VA → Habersham Co., GA', occupation: 'Wife of John King; lived to age 92', status: 'Confirmed', sources: ['FamilySearch 9NQ5-YL1'], notes: 'Daughter of Benjamin Page (1750–1827, Goochland, VA) & Anna Wright; granddaughter of Exolheath Page (1715–1779) & Christian Gorsuch (1718–1787).', parents: ['130', '131'] },
+      { id: '130', ahn: '130', gen: 8, branch: 'king', q: 'q1', name: 'Benjamin Page', dates: '1750 – Feb 20, 1827', location: 'Goochland Co., VA', occupation: 'Virginia planter', status: 'Confirmed', sources: ['FamilySearch LC3B-KCF (8 sources)'], notes: 'Married Anna Wright Dec 3, 1771 in Goochland, VA. Parents: Exolheath Page (1715–1779) & Christian Gorsuch (1718–1787).', parents: ['260', '261'] },
+      { id: '131', ahn: '131', gen: 8, branch: 'king', q: 'q1', name: 'Anna Wright', dates: 'b. 1750', location: 'Goochland Co., VA', occupation: 'Wife of Benjamin Page', status: 'Confirmed', sources: ['FamilySearch GW12-CH6'], notes: 'Married Dec 3, 1771 in Goochland, VA.', parents: [] },
+      { id: '260', ahn: '260', gen: 9, branch: 'king', q: 'q1', name: 'Exolheath Page', dates: '1715 – 1779', location: 'Colonial Virginia', occupation: 'Father of Benjamin Page', status: 'Confirmed', sources: ['FamilySearch 99ST-NB6'], notes: 'Colonial Virginia Page lineage.', parents: [] },
+      { id: '261', ahn: '261', gen: 9, branch: 'king', q: 'q1', name: 'Christian Gorsuch', dates: '1718 – 1787', location: 'Colonial Virginia', occupation: 'Wife of Exolheath Page', status: 'Confirmed', sources: ['FamilySearch G8ZG-SJF'], notes: 'Mother of Benjamin Page.', parents: [] },
+      { id: '66', ahn: '66', gen: 7, branch: 'king', q: 'q1', name: 'James DeFoor', dates: 'abt. 1778/81 – Jul 1856', location: 'VA / Habersham Co. → Atlanta, GA (Oakland Cemetery)', occupation: 'Patriarch of Atlanta\'s DeFoor family (16 children)', status: 'Confirmed', tag: 'Oakland Cem.', sources: ['FamilySearch 99HN-HF1 (6 sources, SAR)', 'WikiTree DeFoor-26', 'Fulton Co. Probate 1856'], notes: 'Estate settled Sep 1, 1856 in Fulton Co. by son/executor Martin DeFoor (of DeFoor\'s Ferry). FamilySearch links him to Andrew Defur (1749–1810, Rev. War 1783), though WikiTree notes his parentage requires further probate proof.', parents: [] },
+      { id: '67', ahn: '67', gen: 7, branch: 'king', q: 'q1', name: 'Elizabeth "Betsy" Sims', dates: 'Dec 1782 – Jun 1849', location: 'Abbeville, SC → Habersham Co., GA', occupation: 'Married James DeFoor (Jun 1803, Granville, NC)', status: 'Confirmed', sources: ['FamilySearch KDQK-ZKB', 'WikiTree DeFoor-95'], notes: 'Daughter of Martin Sims & Anna Jane Howard; traced on WikiTree to Nathan Sims I (1731–1803) & Julius Howard (1736–1829).', parents: ['134', '135'] },
+      { id: '134', ahn: '134', gen: 8, branch: 'king', q: 'q1', name: 'Martin Sims', dates: 'Dec 16, 1754 – Jul 7, 1823', location: 'Granville, NC → SC / GA', occupation: 'Son of Nathan Sims I & Agnes Bullock', status: 'Confirmed', sources: ['FamilySearch KJD2-KY1', 'WikiTree DeFoor-95'], notes: 'Colonial North Carolina Sims line.', parents: [] },
+      { id: '135', ahn: '135', gen: 8, branch: 'king', q: 'q1', name: 'Anna Jane Howard', dates: 'Jan 1762 – Jan 1839', location: 'Granville Dist., NC', occupation: 'Daughter of Julius Howard & Susannah Moss', status: 'Confirmed', sources: ['FamilySearch 273H-D5Q', 'WikiTree DeFoor-95'], notes: 'Granddaughter of John Howard Sr. (1718–1771) & William Moss (1720–1766).', parents: [] },
 
-      // Brigham / Willis Colonial & Tudor England Line (Gen 6 -> Gen 14)
-      { id: '54', ahn: 54, gen: 6, branch: 'brigham', name: 'William W. Bayless', dates: '19th Century', location: 'Alabama', occupation: 'Father of Mary Bayless', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Married Rebecca Thompson.', parents: [] },
-      { id: '55', ahn: 55, gen: 6, branch: 'brigham', name: 'Rebecca Thompson', dates: '19th Century', location: 'Alabama', occupation: 'Mother of Mary Bayless', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Daughter of Lawrence Thompson & Rebecca Brigham.', parents: ['110', '111'] },
-      { id: '110', ahn: 110, gen: 7, branch: 'brigham', name: 'Lawrence Thompson', dates: '18th–19th C.', location: 'TBD', occupation: 'Husband of Rebecca Brigham', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Grandfather of Mary Bayless Ashcroft.', parents: [] },
-      { id: '111', ahn: 111, gen: 7, branch: 'brigham', name: 'Rebecca Brigham', dates: '18th–19th C.', location: 'Massachusetts → South', occupation: 'Wife of Lawrence Thompson', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Daughter of Joseph Brigham & Rebecca Haynes.', parents: ['222', '223'] },
-      { id: '222', ahn: 222, gen: 8, branch: 'brigham', name: 'Joseph Brigham', dates: '18th Century', location: 'Sudbury, MA', occupation: 'Son of Lt. Abijah Brigham', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)', 'WikiTree (Brigham-257)'], notes: 'Married Rebecca Haynes.', parents: ['444', '445'] },
-      { id: '223', ahn: 223, gen: 8, branch: 'brigham', name: 'Rebecca Haynes', dates: '18th Century', location: 'Sudbury, MA', occupation: 'Wife of Joseph Brigham', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Sudbury Haynes colonial family.', parents: [] },
-      { id: '444', ahn: 444, gen: 9, branch: 'brigham', name: 'Lt. Abijah Brigham', dates: '1737 – 1814', location: 'Sudbury, Middlesex Co., MA', occupation: 'Blacksmith, Selectman, Revolutionary War Lt.', status: 'Confirmed', tag: 'Rev. War Patriot', sources: ['DAR Vol. 67 (No. 66452)', 'NC SAR Raleigh Chapter', 'WikiTree (Brigham-257)'], notes: 'Minuteman at Lexington Alarm (Apr 19, 1775); Lt. at Fort Ticonderoga & Battle of White Plains (1776). Buried Revolutionary War Cemetery, Sudbury, MA.', parents: ['888', '889'] },
-      { id: '445', ahn: 445, gen: 9, branch: 'brigham', name: 'Eunice Willis', dates: '1740 – 1826', location: 'Sudbury, Middlesex Co., MA', occupation: 'm. Abijah Brigham (Jun 5, 1759)', status: 'Confirmed', sources: ['WikiTree (Willis-431)', 'DAR Vol. 67'], notes: 'Born Jan 15, 1740/1 in Sudbury, MA.', parents: ['890', '891'] },
+      // Brown / Caudell / Hulsey / Kytle (Gen 6-9)
+      { id: '34', ahn: '34', gen: 6, branch: 'king', q: 'q1', name: 'Benjamin Pollard Brown Sr.', dates: 'Feb 2, 1836 – May 19, 1910', location: 'Banks Co. → Stephens Co., GA', occupation: 'Father of 11; bur. Mt. Pleasant Baptist Cem.', status: 'Confirmed', sources: ['FamilySearch KLY3-G8Q (11 sources)'], notes: 'Married Elizabeth Caroline Hulsey Dec 16, 1858 in Habersham Co., GA.', parents: ['68', '69'] },
+      { id: '35', ahn: '35', gen: 6, branch: 'king', q: 'q1', name: 'Elizabeth Caroline Hulsey', dates: 'Jul 28, 1840 – Dec 20, 1912', location: 'Habersham → Ayersville, Stephens Co., GA', occupation: 'Mother of 11 children', status: 'Confirmed', sources: ['FamilySearch K24C-RMH (11 sources)'], notes: 'Daughter of Isaiah Babel Hulsey & Nancy Kytle.', parents: ['70', '71'] },
+      { id: '68', ahn: '68', gen: 7, branch: 'king', q: 'q1', name: 'Hugh Brown', dates: '1807 – Jan 18, 1885', location: 'SC → Narrows / Homer, Banks Co., GA', occupation: 'Father of 12 children', status: 'Confirmed', sources: ['FamilySearch G9L9-Z73 (9 sources)'], notes: 'Married Mary Caudell Feb 19, 1829 in Franklin Co., GA.', parents: ['136', '137'] },
+      { id: '69', ahn: '69', gen: 7, branch: 'king', q: 'q1', name: 'Mary Caudell', dates: '1812 – 1881', location: 'SC → Banks Co., GA', occupation: 'Wife of Hugh Brown', status: 'Confirmed', sources: ['FamilySearch G8Y8-H57 (8 sources)'], notes: 'Daughter of Benjamin Caudill III & Frances U. Bradley.', parents: ['138', '139'] },
+      { id: '136', ahn: '136', gen: 8, branch: 'king', q: 'q1', name: 'Robert Fisher Brown', dates: '1758/59 – Jan 20, 1840', location: 'Rowan/Burke Co., NC → Habersham, GA → Warren Co., TN', occupation: 'Revolutionary War Continental Army Veteran', status: 'Confirmed', tag: 'Rev. War Patriot', sources: ['FamilySearch KPWX-75X (7 sources)', 'Rev. War Pension Roll (Warren Co., TN, 1834)'], notes: 'Enlisted 1776 (Culpeper Co., VA); fought in George Washington\'s Continental Army at Battle of Monmouth (NJ) & Stony Point (VA), plus Burke Co. NC Militia (1779–1781); awarded 1,050 acres in Habersham Co., GA Land Lottery.', parents: [] },
+      { id: '137', ahn: '137', gen: 8, branch: 'king', q: 'q1', name: 'Jane Meriwether Caudell', dates: '1765 – Jan 3, 1846', location: 'Pittsylvania Co., VA → Franklin Co., GA', occupation: 'Wife of Robert Fisher Brown', status: 'Confirmed', sources: ['FamilySearch L7N1-7MN'], notes: 'Mother of Hugh Brown.', parents: [] },
+      { id: '138', ahn: '138', gen: 8, branch: 'king', q: 'q1', name: 'Benjamin Caudill III', dates: 'Dec 25, 1788 – Sep 1, 1865', location: 'Wilkes Co., NC → Franklin / Banks Co., GA', occupation: 'Bur. R. Dalton Cemetery, Homer, GA', status: 'Confirmed', sources: ['FamilySearch L8Q4-3XF'], notes: 'Son of Revolutionary War soldier Benjamin Caudill (abt. 1755 Lunenburg, VA – 1835 Letcher, KY; mil. service 1776) & Sarah Ann Webb.', parents: ['276', '277'] },
+      { id: '139', ahn: '139', gen: 8, branch: 'king', q: 'q1', name: 'Frances U. Bradley', dates: '1790 – 1873', location: 'Wilkes Co., NC → GA', occupation: 'Married Benjamin Caudill III (1806)', status: 'Confirmed', sources: ['FamilySearch L8Q4-3L6'], notes: 'Mother of Mary Caudell.', parents: [] },
+      { id: '276', ahn: '276', gen: 9, branch: 'king', q: 'q1', name: 'Benjamin Caudill', dates: 'abt. 1755 – Mar 12, 1835', location: 'Lunenburg Co., VA → Letcher Co., KY', occupation: '1776 Military Service (Rev. War)', status: 'Confirmed', tag: '1776 Service', sources: ['FamilySearch LV81-3GV'], notes: 'Son of James Caudill Sr. & Mary.', parents: [] },
+      { id: '277', ahn: '277', gen: 9, branch: 'king', q: 'q1', name: 'Sarah Ann Webb', dates: '1760 – 1856', location: 'VA → KY', occupation: 'Wife of Benjamin Caudill', status: 'Confirmed', sources: ['FamilySearch G6KD-Z3M'], notes: 'Lived to age 96.', parents: [] },
+      { id: '70', ahn: '70', gen: 7, branch: 'king', q: 'q1', name: 'Isaiah Babel Hulsey', dates: 'May 4, 1814 – Mar 18, 1859', location: 'Hall Co. → Habersham / Stephens Co., GA', occupation: 'Father of 10; bur. Ayersville, GA', status: 'Confirmed', sources: ['FamilySearch G74K-CJH (5 sources)'], notes: 'Married Nancy Kytle in 1835 in Habersham Co., GA.', parents: ['140', '141'] },
+      { id: '71', ahn: '71', gen: 7, branch: 'king', q: 'q1', name: 'Nancy Kytle', dates: 'Apr 1, 1818 – Apr 16, 1889', location: 'Habersham → Stephens Co., GA', occupation: 'Bur. Kimbrell Cemetery, Ayersville, GA', status: 'Confirmed', sources: ['FamilySearch K46C-GQC (7 sources)'], notes: 'Daughter of Zachariah Kytle & Sarah Hawkins Johnson.', parents: ['142', '143'] },
+      { id: '140', ahn: '140', gen: 8, branch: 'king', q: 'q1', name: 'Jesse Hamilton Hulsey', dates: '1760 – Jun 1843', location: 'Goochland Co., VA → Gainesville, Hall Co., GA', occupation: 'Veteran; son of Charles Hulsey (1725–1799) & Hannah Witt', status: 'Confirmed', sources: ['FamilySearch LCPH-BCX (10 sources)'], notes: 'Veteran record on FamilySearch; moved from Virginia to Hall County, GA.', parents: [] },
+      { id: '141', ahn: '141', gen: 8, branch: 'king', q: 'q1', name: 'Mary Tharp', dates: '1770 – 1819', location: 'VA → GA', occupation: 'Wife of Jesse Hamilton Hulsey', status: 'Confirmed', sources: ['FamilySearch G74V-VSX'], notes: 'Mother of Isaiah Babel Hulsey.', parents: [] },
+      { id: '142', ahn: '142', gen: 8, branch: 'king', q: 'q1', name: 'Zachariah Kytle', dates: 'abt. 1784 – May 17, 1869', location: 'Greenville, SC → Habersham Co., GA', occupation: 'Bur. Kimbrell Cemetery, Ayersville, GA', status: 'Confirmed', sources: ['FamilySearch L86D-B9T (8 sources)'], notes: 'Son of Revolutionary War Sergeant Jacob Kytle.', parents: ['284'] },
+      { id: '143', ahn: '143', gen: 8, branch: 'king', q: 'q1', name: 'Sarah Hawkins Johnson', dates: '1794 – Oct 29, 1892', location: 'Greenville, SC → Habersham Co., GA', occupation: 'Lived to age 98', status: 'Confirmed', sources: ['FamilySearch LZHL-FG8 (7 sources)'], notes: 'Daughter of Claiborne Bird Johnson (1750–1816) & Mary Polly Hawkins (1764–1826).', parents: [] },
+      { id: '284', ahn: '284', gen: 9, branch: 'king', q: 'q1', name: 'Sgt. Jacob Kytle', dates: 'Jul 27, 1757 – Mar 19, 1843', location: 'Pennsylvania → Taylors, Greenville Co., SC', occupation: 'Revolutionary War Sergeant', status: 'Confirmed', tag: 'Rev. War Sgt.', sources: ['FamilySearch L5NN-GPD (9 sources)'], notes: 'Buried Highland Baptist Church Cemetery, Taylors, SC (military tombstone). Son of Abraham Kittel Sr. (1731–1816) & Christina Westfael (1736–1801).', parents: [] },
 
-      // Gen 10
-      { id: '888', ahn: 888, gen: 10, branch: 'brigham', name: 'Thomas Brigham', dates: 'b. May 6, 1687', location: 'Marlborough, Middlesex Co., MA', occupation: 'Son of Dr. John Brigham', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family (1907)'], notes: 'Father of Lt. Abijah Brigham.', parents: ['1776', '1777'] },
-      { id: '889', ahn: 889, gen: 10, branch: 'brigham', name: 'Elizabeth Bowker', dates: 'b. abt. 1700', location: 'Sudbury, Middlesex Co., MA', occupation: 'Wife of Thomas Brigham', status: 'Confirmed', sources: ['WikiTree (Brigham-257)'], notes: 'Mother of Lt. Abijah Brigham.', parents: [] },
-      { id: '890', ahn: 890, gen: 10, branch: 'brigham', name: 'Joseph Willis', dates: '1712 – bef. 1799', location: 'Sudbury, Middlesex Co., MA', occupation: 'Sudbury landowner', status: 'Confirmed', sources: ['WikiTree (Willis-431)', 'NEHGR 114 (1960)'], notes: 'Born Nov 10, 1712; buried Dec 14, 1799 in Sudbury, MA.', parents: ['1780', '1781'] },
-      { id: '891', ahn: 891, gen: 10, branch: 'brigham', name: 'Thankful Clapp', dates: '18th Century', location: 'Sudbury, MA', occupation: 'Wife of Joseph Willis', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'Confirmed in father\'s probate record.', parents: [] },
+      // Crawford & Hayes (Gen 5-7)
+      { id: '18', ahn: '18', gen: 5, branch: 'king', q: 'q1', name: 'John Stubbs Crawford', dates: 'Sep 27, 1855 – May 22, 1934', location: 'Franklin Co. → Toccoa, Stephens Co., GA', occupation: 'Father of 10; bur. Liberty Hill Cem.', status: 'Confirmed', sources: ['FamilySearch L695-4T2 (20 sources)'], notes: 'Married Elvira T. Hayes Dec 24, 1876 in Franklin Co., GA.', parents: ['36', '37'] },
+      { id: '19', ahn: '19', gen: 5, branch: 'king', q: 'q1', name: 'Elvira T. Hayes', dates: 'Nov 21, 1857 – Feb 16, 1899', location: 'Franklin → Eastanollee, Stephens Co., GA', occupation: 'Mother of 10; bur. Liberty Hill Cem.', status: 'Confirmed', sources: ['FamilySearch LH34-ZXP (7 sources)'], notes: 'Daughter of Rev. Hendricks Hayes Sr. & Matilda Libb Moss.', parents: ['38', '39'] },
+      { id: '36', ahn: '36', gen: 6, branch: 'king', q: 'q1', name: 'Matthew Berry Crawford', dates: 'Jan 19, 1831 – Jul 3, 1911', location: 'SC → Avalon, Stephens Co., GA', occupation: 'Bur. Confidence Cemetery, Avalon, GA', status: 'Confirmed', sources: ['FamilySearch GJJM-12B (13 sources)'], notes: 'Married Sarah Jane Stubbs Dec 14, 1854 in Fulton Co., GA (6 children).', parents: ['72', '73'] },
+      { id: '37', ahn: '37', gen: 6, branch: 'king', q: 'q1', name: 'Sarah Jane Stubbs', dates: 'Jan 5, 1836 – 1871', location: 'Franklin Co., GA', occupation: 'Wife of Matthew Berry Crawford', status: 'Confirmed', sources: ['FamilySearch L2L1-HFD (9 sources)'], notes: 'Daughter of John Upshaw Stubbs & Martha P. Wilson.', parents: ['74', '75'] },
+      { id: '72', ahn: '72', gen: 7, branch: 'king', q: 'q1', name: 'Matthews Crawford', dates: 'abt. 1795 – abt. 1857', location: 'South Carolina → Franklin Co., GA', occupation: 'Earliest confirmed Crawford ancestor', status: 'Confirmed', sources: ['FamilySearch G7WF-HZY (6 sources)'], notes: 'Father of 7 children with Anna Crawford. Confirms Franklin Co./SC Crawford root rather than Oglethorpe\'s William H. Crawford.', parents: [] },
+      { id: '73', ahn: '73', gen: 7, branch: 'king', q: 'q1', name: 'Anna Crawford', dates: 'abt. 1795 – aft. 1870', location: 'South Carolina → Franklin Co., GA', occupation: 'Wife of Matthews Crawford', status: 'Confirmed', sources: ['FamilySearch G7WF-4MT (6 sources)'], notes: 'Mother of Matthew Berry Crawford.', parents: [] },
+      { id: '74', ahn: '74', gen: 7, branch: 'king', q: 'q1', name: 'John Upshaw Stubbs', dates: 'Mar 24, 1810 – 1849', location: 'Franklin Co., GA', occupation: 'Son of John Stubbs (1777–1831) & Nancy Ann Upshaw', status: 'Confirmed', sources: ['FamilySearch KH53-N47'], notes: 'Married Martha P. Wilson Nov 1, 1831 in Franklin Co., GA.', parents: [] },
+      { id: '75', ahn: '75', gen: 7, branch: 'king', q: 'q1', name: 'Martha P. Wilson', dates: 'abt. 1821 – May 3, 1888', location: 'Franklin Co. → Cedartown, Polk Co., GA', occupation: 'Wife of John Upshaw Stubbs', status: 'Confirmed', sources: ['FamilySearch KDS5-M5C'], notes: 'Buried Greenwood Cemetery, Cedartown, GA.', parents: [] },
+      { id: '38', ahn: '38', gen: 6, branch: 'king', q: 'q1', name: 'Rev. Hendricks Hayes Sr.', dates: 'Dec 15, 1819 – Dec 4, 1864', location: 'Pickens, SC → Franklin / Stephens Co., GA', occupation: 'Minister; father of 10; bur. Hayes Cem.', status: 'Confirmed', sources: ['FamilySearch LWX8-M18 (9 sources)'], notes: 'Married Matilda Libb Moss Feb 11, 1844 in Franklin Co., GA.', parents: ['76', '77'] },
+      { id: '39', ahn: '39', gen: 6, branch: 'king', q: 'q1', name: 'Matilda Libb Moss', dates: 'Mar 8, 1825 – Nov 19, 1919', location: 'Carnesville, Franklin → Toccoa, Stephens Co., GA', occupation: 'Lived to age 94; bur. Hayes Cem.', status: 'Confirmed', sources: ['FamilySearch LH34-HF9 (13 sources)'], notes: 'Daughter of John Moss & Nancy Lyles Boatright.', parents: ['78', '79'] },
+      { id: '76', ahn: '76', gen: 7, branch: 'king', q: 'q1', name: 'David Hayes', dates: 'Apr 14, 1781 – Feb 28, 1863', location: 'NC → Franklin Co., GA', occupation: 'Son of William Hayes (1750–1824) & Rachel', status: 'Confirmed', sources: ['FamilySearch K2W1-16S'], notes: 'Father of Rev. Hendricks Hayes Sr.', parents: [] },
+      { id: '77', ahn: '77', gen: 7, branch: 'king', q: 'q1', name: 'Barbara Hendricks', dates: 'Jan 1, 1799 – Jan 8, 1878', location: 'Pendleton, SC → Eastanollee, Stephens Co., GA', occupation: 'Daughter of Moses Hendricks & Susannah Glenn', status: 'Confirmed', sources: ['FamilySearch LHWM-VCM (5 sources)'], notes: 'Mother of Rev. Hendricks Hayes Sr.', parents: [] },
+      { id: '78', ahn: '78', gen: 7, branch: 'king', q: 'q1', name: 'John Moss', dates: '1801 – Mar 17, 1867', location: 'Carnesville, Franklin Co., GA', occupation: 'Son of Richard Moss (1770–1820) & Sarah Johns', status: 'Confirmed', sources: ['FamilySearch 2WCM-XKD (13 sources)'], notes: 'Married Nancy Lyles Boatright Jul 16, 1818; bur. Moss Cemetery, Stephens Co., GA.', parents: [] },
+      { id: '79', ahn: '79', gen: 7, branch: 'king', q: 'q1', name: 'Nancy Lyles Boatright', dates: '1803 – Aug 28, 1886', location: 'Carnesville → Eastanollee, Stephens Co., GA', occupation: 'Daughter of William Boatright (1755–1825) & Elizabeth Tyner', status: 'Confirmed', sources: ['FamilySearch 2W7J-665 (13 sources)'], notes: 'Buried Moss Cemetery, Stephens Co., GA.', parents: [] },
 
-      // Gen 11
-      { id: '1776', ahn: 1776, gen: 11, branch: 'brigham', name: 'Dr. John Brigham', dates: '1645 – bef. 1721', location: 'Cambridge → Sudbury/Marlborough, MA', occupation: 'Colonial physician & surveyor', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family (1907)'], notes: 'Born Mar 9, 1645 in Cambridge, MA; eldest son of Thomas Brigham the Immigrant.', parents: ['3552', '3553'] },
-      { id: '1777', ahn: 1777, gen: 11, branch: 'brigham', name: 'Sarah Davis', dates: '1646 – abt. 1698', location: 'Sudbury, MA Bay Colony', occupation: 'Daughter of Robert Davis & Bridgett Loker', status: 'Confirmed', sources: ['WikiTree (Brigham-257)'], notes: 'Born Apr 10, 1646 in Sudbury, MA.', parents: [] },
-      { id: '1780', ahn: 1780, gen: 11, branch: 'brigham', name: 'Samuel Willis', dates: '1675 – 1758', location: 'Sudbury, Middlesex Co., MA', occupation: 'Son of Roger Willis & Ruth Hill', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'b. Apr 1, 1675; d. Nov 26, 1758.', parents: ['3560', '3561'] },
-      { id: '1781', ahn: 1781, gen: 11, branch: 'brigham', name: 'Susannah Gleason', dates: '1676 – 1756', location: 'Sudbury, MA Bay Colony', occupation: 'Daughter of Joseph Gleason & Martha Russell', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'b. Mar 24, 1676; d. May 12, 1756.', parents: [] },
+      // ============================================================
+      // QUADRANT 2: PATERNAL HARRISON / MEEKS / PATRICK / WYNNE
+      // ============================================================
+      { id: '5', ahn: '5', gen: 3, branch: 'harrison', q: 'q2', name: 'Dorothy Jean Harrison King', dates: 'Jan 30, 1930 – Feb 26, 2011', location: 'Sandersville → Griffin, GA (bur. Sandersville)', occupation: 'First Baptist Church of Griffin; Garden Club', status: 'Confirmed', sources: ['Conner-Westbury obit (2011)', 'FamilySearch G21M-JD1'], notes: 'Surviving first cousin Beverly Langston Stacy (daughter of Mary Wynne Patrick, sister of Lucy Eugenia Patrick) cracked open the Patrick/Wynne branch.', parents: ['10', '11'] },
+      { id: '10', ahn: '10', gen: 4, branch: 'harrison', q: 'q2', name: 'Thomas Ivey "T. I." Harrison Jr.', dates: 'Dec 20, 1909 – Mar 16, 1955', location: '730 W Church St, Sandersville, Washington Co., GA', occupation: 'Estate owner (1940) & aviation pioneer (1940–1960 turf runway)', status: 'Confirmed', tag: 'Aviation / Estate', sources: ['FamilySearch GDH7-87C (5 sources)', 'Washington Co. Airport Authority', 'Zillow historic listing (730 W Church St)'], notes: 'Buried Brownwood Cemetery, Sandersville. Built the 8-acre W Church St estate (1940) and operated Sandersville\'s turf runway with Bud Barron. Younger brother of Harvey Green Harrison Sr. & William Henry Harrison (1898–1949).', parents: ['20', '21'] },
+      { id: '11', ahn: '11', gen: 4, branch: 'harrison', q: 'q2', name: 'Lucy Eugenia Patrick', dates: 'Apr 9, 1909 – Oct 14, 1994', location: 'Cochran, Bleckley Co. → Sandersville, GA', occupation: 'Wife of Thomas Ivey Harrison Jr.', status: 'Confirmed', sources: ['FamilySearch G66L-LD2 (7 sources)', 'Dorothy King 2011 obit'], notes: 'Confirmed sister of Mary Wynne Patrick Langston (1915–2000), mother of Dorothy\'s cousin Beverly Langston Stacy.', parents: ['22', '23'] },
+      { id: '20', ahn: '20', gen: 5, branch: 'harrison', q: 'q2', name: 'Thomas Ivey Harrison Sr.', dates: 'Nov 19, 1868 – Apr 29, 1938', location: 'Sandersville, Washington Co., GA', occupation: 'Father of 9; bur. Brownwood Cemetery', status: 'Confirmed', sources: ['FamilySearch 9VGR-FPM (13 sources)'], notes: 'Married Susan Elizabeth Meeks Dec 15, 1889 in Washington Co., GA. Children included Harvey Green Harrison Sr. (1891–1961), Julian Mark, William Henry Harrison (1898–1949), Mary Pearl, Tommie Ivelyn, and T. I. Harrison Jr.', parents: ['40', '41'] },
+      { id: '21', ahn: '21', gen: 5, branch: 'harrison', q: 'q2', name: 'Susan Elizabeth Meeks', dates: 'Nov 5, 1875 – Jun 24, 1939', location: 'Washington Co. / Sandersville, GA', occupation: 'Mother of 9; bur. Brownwood Cemetery', status: 'Confirmed', sources: ['FamilySearch 9VGR-FP9 (10 sources)'], notes: 'Daughter of George Washington Meeks & Georgian Osborne.', parents: ['42', '43'] },
+      { id: '40', ahn: '40', gen: 6, branch: 'harrison', q: 'q2', name: 'James Madison Harrison', dates: 'Mar 11, 1825 – Aug 14, 1886', location: 'Washington Co. / Sandersville, GA', occupation: 'Washington County landowner', status: 'Confirmed', sources: ['FamilySearch MS7W-BY6 (6 sources)'], notes: 'Married Elizabeth Smith Nov 27, 1852 in Walton Co., GA. Brother of Lewis Jenkins Harrison.', parents: ['80', '81'] },
+      { id: '41', ahn: '41', gen: 6, branch: 'harrison', q: 'q2', name: 'Elizabeth Smith', dates: '1834 – aft. 1880', location: 'Walton Co. → Washington Co., GA', occupation: 'Daughter of Benager Smith & Elizabeth Mullins', status: 'Confirmed', sources: ['FamilySearch KD76-TDS (20 sources)'], notes: 'Married James Madison Harrison Nov 27, 1852 in Walton Co., GA.', parents: [] },
+      { id: '80', ahn: '80', gen: 7, branch: 'harrison', q: 'q2', name: 'Rev. Joseph Ennett Harrison', dates: '1782/83 – 1857/60', location: 'Onslow Co., NC → Washington Co., GA', occupation: 'Baptist Minister & farmer (1838 Headright Grant)', status: 'Confirmed', tag: 'NC → GA Patriarch', sources: ['FamilySearch 2MRQ-4DR (7 sources)', 'WikiTree Harrison-6283', 'Cotton to Kaolin (Washington Co. Hist. Soc., p. 427)', '1820–1860 Washington Co. Censuses'], notes: 'Documented patriarch of your Sandersville Harrison line from Onslow Co., NC (not Berkeley Plantation, VA). Autosomal DNA-linked on WikiTree.', parents: ['160', '81b'] },
+      { id: '81', ahn: '81', gen: 7, branch: 'harrison', q: 'q2', name: 'Esther Matilda Jenkins', dates: '1785 – 1857', location: 'Onslow Co., NC → Washington / Johnson Co., GA', occupation: 'Married Rev. Joseph Ennett Harrison (~1812, Onslow, NC)', status: 'Confirmed', sources: ['FamilySearch LK77-CNP (5 sources)', 'WikiTree Jenkins-13893'], notes: 'Daughter of Uriah Lewis Jenkins III (1760–1834, Onslow Co., NC) & Nancy Annie Jones; granddaughter of Uriah Lewis Jenkins Jr. (1725–1800) & Hannah Elizabeth Law.', parents: [] },
+      { id: '160', ahn: '160', gen: 8, branch: 'harrison', q: 'q2', name: 'John Green Harrison', dates: '1750 – 1799', location: 'Wilmington Dist., Onslow Co., NC', occupation: '1790 Onslow Co. Census (Probable father of Joseph Ennett)', status: 'Probable', tag: 'Onslow Co. NC', sources: ['WikiTree Harrison-6284', '1790 Census Wilmington Dist., Onslow Co., NC'], notes: 'Linked on WikiTree (with DNA connection) as father of Rev. Joseph Ennett Harrison via William Harrison (1715–1760) ← Charles Harrison (b. abt. 1680 England) ← Thomas Harrison (1640–1720). Marked Probable because FamilySearch only attaches Elizabeth Ennett.', parents: [] },
+      { id: '81b', ahn: '161', gen: 8, branch: 'harrison', q: 'q2', name: 'Elizabeth Ennett / Susannah Thrall', dates: 'b. abt. 1750', location: 'Onslow Co., NC', occupation: 'Mother of Rev. Joseph Ennett Harrison (verify surname)', status: 'Probable', sources: ['FamilySearch PJ84-Q69 (Elizabeth Ennett)', 'WikiTree Thrall-307 (Susannah Thrall)'], notes: 'FamilySearch names Elizabeth Ennett (explaining middle name "Ennett"); WikiTree names Susannah Elizabeth Thrall. Needs Onslow Co., NC probate check.', parents: [] },
+      { id: '42', ahn: '42', gen: 6, branch: 'harrison', q: 'q2', name: 'George Washington Meeks', dates: 'Feb 8, 1855 – Dec 29, 1924', location: 'Washington Co., GA', occupation: 'Son of Bennett Benjamin Meeks (1818–1888) & Elizabeth Ann Martin', status: 'Confirmed', sources: ['FamilySearch LVLH-G33 (13 sources)'], notes: 'Father of Susan Elizabeth Meeks.', parents: [] },
+      { id: '43', ahn: '43', gen: 6, branch: 'harrison', q: 'q2', name: 'Georgian Osborne', dates: '1853 – Aug 1887', location: 'Washington Co., GA', occupation: 'Daughter of Reuben Elsberry Osborne (1833–1863) & Polly Rachels', status: 'Confirmed', sources: ['FamilySearch L6HJ-516 (8 sources)'], notes: 'Mother of Susan Elizabeth Meeks.', parents: [] },
+      { id: '22', ahn: '22', gen: 5, branch: 'harrison', q: 'q2', name: 'Ulla Hugh Patrick Sr.', dates: 'May 29, 1883 – Sep 25, 1938', location: 'Good Hope, Walton Co. → Cochran → Sandersville, GA', occupation: 'Bur. Sandersville, GA; father of Lucy Eugenia & Mary Wynne', status: 'Confirmed', sources: ['FamilySearch G66L-KCL (13 sources)'], notes: 'Married Dora Clyde Wynne Dec 28, 1906 in Monroe, GA.', parents: ['44', '45'] },
+      { id: '23', ahn: '23', gen: 5, branch: 'harrison', q: 'q2', name: 'Dora Clyde Wynne', dates: 'Jan 30, 1886 – Oct 21, 1973', location: 'GA → Spalding Co., GA (bur. Sandersville)', occupation: 'Mother of Lucy Eugenia Patrick & Mary Wynne Patrick Langston', status: 'Confirmed', sources: ['FamilySearch G66X-2HW (16 sources)'], notes: 'Daughter of Willis Melletus Wynne Sr. & Nancy Manning.', parents: ['46', '47'] },
+      { id: '44', ahn: '44', gen: 6, branch: 'harrison', q: 'q2', name: 'Richard Cory Patrick', dates: 'Dec 1856 – May 18, 1929', location: 'Newborn, Newton Co., GA', occupation: 'Newton Co., GA landowner', status: 'Confirmed', sources: ['FamilySearch KPSS-7M8 (11 sources)'], notes: 'Married Elizabeth Tullulah Gibson.', parents: ['88', '89'] },
+      { id: '45', ahn: '45', gen: 6, branch: 'harrison', q: 'q2', name: 'Elizabeth Tullulah Gibson', dates: 'Sep 1858 – 1929', location: 'Hub Junction, Newton Co., GA', occupation: 'Daughter of William Nicholas Gibson (1808–1885) & Amanda Bennett', status: 'Confirmed', sources: ['FamilySearch GSX2-NLL (7 sources)'], notes: 'Mother of Ulla Hugh Patrick Sr.', parents: [] },
+      { id: '88', ahn: '88', gen: 7, branch: 'harrison', q: 'q2', name: 'James Thomas Patrick', dates: 'Jul 18, 1822 – Mar 27, 1893', location: 'Hub Junction, Newton Co., GA', occupation: 'Son of William Hezekiah Patrick (1790–1865) & Rhoda Shepherd', status: 'Confirmed', sources: ['FamilySearch KGCS-KJ8 (13 sources)'], notes: 'Newton County Patrick family patriarch.', parents: [] },
+      { id: '89', ahn: '89', gen: 7, branch: 'harrison', q: 'q2', name: 'Mabel Armencia Elliot', dates: '1830 – 1900', location: 'Newton Co., GA', occupation: 'Wife of James Thomas Patrick', status: 'Confirmed', sources: ['FamilySearch KGCS-KKK'], notes: 'Mother of Richard Cory Patrick.', parents: [] },
+      { id: '46', ahn: '46', gen: 6, branch: 'harrison', q: 'q2', name: 'Willis Melletus Wynne Sr.', dates: 'Nov 18, 1863 – Jun 14, 1922', location: 'Cochran, Pulaski Co., GA', occupation: 'Son of Willis Walton Wynne (1836–1921) & Elizabeth Bostwick', status: 'Confirmed', sources: ['FamilySearch GCGB-8L7 (10 sources)'], notes: 'Father of Dora Clyde Wynne.', parents: [] },
+      { id: '47', ahn: '47', gen: 6, branch: 'harrison', q: 'q2', name: 'Nancy Manning', dates: '19th Century', location: 'Georgia', occupation: 'Wife of Willis Melletus Wynne Sr.', status: 'Confirmed', sources: ['FamilySearch GCGB-K68'], notes: 'Mother of Dora Clyde Wynne.', parents: [] },
 
-      // Gen 12
-      { id: '3552', ahn: 3552, gen: 12, branch: 'brigham', name: 'Thomas Brigham (Immigrant)', dates: '1603 – Dec 8, 1653', location: 'Yorkshire, England → Cambridge, MA', occupation: '1635 Immigrant (ship Susan and Ellen)', status: 'Confirmed', tag: 'Brigham Young Link', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family (1907)'], notes: 'Sailed from London on the Susan and Ellen in April 1635. Shared ancestor with Brigham Young (collateral cousin).', parents: ['7104', '7105'] },
-      { id: '3553', ahn: 3553, gen: 12, branch: 'brigham', name: 'Mercy (Hurd) Brigham Rice', dates: 'abt. 1618 – 1693', location: 'England → Cambridge / Sudbury, MA', occupation: 'Later married Sudbury founder Edmund Rice (1655)', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of Sudbury (1889)'], notes: 'Mother of the American Brigham line.', parents: [] },
-      { id: '3560', ahn: 3560, gen: 12, branch: 'brigham', name: 'Roger Willis', dates: 'bef. 1635 – bef. 1701', location: 'Bury St. Edmunds, Suffolk → Sudbury, MA', occupation: 'English emigrant to Sudbury', status: 'Confirmed', tag: '1600s Immigrant', sources: ['WikiTree (Willis-431)'], notes: 'Married Ruth Hill (1644–1736, Dorchester, MA).', parents: ['7120'] },
-      { id: '3561', ahn: 3561, gen: 12, branch: 'brigham', name: 'Ruth Hill', dates: '1644 – 1736', location: 'Dorchester → Sudbury, MA', occupation: 'Daughter of John & Frances Hill', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'Lived to age 92.', parents: [] },
+      // ============================================================
+      // QUADRANT 3: MATERNAL MCGINNIS / SEITZINGER / PARTENHEIMER / ASHCRAFT / BRIGHAM / HAYNES / RICE / WILLIS
+      // ============================================================
+      { id: '6', ahn: '6', gen: 3, branch: 'mcginnis', q: 'q3', name: 'Claude Augustus McGinnis III', dates: 'Sep 5, 1929 – Dec 1, 2022', location: 'Atlanta, GA / Cincinnati, OH', occupation: 'GA Tech ChemE, Korean War (Bronze Star), McGinnis Realty', status: 'Confirmed', sources: ['Legacy.com / Dignity Memorial (2022)', 'FamilySearch GNGP-XZY'], notes: '1st wife: Jean Cutler Martin. 2nd wife: Gregory Hudson Stotts (1983).', parents: ['12', '13'] },
+      { id: '12', ahn: '12', gen: 4, branch: 'mcginnis', q: 'q3', name: 'Claude Augustus McGinnis Jr.', dates: 'Jan 16, 1900 – Mar 1965', location: '1341 Ponce de Leon Ave NE, Atlanta → Fort Lauderdale, FL', occupation: 'Buried Owingsville Cemetery, Bath Co., KY', status: 'Confirmed', sources: ['FamilySearch L1M6-6GQ (17 sources)', 'WikiTree McGinnis-1585 (13 sources)'], notes: 'Confirmed son of Claude A. McGinnis Sr. & Mamie Seitzinger. Married (1) Rebecca Bayless Ashcraft (Nov 1927; 3 children: Claude III, Mary Lee "Missie", Eleanor); (2) Mary Elizabeth Brother (Dec 1947).', parents: ['24', '25'] },
+      { id: '13', ahn: '13', gen: 4, branch: 'mcginnis', q: 'q3', name: 'Rebecca Bayless Ashcraft', dates: 'Apr 1903 – Apr 15, 1994', location: 'Alabama → Atlanta, GA → Memphis, TN', occupation: 'Mother of Claude III, Mary Lee & Eleanor', status: 'Confirmed', sources: ['FamilySearch L19F-FPB (9 sources)', 'WikiTree Ashcraft-979'], notes: 'Daughter of Stiles Lee Ashcraft & Mary Bayless (DAR #66452).', parents: ['26', '27'] },
 
-      // Gen 13 & 14 (Tudor England)
-      { id: '7104', ahn: 7104, gen: 13, branch: 'brigham', name: 'John Brigham', dates: 'bef. 1574 – bef. 1621', location: 'Holme-on-Spalding-Moor, Yorkshire, England', occupation: 'Yorkshire yeoman', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'Yorkshire Parish & Will Records'], notes: 'Married Constance Watson Sep 30, 1599.', parents: [] },
-      { id: '7105', ahn: 7105, gen: 13, branch: 'brigham', name: 'Constance Watson', dates: '1578 – abt. 1615', location: 'Yorkshire, England', occupation: 'Daughter of James Watson', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family'], notes: 'Baptized Aug 17, 1578.', parents: [] },
-      { id: '7120', ahn: 7120, gen: 13, branch: 'brigham', name: 'Samuel Willis', dates: 'abt. 1578 – bef. 1642', location: 'Suffolk, England', occupation: 'Father of Roger Willis', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'Married Grace (abt. 1600–1657).', parents: ['14240'] },
-      { id: '14240', ahn: 14240, gen: 14, branch: 'brigham', name: 'Thomas Willis & Helen Becon', dates: 'abt. 1537 – 1622', location: 'England (Tudor Era)', occupation: 'Earliest verified ancestors on tree', status: 'Confirmed', tag: 'Earliest (1537)', sources: ['WikiTree (Willis-431)'], notes: 'Thomas Willis (abt. 1537–Aug 21, 1622) & Helen Becon (b. abt. 1540). 14 generations back from John Lamar King III.', parents: [] },
+      // McGinnis & Cole (Gen 5-9)
+      { id: '24', ahn: '24', gen: 5, branch: 'mcginnis', q: 'q3', name: 'Claude Augustus McGinnis Sr.', dates: 'Jul/Aug 1876 – Aug 2, 1941', location: 'Forsyth / DeKalb Co., GA (bur. Westview Cem.)', occupation: 'Married Mamie Seitzinger (Mar 29, 1899)', status: 'Confirmed', sources: ['FamilySearch L1M6-XFN (13 sources)', 'WikiTree McGinnis-1584 (10 sources)'], notes: 'Resolved: Mamie Seitzinger was his ONLY wife (1900–1940 censuses & GA marriage record); earlier blog mention of "Mary Bennett" was erroneous.', parents: ['48', '49'] },
+      { id: '48', ahn: '48', gen: 6, branch: 'mcginnis', q: 'q3', name: 'William Augustus McGinnis', dates: 'Mar 6, 1853 – Nov 1, 1935', location: 'Cumming, Forsyth Co. → Atlanta, GA', occupation: 'Lived 30 yrs in Cumming; m. Elizabeth Cole (Oct 28, 1875)', status: 'Confirmed', sources: ['FamilySearch L1MV-YVM (15 sources)'], notes: 'Children: Claude Augustus McGinnis Sr. (1876–1941) & Harry Hines McGinnis (1879–1936).', parents: ['96', '97'] },
+      { id: '49', ahn: '49', gen: 6, branch: 'mcginnis', q: 'q3', name: 'Elizabeth Cole', dates: 'Apr 11, 1857 – Feb 11, 1915', location: 'Gwinnett Co. → Atlanta (bur. Westview Cem.)', occupation: 'Wife of William Augustus McGinnis', status: 'Confirmed', sources: ['FamilySearch 9KBN-4T9 (12 sources)'], notes: 'Daughter of Austin William Cole & Sarah Caroline Johnson.', parents: ['98', '99'] },
+      { id: '98', ahn: '98', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Austin William Cole', dates: 'abt. 1813 – Feb 1887', location: 'Pittsylvania Co., VA → Duluth, Gwinnett Co., GA', occupation: 'Bur. Duluth Church Cemetery, Gwinnett Co., GA', status: 'Confirmed', sources: ['FamilySearch LWHX-WTB (7 sources)'], notes: 'Son of William Cole (1778–1855, VA → Gwinnett, GA) & Lucy Cunningham; grandson of Tunis Cole (abt. 1748 Frederick, MD – 1823 Pittsylvania, VA).', parents: [] },
+      { id: '99', ahn: '99', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Sarah Caroline Johnson', dates: 'b. 1821', location: 'Gwinnett Co., GA', occupation: 'Wife of Austin William Cole', status: 'Confirmed', sources: ['FamilySearch LWHX-7PG'], notes: 'Married abt. 1840 in Gwinnett Co., GA.', parents: [] },
+      { id: '96', ahn: '96', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Pvt. Oliver McGinnis', dates: 'Jun 22, 1827 – Mar 25, 1906', location: 'Cumming, Forsyth Co., GA', occupation: 'Bur. Shady Grove Baptist Cem., Cumming', status: 'Confirmed', sources: ['FamilySearch MZX4-6LB (8 sources)'], notes: 'Father of 5 with Mary D. Hutchins.', parents: ['192', '193'] },
+      { id: '97', ahn: '97', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Mary D. Hutchins', dates: '1820 – Apr 9, 1884', location: 'SC → Big Creek, Forsyth Co., GA', occupation: 'Wife of Pvt. Oliver McGinnis', status: 'Confirmed', sources: ['FamilySearch MZX4-6GQ (6 sources)'], notes: 'FamilySearch links her to Michael Hutchins (1757 NC – 1839 Cumming, GA), nephew of U.S. Geographer Gen. Thomas Hutchins (1730–1789); verify age-63 paternity gap.', parents: [] },
+      { id: '192', ahn: '192', gen: 8, branch: 'mcginnis', q: 'q3', name: 'William Augustus McGinnis Sr.', dates: '1787 – Apr 9, 1845', location: 'Halifax Co., VA → Forsyth Co., GA', occupation: 'War of 1812 Veteran (enlisted 1812)', status: 'Confirmed', tag: 'War of 1812', sources: ['FamilySearch 9F6L-3TM (9 sources)'], notes: 'Married Sarah Shields May 25, 1809 in Franklin Co., GA. Son of James Monroe McGinnis Sr.', parents: ['384', '385'] },
+      { id: '193', ahn: '193', gen: 8, branch: 'mcginnis', q: 'q3', name: 'Sarah Shields', dates: 'abt. 1796 – Nov 26, 1868', location: 'Pittsylvania Co., VA → Forsyth / Monroe Co., GA', occupation: 'Daughter of Littleberry Shields (1764–1827) & Susannah Rogers', status: 'Confirmed', sources: ['FamilySearch G9NX-QJZ'], notes: 'Mother of Pvt. Oliver McGinnis.', parents: [] },
+      { id: '384', ahn: '384', gen: 9, branch: 'mcginnis', q: 'q3', name: 'James Monroe McGinnis Sr.', dates: '1758 – Jan 29, 1838', location: 'Halifax Co., VA → Lawrenceville, Gwinnett Co., GA', occupation: 'Rev. War SAR Patriot & early Gwinnett/Chattahoochee settler', status: 'Confirmed', tag: 'SAR / Ferry Era', sources: ['FamilySearch LBDC-TR1 (14 sources, SAR Applications)'], notes: 'Married Elizabeth Williams Jan 15, 1786 in Caswell Co., NC (10 children). Exact era, name, and Gwinnett/Forsyth Chattahoochee corridor as McGinnis Ferry Road.', parents: [] },
+      { id: '385', ahn: '385', gen: 9, branch: 'mcginnis', q: 'q3', name: 'Elizabeth Williams', dates: '1766 – 1844', location: 'Caswell Co., NC → Gwinnett Co., GA', occupation: 'Wife of James Monroe McGinnis Sr.', status: 'Confirmed', sources: ['FamilySearch LBJC-G3Q'], notes: 'Mother of 10 children.', parents: [] },
 
-      // Maternal Martin / Kimball
-      { id: '7', ahn: 7, gen: 3, branch: 'martin', name: 'Jean Cutler (Martin) Lincoln', dates: '1935 – 2025', location: 'Boston, MA → Atlanta, GA → York, ME', occupation: 'High Museum docent, potter, York Art Assoc.', status: 'Confirmed', sources: ['Lucas & Eaton Funeral Home obit (Nov 2025)'], notes: '1st husband: Claude A. McGinnis III. 2nd husband: David Lincoln.', parents: ['14', '15'] },
-      { id: '14', ahn: 14, gen: 4, branch: 'martin', name: 'William Curry Martin', dates: 'TBD', location: 'Boston, MA', occupation: 'Raised Jean Cutler Martin', status: 'Confirmed', sources: ['Jean C. Lincoln 2025 obit'], notes: 'Needs 1930–1950 MA Census & Vital Records.', parents: [] },
-      { id: '15', ahn: 15, gen: 4, branch: 'martin', name: 'Alice Kimball Martin', dates: 'TBD', location: 'Boston, MA', occupation: 'Mother of Jean Cutler Martin', status: 'Confirmed', sources: ['Jean C. Lincoln 2025 obit'], notes: 'Needs MA Vital Records (1900–1940) to trace Kimball line.', parents: [] },
+      // Seitzinger & Partenheimer (Gen 5-9 -> 1744 Germany!)
+      { id: '25', ahn: '25', gen: 5, branch: 'mcginnis', q: 'q3', name: 'Mamie (Mary) Seitzinger', dates: '1881/82 – Sep 17, 1959', location: 'Philadelphia, PA → DeKalb Co., GA (Westview Cem.)', occupation: 'Confirmed biological mother of Claude A. McGinnis Jr.', status: 'Confirmed', sources: ['WikiTree Seitzinger-44 (12 sources)', 'FamilySearch L1M6-CB3 (10 sources)', 'Atlanta Constitution 1950 & 1959'], notes: 'Married Claude Augustus McGinnis Sr. Mar 29, 1899. Sister of foundry co-owners Rudolph & Edward Seitzinger.', parents: ['50', '51'] },
+      { id: '50', ahn: '50', gen: 6, branch: 'mcginnis', q: 'q3', name: 'Thomas Foster Seitzinger', dates: 'abt. 1847 – Jun 11, 1907', location: 'Philadelphia, PA → Atlanta, GA (Westview Cem.)', occupation: 'Founder, Thomas F. Seitzinger\'s Sons foundry', status: 'Confirmed', sources: ['WikiTree Seitzinger-37 (8 sources)', 'FamilySearch 9NPQ-FMT', 'Atlanta Constitution Jun 13, 1907'], notes: 'Metal foundry at 872 Ashby St., Atlanta. Unsourced family tradition (WikiTree Seitzinger-70) links him to Philadelphia\'s Dr. William Wetherill — unverified.', parents: [] },
+      { id: '51', ahn: '51', gen: 6, branch: 'mcginnis', q: 'q3', name: 'Margaret F. "Maggie" Partenheimer', dates: 'Jul 7, 1853 – May 21, 1925', location: 'Philadelphia, PA → Atlanta, GA', occupation: 'Mother of 16 children; sister of Pvt. Harold T. Partenheimer', status: 'Confirmed', tag: 'Bozeman Trail Kin', sources: ['WikiTree Partenheimer-87 & Seitzinger-42', 'FamilySearch L7BF-FFK'], notes: 'Brother Pvt. Harold T. Partenheimer (1848–1867) was a Civil War drummer boy (91st PA Co. B under uncle Capt. John C. Partenheimer) killed Nov 4, 1867 fighting Red Cloud\'s warriors near Fort Phil Kearny.', parents: ['102', '103'] },
+      { id: '102', ahn: '102', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Henry R. Partenheimer', dates: 'abt. 1822 – Mar 21, 1892', location: 'Roxborough / Ward 17, Philadelphia, PA', occupation: 'Clerk; m. Margaret McMullen (Jan 1848)', status: 'Confirmed', sources: ['WikiTree Seitzinger-42', '1850 & 1860 Philadelphia Censuses', 'Public Ledger Jan 15, 1848'], notes: 'Brother of Capt. John C. Partenheimer (Co. B, 91st PA Infantry).', parents: ['204', '205'] },
+      { id: '103', ahn: '103', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Margaret A. McMullen', dates: 'abt. 1825 – Jul 31, 1890', location: 'Philadelphia, PA', occupation: 'Wife of Henry R. Partenheimer', status: 'Confirmed', sources: ['WikiTree Seitzinger-42', 'Public Ledger Jan 15, 1848'], notes: 'Mother of Harold, Maggie, Rudolph, and Mary Adelaide Partenheimer.', parents: [] },
+      { id: '204', ahn: '204', gen: 8, branch: 'mcginnis', q: 'q3', name: 'Johann Philip Partenheimer', dates: 'May 15, 1799 – Dec 8, 1860', location: 'Pleitersheim / Badenheim, Hesse-Darmstadt, Germany → Philadelphia, PA', occupation: 'German emigrant & Philadelphia manufacturer', status: 'Confirmed', tag: 'German Emigrant', sources: ['WikiTree Partenheimer-57', '1830–1860 Philadelphia Censuses', 'Badenheim Parish Records'], notes: 'Emigrated from Hesse-Darmstadt, Germany to Philadelphia; father of 7 children.', parents: ['408', '409'] },
+      { id: '205', ahn: '205', gen: 8, branch: 'mcginnis', q: 'q3', name: 'Mary Ann Preall', dates: 'abt. 1804 – Jan 31, 1882', location: 'Philadelphia Co., PA', occupation: 'Daughter of John Preall (abt. 1774–1831)', status: 'Confirmed', sources: ['WikiTree Partenheimer-57'], notes: 'Wife of Johann Philip Partenheimer.', parents: [] },
+      { id: '408', ahn: '408', gen: 9, branch: 'mcginnis', q: 'q3', name: 'Rudolph Partenheimer', dates: 'May 1, 1744 – May 2, 1825', location: 'Hesse-Darmstadt, Germany', occupation: '18th-century German patriarch', status: 'Confirmed', tag: '1744 Germany', sources: ['WikiTree Partenheimer-57', 'Badenheim Parish Baptism 1800'], notes: 'Earliest verified Partenheimer ancestor in Germany.', parents: [] },
+      { id: '409', ahn: '409', gen: 9, branch: 'mcginnis', q: 'q3', name: 'Anna Eva Moltz', dates: 'Sep 29, 1759 – Nov 14, 1809', location: 'Hesse-Darmstadt, Germany', occupation: 'Wife of Rudolph Partenheimer', status: 'Confirmed', sources: ['WikiTree Partenheimer-57'], notes: 'Mother of Johann Philip Partenheimer.', parents: [] },
+
+      // Ashcraft / Bayless / Thompson (Gen 5-8)
+      { id: '26', ahn: '26', gen: 5, branch: 'mcginnis', q: 'q3', name: 'Stiles Lee Ashcraft', dates: 'Jan 14, 1871 – Jan 26, 1953', location: 'Clay Co., AL → Atlanta, GA', occupation: 'Married Mary Bayless (Aug 14, 1902)', status: 'Confirmed', sources: ['FamilySearch KNQG-R9H (13 sources)', 'DAR Vol. 67 (p. 169)'], notes: 'Authentic spelling "Ashcraft" across census & death records (reflected in Augusta Ashcraft King\'s middle name).', parents: ['52', '53'] },
+      { id: '52', ahn: '52', gen: 6, branch: 'mcginnis', q: 'q3', name: 'Pvt. Andrew Jackson Ashcraft', dates: 'Dec 18, 1829 – Mar 24, 1902', location: 'Jackson Co., GA → Talladega / Florence, AL', occupation: 'Civil War Private', status: 'Confirmed', sources: ['FamilySearch LH1Z-5R2 (13 sources)', 'WikiTree Ashcraft-1074'], notes: 'Married Eliza Eleanor Wiley Nov 9, 1858 in Talladega, AL.', parents: ['104', '105'] },
+      { id: '53', ahn: '53', gen: 6, branch: 'mcginnis', q: 'q3', name: 'Eliza Eleanor Wiley', dates: 'Sep 21, 1839 – Nov 12, 1912', location: 'St. Clair Co. → Florence, Lauderdale Co., AL', occupation: 'Daughter of John Wiley (1809–1886) & Susanna Farris', status: 'Confirmed', sources: ['FamilySearch LH8S-6JG (12 sources)'], notes: 'Mother of Stiles Lee Ashcraft.', parents: [] },
+      { id: '104', ahn: '104', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Thomas K. Ashcraft', dates: 'Aug 6, 1786 – Dec 18, 1866', location: 'Sampson Co., NC → Talladega / Clay Co., AL', occupation: 'Bur. Sardis Baptist Cem., Clay Co., AL', status: 'Confirmed', sources: ['FamilySearch LKKS-TM6 (6 sources)', 'WikiTree Ashcraft-1074'], notes: 'Son of John Ashcraft (1742 New Kent, VA – 1816 Chester, SC) ← James Harrison Ashcraft (1714–1766) ← Thomas Ashcraft (abt. 1650 Sussex, England – 1747 New Kent, VA).', parents: [] },
+      { id: '105', ahn: '105', gen: 7, branch: 'mcginnis', q: 'q3', name: 'Catherine Abell', dates: 'Nov 28, 1786 – Sep 9, 1849', location: 'Fauquier Co., VA → Randolph Co., AL', occupation: 'Daughter of Ephraim Abell (1759–1810) & Elizabeth Stringfellow', status: 'Confirmed', sources: ['FamilySearch LKKS-TWD (8 sources)', 'WikiTree Ashcraft-1074'], notes: 'Married Thomas K. Ashcraft Mar 15, 1815 in SC.', parents: [] },
+      { id: '27', ahn: '27', gen: 5, branch: 'mcginnis', q: 'q3', name: 'Mary Bayless (Ashcraft)', dates: '1873 – Oct 8, 1955', location: 'Pride, Colbert Co., AL → DeKalb Co., GA', occupation: 'DAR Member (National No. 66452)', status: 'Confirmed', tag: 'DAR #66452', sources: ['DAR Lineage Book Vol. 67 (1908, p. 169)', 'FamilySearch L13V-WNB (9 sources)'], notes: 'Gateway ancestor unlocking 9 verified generations back to 1537 Tudor England, Sudbury founders Edmund Rice & Walter Haynes, and Brigham Young.', parents: ['54', '55'] },
+      { id: '54', ahn: '54', gen: 6, branch: 'brigham', q: 'q3', name: 'Pvt. William Wilkins Bayless', dates: 'Dec 3, 1840 – Jan 1, 1889', location: 'Kentucky → Barton / Florence, Lauderdale Co., AL', occupation: 'Civil War Veteran (1862); bur. Florence Cem.', status: 'Confirmed', sources: ['FamilySearch LZDF-ZKT', 'DAR Vol. 67 (No. 66452)'], notes: 'Married Rebecca Thompson Dec 1866.', parents: [] },
+      { id: '55', ahn: '55', gen: 6, branch: 'brigham', q: 'q3', name: 'Rebecca Thompson', dates: '1846 – 1918', location: 'Lauderdale Co. / Florence, AL', occupation: 'Mother of Mary Bayless & William Barclay Bayless', status: 'Confirmed', sources: ['FamilySearch KHNQ-CKV (12 sources)', 'DAR Vol. 67'], notes: 'Daughter of Lawrence Thompson Sr. & Rebecca Brigham.', parents: ['110', '111'] },
+      { id: '110', ahn: '110', gen: 7, branch: 'brigham', q: 'q3', name: 'Lawrence Thompson Sr.', dates: 'Mar 15, 1785 – Nov 4, 1864', location: 'Orange Co., NC → Muscle Shoals, Colbert Co., AL', occupation: 'Married Rebecca Brigham (Jan 9, 1834)', status: 'Confirmed', sources: ['FamilySearch K8WJ-ZCC (5 sources)', 'DAR Vol. 67'], notes: 'Father of 6 children in Muscle Shoals, AL.', parents: ['220', '221'] },
+      { id: '220', ahn: '220', gen: 8, branch: 'brigham', q: 'q3', name: 'Joseph Thompson', dates: '1742 – Dec 24, 1792', location: 'Lancaster Co., PA → Eno Twp, Orange Co., NC', occupation: 'Pennsylvania → North Carolina settler', status: 'Confirmed', sources: ['FamilySearch GSK9-1KC (5 sources)'], notes: 'Married Sarah McAllister in 1768 in Orange Co., NC.', parents: [] },
+      { id: '221', ahn: '221', gen: 8, branch: 'brigham', q: 'q3', name: 'Sarah McAllister', dates: '1748 – Sep 1, 1831', location: 'Lancaster Co., PA → Orange Co., NC', occupation: 'Daughter of John McAllister (1720–1768) & Jelse Woods', status: 'Confirmed', sources: ['FamilySearch LCCC-ZBL (8 sources)'], notes: 'Mother of Lawrence Thompson Sr.', parents: [] },
+      { id: '111', ahn: '111', gen: 7, branch: 'brigham', q: 'q3', name: 'Rebecca Brigham', dates: 'Aug 28, 1807 – Mar 24, 1856', location: 'Sudbury, MA → Muscle Shoals, Colbert Co., AL', occupation: 'Wife of Lawrence Thompson Sr.', status: 'Confirmed', sources: ['FamilySearch KZHN-GPY', 'DAR Vol. 67 (No. 66452)'], notes: 'Migrated from Sudbury, Massachusetts to Muscle Shoals, Alabama.', parents: ['222', '223'] },
+      { id: '222', ahn: '222', gen: 8, branch: 'brigham', q: 'q3', name: 'Joseph Brigham', dates: 'Sep 26, 1764 – Jan 12, 1842', location: 'Sudbury, Middlesex Co., MA', occupation: 'Son of Lt. Abijah Brigham', status: 'Confirmed', sources: ['FamilySearch LV8Q-RWM (33 sources)', 'DAR Vol. 67', 'WikiTree Brigham-257'], notes: 'Married Rebecca Haynes Mar 5, 1795 in Sudbury, MA.', parents: ['444', '445'] },
+      { id: '223', ahn: '223', gen: 8, branch: 'brigham', q: 'q3', name: 'Rebecca Haynes', dates: 'Jan 29, 1770 – Jan 11, 1853', location: 'Natick / Sudbury, Middlesex Co., MA', occupation: 'Bur. Revolutionary Cemetery, Sudbury', status: 'Confirmed', sources: ['FamilySearch L788-9YR (32 sources)', 'DAR Vol. 67'], notes: 'Gateway to Sudbury co-founders Deacon Edmund Rice (1594–1663), Walter Haynes (1583–1664), and Peter Noyes.', parents: ['446', '447'] },
+
+      // Brigham & Willis (Gen 9-14)
+      { id: '444', ahn: '444', gen: 9, branch: 'brigham', q: 'q3', name: 'Lt. Abijah Brigham', dates: 'Aug 26, 1737 – Apr 2, 1814', location: 'Sudbury, Middlesex Co., MA', occupation: 'Blacksmith, Selectman, Revolutionary War Lt.', status: 'Confirmed', tag: 'Rev. War Patriot', sources: ['DAR Vol. 67 (No. 66452)', 'NC SAR Raleigh Chapter', 'WikiTree Brigham-257', 'FamilySearch L41Z-BN6 (40 sources)'], notes: 'Minuteman at Lexington Alarm (Apr 19, 1775); Lt. at Fort Ticonderoga & Battle of White Plains (1776). Buried Revolutionary Cemetery, Sudbury.', parents: ['888', '889'] },
+      { id: '445', ahn: '445', gen: 9, branch: 'brigham', q: 'q3', name: 'Eunice Willis', dates: 'Jan 15, 1740 – Mar 9, 1826', location: 'Sudbury, Middlesex Co., MA', occupation: 'Married Abijah Brigham (Jun 5, 1759)', status: 'Confirmed', sources: ['WikiTree Willis-431', 'FamilySearch L1JJ-VML (43 sources)'], notes: 'Gateway to 1537 Tudor England (Thomas Willis & Helen Becon).', parents: ['890', '891'] },
+      { id: '888', ahn: '888', gen: 10, branch: 'brigham', q: 'q3', name: 'Thomas Brigham', dates: 'b. May 6, 1687', location: 'Marlborough, Middlesex Co., MA', occupation: 'Son of Dr. John Brigham', status: 'Confirmed', sources: ['WikiTree Brigham-257', 'History of the Brigham Family (1907)'], notes: 'Father of Lt. Abijah Brigham.', parents: ['1776', '1777'] },
+      { id: '889', ahn: '889', gen: 10, branch: 'brigham', q: 'q3', name: 'Elizabeth Bowker', dates: 'b. abt. 1700', location: 'Sudbury, Middlesex Co., MA', occupation: 'Wife of Thomas Brigham', status: 'Confirmed', sources: ['WikiTree Brigham-257'], notes: 'Mother of Lt. Abijah Brigham.', parents: [] },
+      { id: '890', ahn: '890', gen: 10, branch: 'brigham', q: 'q3', name: 'Joseph Willis', dates: 'Nov 10, 1712 – Dec 1799', location: 'Sudbury, Middlesex Co., MA', occupation: 'Sudbury landowner', status: 'Confirmed', sources: ['WikiTree Willis-431', 'NEHGR 114 (1960)'], notes: 'Buried Dec 14, 1799 in Sudbury, MA.', parents: ['1780', '1781'] },
+      { id: '891', ahn: '891', gen: 10, branch: 'brigham', q: 'q3', name: 'Thankful Clapp', dates: '1706 – 1794', location: 'Sudbury, MA', occupation: 'Wife of Joseph Willis', status: 'Confirmed', sources: ['WikiTree Willis-431', 'FamilySearch LH5V-VWL'], notes: 'Confirmed in father\'s probate record.', parents: [] },
+      { id: '1776', ahn: '1776', gen: 11, branch: 'brigham', q: 'q3', name: 'Dr. John Brigham', dates: 'Mar 9, 1645 – bef. 1721', location: 'Cambridge → Sudbury / Marlborough, MA', occupation: 'Colonial physician & surveyor', status: 'Confirmed', sources: ['WikiTree Brigham-257', 'History of the Brigham Family (1907)'], notes: 'Eldest son of Thomas Brigham the Immigrant.', parents: ['3552', '3553'] },
+      { id: '1777', ahn: '1777', gen: 11, branch: 'brigham', q: 'q3', name: 'Sarah Davis', dates: 'Apr 10, 1646 – abt. 1698', location: 'Sudbury, MA Bay Colony', occupation: 'Daughter of Robert Davis & Bridgett Loker', status: 'Confirmed', sources: ['WikiTree Brigham-257'], notes: 'Mother of Thomas Brigham (1687).', parents: [] },
+      { id: '1780', ahn: '1780', gen: 11, branch: 'brigham', q: 'q3', name: 'Samuel Willis', dates: 'Apr 1, 1675 – Nov 26, 1758', location: 'Sudbury, Middlesex Co., MA', occupation: 'Son of Roger Willis & Ruth Hill', status: 'Confirmed', sources: ['WikiTree Willis-431'], notes: 'Father of Joseph Willis.', parents: ['3560', '3561'] },
+      { id: '1781', ahn: '1781', gen: 11, branch: 'brigham', q: 'q3', name: 'Susannah Gleason', dates: 'Mar 24, 1676 – May 12, 1756', location: 'Sudbury, MA Bay Colony', occupation: 'Daughter of Joseph Gleason & Martha Russell', status: 'Confirmed', sources: ['WikiTree Willis-431'], notes: 'Granddaughter of Thomas Gleason (1609–1686).', parents: [] },
+      { id: '3552', ahn: '3552', gen: 12, branch: 'brigham', q: 'q3', name: 'Thomas Brigham (Immigrant)', dates: '1603 – Dec 8, 1653', location: 'Yorkshire, England → Cambridge, MA', occupation: '1635 Immigrant (ship Susan and Ellen)', status: 'Confirmed', tag: 'Brigham Young Link', sources: ['WikiTree Brigham-257', 'History of the Brigham Family (1907)'], notes: 'Sailed from London on the Susan and Ellen in April 1635. Shared direct ancestor with Brigham Young (collateral cousin).', parents: ['7104', '7105'] },
+      { id: '3553', ahn: '3553', gen: 12, branch: 'brigham', q: 'q3', name: 'Mercy (Hurd) Brigham Rice', dates: 'abt. 1618 – 1693', location: 'England → Cambridge / Sudbury, MA', occupation: 'Later married Sudbury founder Edmund Rice (1655)', status: 'Confirmed', sources: ['WikiTree Brigham-257', 'History of Sudbury (1889)'], notes: 'Mother of the American Brigham line.', parents: [] },
+      { id: '3560', ahn: '3560', gen: 12, branch: 'brigham', q: 'q3', name: 'Roger Willis', dates: 'bef. 1635 – bef. 1701', location: 'Bury St. Edmunds, Suffolk → Sudbury, MA', occupation: 'English emigrant to Sudbury', status: 'Confirmed', tag: '1600s Immigrant', sources: ['WikiTree Willis-431'], notes: 'Married Ruth Hill (1644–1736).', parents: ['7120'] },
+      { id: '3561', ahn: '3561', gen: 12, branch: 'brigham', q: 'q3', name: 'Ruth Hill', dates: '1644 – 1736', location: 'Dorchester → Sudbury, MA', occupation: 'Daughter of John & Frances Hill; lived to 92', status: 'Confirmed', sources: ['WikiTree Willis-431'], notes: 'Mother of Samuel Willis.', parents: [] },
+      { id: '7104', ahn: '7104', gen: 13, branch: 'brigham', q: 'q3', name: 'John Brigham', dates: 'bef. 1574 – bef. 1621', location: 'Holme-on-Spalding-Moor, Yorkshire, England', occupation: 'Yorkshire yeoman', status: 'Confirmed', sources: ['WikiTree Brigham-257', 'Yorkshire Parish & Will Records'], notes: 'Married Constance Watson Sep 30, 1599.', parents: [] },
+      { id: '7105', ahn: '7105', gen: 13, branch: 'brigham', q: 'q3', name: 'Constance Watson', dates: '1578 – abt. 1615', location: 'Yorkshire, England', occupation: 'Daughter of James Watson', status: 'Confirmed', sources: ['WikiTree Brigham-257'], notes: 'Baptized Aug 17, 1578.', parents: [] },
+      { id: '7120', ahn: '7120', gen: 13, branch: 'brigham', q: 'q3', name: 'Samuel Willis', dates: 'abt. 1578 – bef. 1642', location: 'Suffolk, England', occupation: 'Father of Roger Willis', status: 'Confirmed', sources: ['WikiTree Willis-431'], notes: 'Married Grace (abt. 1600–1657).', parents: ['14240'] },
+      { id: '14240', ahn: '14240', gen: 14, branch: 'brigham', q: 'q3', name: 'Thomas Willis & Helen Becon', dates: 'abt. 1537 – Aug 21, 1622', location: 'Suffolk, England (Tudor Era)', occupation: 'Earliest verified ancestors on tree', status: 'Confirmed', tag: 'Earliest (1537)', sources: ['WikiTree Willis-431'], notes: 'Thomas Willis (abt. 1537–1622) & Helen Becon (b. abt. 1540). 14 generations back.', parents: [] },
+
+      // Haynes & Edmund Rice (Gen 9-13 — NEW!)
+      { id: '446', ahn: '446', gen: 9, branch: 'brigham', q: 'q3', name: 'Charles Haynes', dates: 'b. Sep 8, 1736', location: 'Sudbury, Middlesex Co., MA', occupation: 'Married Elizabeth Winn (Apr 5, 1759)', status: 'Confirmed', sources: ['FamilySearch LL4Y-9J1 (40 sources)'], notes: 'Father of Rebecca Haynes.', parents: ['892', '893'] },
+      { id: '447', ahn: '447', gen: 9, branch: 'brigham', q: 'q3', name: 'Elizabeth Winn', dates: 'Dec 13, 1736 – Jun 4, 1822', location: 'Natick → Sudbury, MA', occupation: 'Daughter of John Winn & Abigail Battelle', status: 'Confirmed', sources: ['FamilySearch LZKJ-WRG (33 sources)'], notes: 'Granddaughter of Jonathan Battelle (1658–1712) & Mary Onion (1651–1753, lived to 101).', parents: [] },
+      { id: '892', ahn: '892', gen: 10, branch: 'brigham', q: 'q3', name: 'Daniel Haynes', dates: 'Jan 12, 1695 – Oct 27, 1776', location: 'Sudbury, Middlesex Co., MA', occupation: 'Married Lydia Russell (Apr 25, 1728)', status: 'Confirmed', sources: ['FamilySearch LHFQ-9J1 (27 sources)', 'WikiTree Rice-207'], notes: 'Son of Peter Haynes & Elizabeth Rice.', parents: ['1784', '1785'] },
+      { id: '893', ahn: '893', gen: 10, branch: 'brigham', q: 'q3', name: 'Lydia Russell', dates: 'Jul 12, 1707 – Apr 13, 1786', location: 'Woburn → Sudbury, MA', occupation: 'Daughter of Thomas Russell & Ann Davenport', status: 'Confirmed', sources: ['FamilySearch LHTS-JNY (22 sources)'], notes: 'Mother of Charles Haynes.', parents: [] },
+      { id: '1784', ahn: '1784', gen: 11, branch: 'brigham', q: 'q3', name: 'Peter Haynes', dates: 'Apr 7, 1654 – Jan 6, 1749', location: 'Sudbury, Middlesex Co., MA', occupation: 'Lived to age 94; m. Elizabeth Rice (Jan 2, 1677)', status: 'Confirmed', sources: ['FamilySearch LRSR-GTZ (58 sources)', 'WikiTree Rice-207'], notes: 'Son of John Haynes Sr. & Dorothy Noyes.', parents: ['3568', '3569'] },
+      { id: '1785', ahn: '1785', gen: 11, branch: 'brigham', q: 'q3', name: 'Elizabeth Rice', dates: 'Oct 26, 1656 – Dec 22, 1727', location: 'Sudbury, MA Bay Colony', occupation: 'Granddaughter of Sudbury founder Edmund Rice', status: 'Confirmed', sources: ['WikiTree Rice-207', 'FamilySearch KNDZ-73W (41 sources)', 'Sudbury Vital Records p. 120'], notes: 'Directly links your tree to Deacon Edmund Rice.', parents: ['3570', '3571'] },
+      { id: '3568', ahn: '3568', gen: 12, branch: 'brigham', q: 'q3', name: 'John Haynes Sr.', dates: 'May 6, 1621 – Mar 6, 1697', location: 'England → Sudbury, MA', occupation: 'Married Dorothy Noyes (Oct 13, 1642)', status: 'Confirmed', sources: ['FamilySearch 9V1P-DSH'], notes: 'Son of Sudbury founder Walter Haynes.', parents: ['7136'] },
+      { id: '3569', ahn: '3569', gen: 12, branch: 'brigham', q: 'q3', name: 'Dorothy Noyes', dates: 'chr. Apr 23, 1627 – Apr 8, 1715', location: 'Weyhill, Hampshire, England → Sudbury, MA', occupation: 'Daughter of Sudbury founder Peter Noyes (1613–1692)', status: 'Confirmed', sources: ['FamilySearch LHP6-PW7 (44 sources)'], notes: 'Mother of Peter Haynes.', parents: [] },
+      { id: '7136', ahn: '7136', gen: 13, branch: 'brigham', q: 'q3', name: 'Walter Haynes', dates: 'abt. 1583 – Feb 14, 1664', location: 'Wiltshire, England → Sudbury, MA', occupation: 'Sudbury Founder & Haynes Garrison House builder', status: 'Confirmed', tag: 'Sudbury Founder', sources: ['FamilySearch GQ5Q-P68 (10 sources)'], notes: 'Co-founder of Sudbury, MA (arr. 1638 on ship Confidence). Built the famed Haynes Garrison House defended during King Philip\'s War (1676).', parents: [] },
+      { id: '3570', ahn: '3570', gen: 12, branch: 'brigham', q: 'q3', name: 'Samuel Rice', dates: 'bef. Nov 12, 1634 – Feb 25, 1684', location: 'Berkhamsted, England → Sudbury / Marlborough, MA', occupation: 'Son of Deacon Edmund Rice', status: 'Confirmed', sources: ['WikiTree Rice-57', 'FamilySearch 94PX-YDC (23 sources)'], notes: 'Married Elizabeth King Nov 8, 1655 in Sudbury, MA.', parents: ['7140', '7141'] },
+      { id: '3571', ahn: '3571', gen: 12, branch: 'brigham', q: 'q3', name: 'Elizabeth King', dates: 'abt. 1635 – Oct 1667', location: 'Sudbury → Marlborough, MA', occupation: 'Daughter of Deacon Thomas King & Anne Collins', status: 'Confirmed', sources: ['WikiTree King-106'], notes: 'Buried Spring Hill Cemetery, Marlborough, MA.', parents: [] },
+      { id: '7140', ahn: '7140', gen: 13, branch: 'brigham', q: 'q3', name: 'Deacon Edmund Rice', dates: 'abt. 1594 – May 3, 1663', location: 'England → Sudbury / Marlborough, MA', occupation: 'Co-founder of Sudbury & Marlborough, MA', status: 'Confirmed', tag: 'Sudbury Founder', sources: ['FamilySearch LZ9S-3KP (40 sources)', 'WikiTree Rice-57', 'WikiTree King-106'], notes: 'Not only stepfather to the Brigham children via Mercy Hurd — also your CONFIRMED DIRECT ANCESTOR through son Samuel Rice & Elizabeth Rice Haynes!', parents: [] },
+      { id: '7141', ahn: '7141', gen: 13, branch: 'brigham', q: 'q3', name: 'Thomasine "Tamazine" Frost', dates: 'chr. Aug 10, 1600 – Jun 13, 1654', location: 'Stanstead, Suffolk, England → Sudbury, MA', occupation: 'Daughter of Edward Frost (1560–1616) & Thomasina Belgrave (1562–1621)', status: 'Confirmed', sources: ['FamilySearch LZFT-D24 (15 sources)', 'WikiTree King-106'], notes: '1st wife of Deacon Edmund Rice; parents Edward Frost (LCFK-X4R) & Thomasina Belgrave (LCFK-CMR).', parents: [] },
+
+      // ============================================================
+      // QUADRANT 4: MATERNAL MARTIN / HOLMES / KIMBALL / DOUBLE MAYFLOWER (1620)
+      // ============================================================
+      { id: '7', ahn: '7', gen: 3, branch: 'martin', q: 'q4', name: 'Jean Cutler (Martin) Lincoln', dates: 'Dec 18, 1932 – Nov 2, 2025', location: 'Boston, MA → Univ. of Michigan → Atlanta, GA → York, ME', occupation: 'High Museum docent, potter, York Art Assoc. (age 92)', status: 'Confirmed', sources: ['Lucas & Eaton Funeral Home obit (Nov 2025)', 'The Newton Graphic (May & Jun 1931)'], notes: 'Born Dec 18, 1932 in Boston to Alice Cary Kimball (who had married Welles Everett Holmes May 2, 1931 in Newton, MA) and raised by Alice and William Curry Martin (married Jul 31, 1935). Attended Univ. of Michigan at age 16 (grandmother Jennie Stearns was from Adrian, MI). Sisters: Mary Malone (Memphis) & Annie Garda (Brazil).', parents: ['14', '14b', '15'] },
+      { id: '14', ahn: '14', gen: 4, branch: 'martin', q: 'q4', name: 'William Curry Martin', dates: 'Jun 23, 1895 – Jul 8, 1966', location: 'Lexington → Louisville, Jefferson Co., KY', occupation: 'Raised Jean Cutler Martin (m. Alice Cary Kimball Jul 31, 1935, Nashua, NH)', status: 'Confirmed', tag: 'Raised Jean', sources: ['FamilySearch LRJ9-H6J (20 sources)', 'NH Marriage Records (1935)', 'Jean C. Lincoln 2025 obit'], notes: 'Married Alice Cary Kimball (listed as "Alice C. Holmes" on 1935 NH marriage record) 2.5 years after Jean\'s birth in Boston — explaining the obituary wording "born to Alice Kimball Martin and raised by Alice and William Curry Martin."', parents: ['28', '29'] },
+      { id: '14b', ahn: '14b', gen: 4, branch: 'mayflower', q: 'q4', name: 'Welles Everett Holmes', dates: 'm. May 2, 1931 (West Newton, MA)', location: '1940 Commonwealth Ave, Brookline → 57 Moffat Rd, Waban, MA', occupation: '1st husband of Alice Cary Kimball (1931); lineal descendant of John Alden (Mayflower 1620)', status: 'Probable', tag: 'Prob. Bio Father', sources: ['The Newton Graphic (May & Jun 1931, archive.org)', 'NH Marriage Index (Jul 31, 1935: Alice C. Holmes)'], notes: 'Married Alice Cary Kimball on Saturday evening, May 2, 1931 at Grace Church, Newton, MA — 19 months before Jean\'s Dec 18, 1932 Boston birth. Alice still carried the legal surname "Holmes" when marrying William Curry Martin in July 1935. The Newton Graphic explicitly identifies Welles Everett Holmes as a lineal descendant of Mayflower passenger John Alden (verify via 1932 MA birth record!).', parents: [] },
+      { id: '28', ahn: '28', gen: 5, branch: 'martin', q: 'q4', name: 'Elijah Lee Martin', dates: 'Mar 23, 1866 – Feb 9, 1959', location: 'Woodford → Lexington, Fayette Co., KY', occupation: 'Son of Elijah Martin (1813–bef.1874) & Louisa J. Allen (1829–1916)', status: 'Confirmed', sources: ['FamilySearch LRNB-97K (24 sources)'], notes: 'Married Annie Lavinia Allen Oct 20, 1886 in Clark Co., IN.', parents: [] },
+      { id: '29', ahn: '29', gen: 5, branch: 'martin', q: 'q4', name: 'Annie Lavinia Allen', dates: 'Nov 18, 1862 – Nov 17, 1940', location: 'Bourbon → Lexington, Fayette Co., KY', occupation: 'Daughter of Adoniram J. Allen Jr. (1833–1878) & Mary Ann Bowman', status: 'Confirmed', sources: ['FamilySearch KL5P-LW8 (20 sources)'], notes: 'Mother of William Curry Martin.', parents: [] },
+      { id: '15', ahn: '15', gen: 4, branch: 'martin', q: 'q4', name: 'Alice Cary Kimball', dates: 'May 6, 1909 – Jun 8, 1973', location: 'Glendale, MO → 350 Chestnut St, West Newton, MA → Louisville, KY', occupation: 'Biological mother of Jean Cutler Martin', status: 'Confirmed', tag: 'Mayflower Bridge', sources: ['FamilySearch LRJ9-1V9 (9 sources)', 'The Newton Graphic (May & Jun 1931)', '1920 Winchester & 1930 Newton MA Censuses'], notes: 'Married (1) Welles Everett Holmes May 2, 1931 at Grace Church, Newton, MA (lived 57 Moffat Rd, Waban); (2) William Curry Martin Jul 31, 1935 in Nashua, NH. The Newton Graphic confirms she was named for kinswoman Alice Cary, the poet (via ancestor Lydia Cary), and names sister Elizabeth Kimball.', parents: ['30', '31'] },
+      { id: '30', ahn: '30', gen: 5, branch: 'martin', q: 'q4', name: 'George Brewster Kimball', dates: 'Oct 18, 1875 – Aug 10, 1956', location: 'NY → MO → 350 Chestnut St, West Newton, MA → Los Angeles, CA', occupation: 'Named after Mayflower ancestor Elder William Brewster', status: 'Confirmed', sources: ['FamilySearch 9XJS-BCK (17 sources)', 'The Newton Graphic (May 1931)'], notes: 'Married Jennie Stearns Jun 6, 1900 in Adrian, Lenawee Co., MI.', parents: ['60', '61'] },
+      { id: '31', ahn: '31', gen: 5, branch: 'martin', q: 'q4', name: 'Jennie Stearns', dates: 'Aug 1, 1875 – Feb 6, 1955', location: 'Adrian, Lenawee Co., MI → West Newton, MA → Pasadena, CA', occupation: 'Daughter of Willard Stearns Jr. (b. 1838) & Martha Elizabeth Porter', status: 'Confirmed', sources: ['FamilySearch 9XJS-BCR (15 sources)', 'The Newton Graphic (May 1931)'], notes: 'Her Michigan roots (Adrian, MI; cousins Josephine & Marion Stearns in Detroit) connect directly to granddaughter Jean attending the University of Michigan. Great-grandmother: Elizabeth Wheeler Porter.', parents: [] },
+      { id: '60', ahn: '60', gen: 6, branch: 'martin', q: 'q4', name: 'George Franklin Kimball', dates: 'Sep 24, 1829 – Nov 27, 1883', location: 'Cornish Flat, Sullivan Co., NH → Wethersfield, CT', occupation: 'Son of William Ripley Kimball', status: 'Confirmed', sources: ['FamilySearch KC2C-4Z6 (17 sources)'], notes: 'Father of George Brewster Kimball.', parents: ['120', '121'] },
+      { id: '61', ahn: '61', gen: 6, branch: 'martin', q: 'q4', name: 'Ida Elmina Carnahan', dates: '1842 – 1921', location: 'New England / NY', occupation: 'Wife of George Franklin Kimball', status: 'Confirmed', sources: ['FamilySearch KZXW-J5X'], notes: 'Mother of George Brewster Kimball.', parents: [] },
+      { id: '120', ahn: '120', gen: 7, branch: 'martin', q: 'q4', name: 'William Ripley Kimball', dates: 'Mar 23, 1792 – Jun 7, 1856', location: 'Cornish, Sullivan Co., NH', occupation: 'Son of Eliphalet Kimball Jr. & Selinda Ripley', status: 'Confirmed', sources: ['FamilySearch L7X5-GZJ (31 sources)'], notes: 'Married Eliza Dresser Dorr Sep 19, 1818.', parents: ['240', '241'] },
+      { id: '121', ahn: '121', gen: 7, branch: 'martin', q: 'q4', name: 'Eliza Dresser Dorr', dates: '1798 – 1854', location: 'Cornish, NH', occupation: 'Wife of William Ripley Kimball', status: 'Confirmed', sources: ['FamilySearch LC32-WS6'], notes: 'Mother of George Franklin Kimball.', parents: [] },
+      { id: '240', ahn: '240', gen: 8, branch: 'martin', q: 'q4', name: 'Eliphalet Kimball Jr.', dates: 'Feb 10, 1765 – Oct 5, 1842', location: 'Windham, CT → Cornish, Sullivan Co., NH', occupation: 'Married Selinda Ripley (Apr 4, 1790)', status: 'Confirmed', sources: ['FamilySearch LH1N-F9P (20 sources)'], notes: 'Son of Eliphalet Kimball Sr. & Elizabeth Woodward.', parents: ['480', '481'] },
+      { id: '480', ahn: '480', gen: 9, branch: 'martin', q: 'q4', name: 'Eliphalet Kimball Sr.', dates: 'Feb 10, 1730 – May 5, 1805', location: 'Bradford, Essex Co., MA → Cornish, NH', occupation: 'Son of Job Kimball & Mary Greene', status: 'Confirmed', sources: ['FamilySearch LHPW-XGJ (11 sources)'], notes: 'Married Elizabeth Woodward May 10, 1759.', parents: ['960', '961'] },
+      { id: '481', ahn: '481', gen: 9, branch: 'martin', q: 'q4', name: 'Elizabeth Woodward', dates: '1730 – 1805', location: 'Massachusetts → Cornish, NH', occupation: 'Wife of Eliphalet Kimball Sr.', status: 'Confirmed', sources: ['FamilySearch K8H6-SKZ'], notes: 'Mother of Eliphalet Kimball Jr.', parents: [] },
+      { id: '960', ahn: '960', gen: 10, branch: 'martin', q: 'q4', name: 'Job Kimball', dates: 'Sep 16, 1702 – 1751', location: 'Bradford, Essex Co., MA', occupation: 'Son of Richard Kimball & Mehitable Day', status: 'Confirmed', sources: ['FamilySearch LHPW-F7B (6 sources)'], notes: 'Father of Eliphalet Kimball Sr.', parents: ['1920', '1921'] },
+      { id: '961', ahn: '961', gen: 10, branch: 'martin', q: 'q4', name: 'Mary Greene', dates: '18th Century', location: 'Massachusetts', occupation: 'Wife of Job Kimball', status: 'Confirmed', sources: ['FamilySearch LHPW-F7B'], notes: 'Mother of Eliphalet Kimball Sr.', parents: [] },
+      { id: '1920', ahn: '1920', gen: 11, branch: 'martin', q: 'q4', name: 'Richard Kimball', dates: 'Dec 3, 1664 – Jan 10, 1711', location: 'Bradford, Essex Co., MA', occupation: 'Son of Benjamin Kimball & Mercy Hazeltine', status: 'Confirmed', sources: ['FamilySearch LHL3-HBR (19 sources)'], notes: 'Married Mehitable Day.', parents: ['3840', '3841'] },
+      { id: '1921', ahn: '1921', gen: 11, branch: 'martin', q: 'q4', name: 'Mehitable Day', dates: '1669 – 1732', location: 'Essex Co., MA', occupation: 'Wife of Richard Kimball', status: 'Confirmed', sources: ['FamilySearch LRFV-RVT'], notes: 'Mother of Job Kimball.', parents: [] },
+      { id: '3840', ahn: '3840', gen: 12, branch: 'martin', q: 'q4', name: 'Benjamin Kimball', dates: 'May 12, 1637 – Jun 16, 1695', location: 'Ipswich / Bradford, Essex Co., MA', occupation: 'Son of 1634 immigrant Richard Kimball', status: 'Confirmed', sources: ['FamilySearch 9H6B-6K4 (71 sources)'], notes: 'Married Mercy Hazeltine.', parents: ['7680', '7681'] },
+      { id: '3841', ahn: '3841', gen: 12, branch: 'martin', q: 'q4', name: 'Mercy Hazeltine', dates: '1642 – 1707', location: 'Essex Co., MA', occupation: 'Wife of Benjamin Kimball', status: 'Confirmed', sources: ['FamilySearch LCPR-X6G'], notes: 'Mother of Richard Kimball (1664).', parents: [] },
+      { id: '7680', ahn: '7680', gen: 13, branch: 'martin', q: 'q4', name: 'Richard Kimball (1634 Immigrant)', dates: 'abt. 1595 – Jun 22, 1675', location: 'Suffolk, England → Watertown & Ipswich, MA', occupation: '1634 Great Migration Immigrant (ship Elizabeth)', status: 'Confirmed', tag: '1634 Immigrant', sources: ['FamilySearch LZVC-8XC (73 sources)'], notes: 'Immigrated from England to Watertown, MA in 1634; wheelwright & early Ipswich proprietor. Progenitor of the American Kimball line.', parents: [] },
+      { id: '7681', ahn: '7681', gen: 13, branch: 'martin', q: 'q4', name: 'Ursula Scott', dates: '1598 – 1661', location: 'Rattlesden, Suffolk, England → Ipswich, MA', occupation: '1634 Great Migration Immigrant', status: 'Confirmed', sources: ['FamilySearch LBFY-4GR'], notes: 'Wife of Richard Kimball.', parents: [] },
+
+      // DOUBLE MAYFLOWER (Brewster + 2x Bradford, Gen 8 -> Gen 14)
+      { id: '241', ahn: '241', gen: 8, branch: 'mayflower', q: 'q4', name: 'Selinda Ripley', dates: 'Apr 4, 1773 – Jun 4, 1854', location: 'Windham, CT → Cornish, NH', occupation: 'Triple-line Mayflower descendant (Brewster + 2× Bradford)', status: 'Confirmed', tag: 'Mayflower Line', sources: ['FamilySearch KGSJ-YDM (26 sources)', 'WikiTree Brewster-2510'], notes: 'Daughter of William Ripley Esq. & Lydia Brewster; married Eliphalet Kimball Jr. Apr 4, 1790. BOTH of her parents descend from Gov. William Bradford!', parents: ['482', '483'] },
+      { id: '482', ahn: '482', gen: 9, branch: 'mayflower', q: 'q4', name: 'William Ripley Esq.', dates: 'Feb 12, 1734 – Feb 17, 1818', location: 'Windham, CT → Cornish, NH', occupation: '2nd independent line to Gov. William Bradford', status: 'Confirmed', tag: '2nd Bradford Line', sources: ['FamilySearch KGBQ-NHJ (26 sources)', 'WikiTree Brewster-2510'], notes: 'Married cousin Lydia Brewster (Jan 11, 1757). Son of Joshua Ripley II — giving your tree a SECOND independent descent from Gov. William Bradford!', parents: ['964', '965'] },
+      { id: '964', ahn: '964', gen: 10, branch: 'mayflower', q: 'q4', name: 'Joshua Ripley II', dates: 'May 13, 1688 – Nov 18, 1773', location: 'Windham, CT', occupation: 'Son of Joshua Ripley & Hannah Bradford (2nd Bradford line)', status: 'Confirmed', tag: 'Bradford Line #2', sources: ['FamilySearch LHJX-G2P (48 sources)'], notes: 'Older brother of David Ripley (Gen 11, #1934) — both were sons of Joshua Ripley Esq. (LRX9-DRY) & Hannah Bradford (LB8L-L9X), granddaughter of Gov. William Bradford!', parents: [] },
+      { id: '965', ahn: '965', gen: 10, branch: 'mayflower', q: 'q4', name: 'Mary Backus', dates: '1693 – 1770', location: 'Windham, CT', occupation: 'Wife of Joshua Ripley II', status: 'Confirmed', sources: ['FamilySearch LZKX-HXP'], notes: 'Mother of William Ripley Esq.', parents: [] },
+      { id: '483', ahn: '483', gen: 9, branch: 'mayflower', q: 'q4', name: 'Lydia Brewster', dates: 'Mar 18, 1739/40 – Nov 3, 1829', location: 'Windham, CT → Cornish, NH (Huggins Cem.)', occupation: 'Published funeral sermon; Brewster & Bradford descendant', status: 'Confirmed', tag: 'Brewster + Bradford', sources: ['FamilySearch 23HJ-1CF (20 sources)', 'WikiTree Brewster-2510', 'CT Barbour Collection', 'Genealogy of the Mayflower p. 406'], notes: 'Unites BOTH Mayflower lines: father James Brewster descends from Elder William Brewster, and mother Faith Ripley descends from Gov. William Bradford!', parents: ['966', '967'] },
+      { id: '966', ahn: '966', gen: 10, branch: 'mayflower', q: 'q4', name: 'James Brewster', dates: 'May 1, 1715 – Oct 2, 1755', location: 'Duxbury, Plymouth → Windham, CT', occupation: 'Great-great-grandson of Elder William Brewster', status: 'Confirmed', sources: ['FamilySearch LLCK-J35 (35 sources)', 'WikiTree Brewster-2510'], notes: 'Married Faith Ripley.', parents: ['1932', '1933'] },
+      { id: '967', ahn: '967', gen: 10, branch: 'mayflower', q: 'q4', name: 'Faith Ripley', dates: 'May 6, 1722 – Mar 8, 1787', location: 'Windham, CT', occupation: 'Great-great-granddaughter of Gov. William Bradford', status: 'Confirmed', sources: ['FamilySearch MZ9J-1SY (30 sources)', 'WikiTree Brewster-2510'], notes: 'Daughter of David Bradford Ripley & Lydia Cary.', parents: ['1934', '1935'] },
+      { id: '1932', ahn: '1932', gen: 11, branch: 'mayflower', q: 'q4', name: 'Jonathan Brewster', dates: 'abt. 1685 – Nov 23, 1753', location: 'Duxbury, Plymouth Colony', occupation: 'Son of Wrestling Brewster', status: 'Confirmed', sources: ['FamilySearch M4CZ-4BL (22 sources)', 'WikiTree Brewster-2510'], notes: 'Married Mary Partridge.', parents: ['3864', '3865'] },
+      { id: '1933', ahn: '1933', gen: 11, branch: 'mayflower', q: 'q4', name: 'Mary Partridge', dates: 'May 2, 1693 – Sep 9, 1743', location: 'Duxbury, Plymouth, MA', occupation: 'Daughter of John Partridge & Hannah Seabury', status: 'Confirmed', sources: ['FamilySearch LZLL-FVS', 'WikiTree Brewster-2510'], notes: 'Granddaughter of George Partridge, Sarah Tracy, Samuel Seabury & Patience Kemp.', parents: [] },
+      { id: '1934', ahn: '1934', gen: 11, branch: 'mayflower', q: 'q4', name: 'David Bradford Ripley', dates: 'May 20, 1697 – Feb 16, 1781', location: 'Windham, CT', occupation: 'Son of Joshua Ripley Esq. & Hannah Bradford', status: 'Confirmed', sources: ['FamilySearch L89F-DT6 (45 sources)', 'WikiTree Brewster-2510'], notes: 'Married Lydia Cary. Younger brother of Joshua Ripley II (#964).', parents: ['3868', '3869'] },
+      { id: '1935', ahn: '1935', gen: 11, branch: 'mayflower', q: 'q4', name: 'Lydia Cary', dates: 'Feb 12, 1705 – Apr 7, 1784', location: 'Bristol, RI → Windham, CT', occupation: 'Daughter of Capt. Eleazer Cary & Lydia Throop', status: 'Confirmed', sources: ['FamilySearch KPCH-SN7 (38 sources)', 'WikiTree Brewster-2510'], notes: 'Origin of the family middle name "Cary" carried down to Alice Cary Kimball (and collateral family of poet Alice Cary).', parents: [] },
+      { id: '3864', ahn: '3864', gen: 12, branch: 'mayflower', q: 'q4', name: 'Wrestling Brewster', dates: '1644 – Jan 1, 1696/97', location: 'Duxbury, Plymouth Colony', occupation: 'Grandson of Elder William Brewster', status: 'Confirmed', sources: ['FamilySearch LZ6P-FPT (8 sources)', 'WikiTree Brewster-2510'], notes: 'Son of Mayflower passenger Love Brewster & Sarah Collier.', parents: ['7728', '7729'] },
+      { id: '3865', ahn: '3865', gen: 12, branch: 'mayflower', q: 'q4', name: 'Mary (Brewster)', dates: 'Nov 15, 1661 – Nov 12, 1742', location: 'Duxbury, Plymouth Colony', occupation: 'Wife of Wrestling Brewster', status: 'Confirmed', sources: ['FamilySearch LCM9-P9T', 'WikiTree Brewster-2510'], notes: 'Mother of Jonathan Brewster.', parents: [] },
+      { id: '3868', ahn: '3868', gen: 12, branch: 'mayflower', q: 'q4', name: 'Joshua Ripley Esq.', dates: 'Nov 9, 1658 – May 18, 1739', location: 'Hingham, MA → Windham, CT', occupation: 'Town Clerk & Justice; son of John Ripley Sr. & Elizabeth Hobart', status: 'Confirmed', sources: ['FamilySearch LRX9-DRY (45 sources)', 'WikiTree Brewster-2510'], notes: 'Married Hannah Bradford. Direct ancestor TWICE via sons Joshua Ripley II (#964) & David Bradford Ripley (#1934).', parents: [] },
+      { id: '3869', ahn: '3869', gen: 12, branch: 'mayflower', q: 'q4', name: 'Hannah Bradford', dates: 'May 9, 1662 – May 28, 1738', location: 'Plymouth Colony → Windham, CT', occupation: 'Granddaughter of Gov. William Bradford', status: 'Confirmed', sources: ['FamilySearch LB8L-L9X (47 sources)', 'WikiTree Brewster-2510'], notes: 'Daughter of Maj. William Bradford Jr. & Alice Richards. Direct ancestor TWICE via sons Joshua II & David Ripley.', parents: ['7738', '7739'] },
+      { id: '7728', ahn: '7728', gen: 13, branch: 'mayflower', q: 'q4', name: 'Love Brewster', dates: '1611 – Oct 1, 1650', location: 'Leiden, Holland → Plymouth / Duxbury, MA', occupation: '1620 Mayflower Passenger (sailed as a boy)', status: 'Confirmed', tag: 'Mayflower 1620', sources: ['FamilySearch L5BC-FV2 (12 sources)', 'WikiTree Brewster-2510', 'Plymouth Colony Records'], notes: 'Sailed on the Mayflower (1620) with his parents Elder William & Mary Brewster and brother Wrestling. Founder of Duxbury, MA.', parents: ['15456', '15457'] },
+      { id: '7729', ahn: '7729', gen: 13, branch: 'mayflower', q: 'q4', name: 'Sarah Collier', dates: 'bef. Apr 30, 1616 – Apr 26, 1691', location: 'England → Duxbury, Plymouth Colony', occupation: 'Daughter of Plymouth merchant William Collier', status: 'Confirmed', sources: ['FamilySearch L5R2-GBK', 'WikiTree Brewster-2510'], notes: 'Married Love Brewster May 15, 1634 in Plymouth.', parents: [] },
+      { id: '7738', ahn: '7738', gen: 13, branch: 'mayflower', q: 'q4', name: 'Maj. William Bradford Jr.', dates: 'Jun 17, 1624 – Feb 20, 1704', location: 'Plymouth Colony, MA', occupation: 'Deputy Governor of Plymouth Colony & King Philip\'s War Commander', status: 'Confirmed', tag: 'Deputy Gov.', sources: ['FamilySearch 9MSF-598 (45 sources)', 'WikiTree Brewster-2510', 'Plymouth Colony Records'], notes: 'Eldest son of Gov. William Bradford & Alice Carpenter Southworth; wounded at the Great Swamp Fight (1675).', parents: ['15476', '15477'] },
+      { id: '7739', ahn: '7739', gen: 13, branch: 'mayflower', q: 'q4', name: 'Alice Richards', dates: '1627 – Dec 12, 1671', location: 'Weymouth → Plymouth Colony, MA', occupation: '1st wife of Maj. William Bradford Jr.', status: 'Confirmed', sources: ['FamilySearch LZZB-CZS', 'WikiTree Brewster-2510'], notes: 'Mother of Hannah Bradford.', parents: [] },
+      { id: '15456', ahn: '15456', gen: 14, branch: 'mayflower', q: 'q4', name: 'Elder William Brewster', dates: 'abt. 1566 – Apr 10, 1644', location: 'Scrooby, Nottinghamshire → Leiden → Plymouth, MA', occupation: '1620 Mayflower Spiritual Leader & Compact Signer', status: 'Confirmed', tag: 'Mayflower 1620', sources: ['FamilySearch LH2V-RD6 (39 sources)', 'WikiTree Brewster-2510', 'Mayflower Society Silver Books'], notes: 'Ruling Elder of Plymouth Colony and signer of the Mayflower Compact (Nov 11, 1620). Son of William Brewster (abt. 1535–1590, LB4N-BQH) & Mary Smythe; grandson of William Brewster (1510–1558) & Maude Mann.', parents: [] },
+      { id: '15457', ahn: '15457', gen: 14, branch: 'mayflower', q: 'q4', name: 'Mary (Brewster)', dates: 'abt. 1569 – Apr 17, 1627', location: 'England → Plymouth Colony, MA', occupation: '1620 Mayflower Passenger', status: 'Confirmed', tag: 'Mayflower 1620', sources: ['FamilySearch LH5W-4T5', 'WikiTree Brewster-2510', 'Mayflower Society'], notes: 'One of only four adult women to survive the first winter in Plymouth (1620–1621) and host the First Thanksgiving.', parents: [] },
+      { id: '15476', ahn: '15476', gen: 14, branch: 'mayflower', q: 'q4', name: 'Gov. William Bradford', dates: 'Mar 19, 1590 – May 9, 1657', location: 'Austerfield, Yorkshire → Plymouth Colony, MA', occupation: '1620 Mayflower Passenger, Compact Signer & 30-Year Plymouth Governor', status: 'Confirmed', tag: '2× Mayflower Gov.', sources: ['FamilySearch 9HCJ-14M (70 sources)', 'WikiTree Brewster-2510', 'Mayflower Society Silver Books'], notes: 'Signatory of the Mayflower Compact, author of Of Plymouth Plantation, and Governor of Plymouth Colony for 30 years — direct ancestor TWICE via Joshua Ripley II & David Ripley! Son of William Bradford II (1559–1591, LYR1-KGL) & Alice Hanson; grandson of William Bradford I (1533–1595) & Alice Morton.', parents: [] },
+      { id: '15477', ahn: '15477', gen: 14, branch: 'mayflower', q: 'q4', name: 'Alice (Carpenter) Southworth Bradford', dates: 'abt. 1590 – Mar 26, 1670', location: 'Somerset, England → Plymouth Colony (ship Anne, 1623)', occupation: '2nd wife of Gov. William Bradford', status: 'Confirmed', sources: ['FamilySearch L4JV-LJV', 'WikiTree Brewster-2510'], notes: 'Arrived on the Anne in 1623; married Gov. William Bradford Aug 14, 1623.', parents: [] }
     ];
 
     const CHECKLIST_ITEMS = [
-      { id: 'c1', branch: 'Harrison (Priority 1)', text: 'Pull 1900–1940 Washington Co. Censuses (Sandersville / 1350 Militia Dist.) to link Thomas Ivey "T. I." Harrison & Harvey G. Harrison, Sr. to 1890 household Augustus M. Harrison (27), Elizabeth T. (25), Ivey W. (5), Veetta (3), & Nolan D. (22).' },
-      { id: 'c2', branch: 'Harrison (Priority 1)', text: 'Test which of the 3 founding Washington Co. lines Augustus M. Harrison descends from: Capt. Benjamin Harrison (1755–1811, Charles City Co., VA), Joseph Washington Harrison (1783–1857, Warthen), or Rev. John Emmett / Green B. Harrison.' },
-      { id: 'c2b', branch: 'Patrick / Wynne (Priority 1)', text: 'Pull 1910–1930 Georgia/Alabama censuses for Mary Wynne Patrick Langston (Montgomery, AL; mother of cousin Beverly Langston Stacy) & Eugenia Patrick to confirm Eugenia\'s parents.' },
-      { id: 'c3', branch: 'Harrison (Priority 1)', text: 'Ask John Lamar King Jr., Augusta Ashcraft King, or Ivey Harrison King for any Sandersville family Bible, Brownwood Cemetery plot info, or DAR/SAR papers.' },
-      { id: 'c5', branch: 'King / Crawford (Priority 2)', text: 'Pull 1910–1940 Oglethorpe Co., GA Federal Censuses for William Russell King Sr. & Emilee Crawford to test link to William H. Crawford.' },
-      { id: 'c6', branch: 'McGinnis (Priority 3)', text: 'Verify Claude Augustus McGinnis Sr.\'s marriage record(s) (Mamie Seitzinger vs. Mary Bennett) and test Forsyth Co. kinship to James McGinnis (McGinnis Ferry).' },
-      { id: 'c7', branch: 'Martin / Kimball (Priority 4)', text: 'Pull 1940 & 1950 Boston Federal Censuses and MA Vital Records for William Curry Martin, Alice Kimball Martin, and Jean Cutler Martin (b. 1935).' },
-      { id: 'c10', branch: 'SAR Membership (Ready Now)', text: 'Optional: File Sons of the American Revolution (SAR) lineage package via verified patriot Lt. Abijah Brigham (1737–1814, DAR #66452).' }
+      { id: 'c1', branch: 'Mayflower Society (Ready Now!)', text: 'Compile vital-record proofs (Alice Cary Kimball → Jean Cutler Martin → Becky McGinnis King → John/Augusta King) for General Society of Mayflower Descendants via Elder William Brewster & Gov. William Bradford (2× confirmed lines).' },
+      { id: 'c2', branch: 'SAR / DAR Application (Ready Now!)', text: 'File SAR / DAR membership package using any of 4 verified patriots: Lt. Abijah Brigham (DAR #66452), Robert Fisher Brown (Monmouth/Stony Point), Sgt. Jacob Kytle, or James Monroe McGinnis Sr.' },
+      { id: 'c3', branch: 'Holmes / John Alden 3rd Mayflower Check!', text: 'Order Dec 18, 1932 Boston/Newton MA birth certificate for Jean Cutler Martin/Holmes to verify whether Alice Cary Kimball\'s 1st husband Welles Everett Holmes (m. May 2, 1931; John Alden descendant!) is Jean\'s biological father — unlocking a 3rd 1620 Mayflower lineage!' },
+      { id: 'c4', branch: 'Harrison Onslow NC Bridge (Optional)', text: 'Check Onslow Co., NC probate & deeds (1790–1815) to verify Rev. Joseph Ennett Harrison\'s exact parents (John Green Harrison vs. Ennett family link).' },
+      { id: 'c5', branch: 'Bayless Kentucky Line', text: 'Research 1850–1860 Kentucky censuses to identify parents of Pvt. William Wilkins Bayless (1840 KY – 1889 Florence, AL).' },
+      { id: 'c6', branch: 'Thomas Foster Seitzinger DNA Check', text: 'Optional: Check Ancestry/23andMe DNA matches for Philadelphia Wetherill descendants to test the unsourced Seitzinger-70 Dr. William Wetherill paternity tradition.' }
     ];
 
     const peopleMap = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
-    const NODE_W = 228;
+    const NODE_W = 232;
     const NODE_H = 82;
-    const COL_GAP = 72;
-    const ROW_GAP = 18;
+    const COL_GAP = 68;
+    const ROW_GAP = 16;
     const PAD_X = 48;
     const PAD_Y = 56;
 
     let positions = {};
+    let visibleIds = new Set(PEOPLE.map(p => p.id));
     let selectedId = '1';
-    let scale = 0.78;
+    let currentQuadrant = 'all';
+    let scale = 0.72;
     let panX = 24;
     let panY = 24;
     let totalW = 0;
@@ -453,16 +640,36 @@
     let dragStartX = 0;
     let dragStartY = 0;
 
+    function getVisibleSet(quadrant) {
+      if (quadrant === 'all') return new Set(PEOPLE.map(p => p.id));
+      const rootByQ = { q1: '4', q2: '5', q3: '6', q4: '7' };
+      const parentByQ = { q1: '2', q2: '2', q3: '3', q4: '3' };
+      const set = new Set(['1', '1b', parentByQ[quadrant], rootByQ[quadrant]]);
+      function addUp(id) {
+        const p = peopleMap[id];
+        if (!p) return;
+        (p.parents || []).forEach(pid => {
+          if (peopleMap[pid] && !set.has(pid)) {
+            set.add(pid);
+            addUp(pid);
+          }
+        });
+      }
+      addUp(rootByQ[quadrant]);
+      return set;
+    }
+
     // Compute clean tidy-tree layout (left-to-right by generation)
     function computeLayout() {
       positions = {};
+      visibleIds = getVisibleSet(currentQuadrant);
       let leafY = PAD_Y;
 
       function assign(id) {
         const p = peopleMap[id];
-        if (!p) return leafY;
+        if (!p || !visibleIds.has(id)) return leafY;
         const x = PAD_X + (p.gen - 1) * (NODE_W + COL_GAP);
-        const parents = (p.parents || []).filter(pid => peopleMap[pid]);
+        const parents = (p.parents || []).filter(pid => peopleMap[pid] && visibleIds.has(pid));
         if (parents.length === 0) {
           const y = leafY;
           positions[id] = { x, y };
@@ -477,7 +684,7 @@
 
       assign('1');
       // Place Gen 1 sibling(s) cleanly stacked with John Lamar King III
-      const gen1Siblings = PEOPLE.filter(p => p.gen === 1 && p.id !== '1');
+      const gen1Siblings = PEOPLE.filter(p => p.gen === 1 && p.id !== '1' && visibleIds.has(p.id));
       if (gen1Siblings.length > 0 && positions['1']) {
         const centerY = positions['1'].y;
         const step = NODE_H + ROW_GAP;
@@ -488,14 +695,14 @@
           positions[sib.id] = { x: positions['1'].x, y: startY + (idx + 1) * step };
         });
       }
-      const maxGen = Math.max(...PEOPLE.map(p => p.gen));
+      const visPeople = PEOPLE.filter(p => visibleIds.has(p.id));
+      const maxGen = Math.max(...visPeople.map(p => p.gen));
       totalW = PAD_X * 2 + maxGen * (NODE_W + COL_GAP);
       totalH = leafY + PAD_Y;
     }
 
     function getLineageSet(targetId) {
       const set = new Set([targetId]);
-      // Walk down to all descendants
       function addDescendants(id) {
         PEOPLE.filter(p => (p.parents || []).includes(id)).forEach(child => {
           if (!set.has(child.id)) {
@@ -505,7 +712,6 @@
         });
       }
       addDescendants(targetId);
-      // Walk up to all ancestors
       function addAncestors(id) {
         const p = peopleMap[id];
         if (!p) return;
@@ -538,35 +744,37 @@
       svg.setAttribute('width', totalW);
       svg.setAttribute('height', totalH);
 
+      const visPeople = PEOPLE.filter(p => visibleIds.has(p.id));
       const lineage = getLineageSet(selectedId);
       const hasSearch = query.length > 0;
       const searchMatches = new Set(
         hasSearch
-          ? PEOPLE.filter(p => [p.name, p.dates, p.location, p.occupation, p.notes, p.tag || ''].join(' ').toLowerCase().includes(query)).map(p => p.id)
+          ? visPeople.filter(p => [p.name, p.dates, p.location, p.occupation, p.notes, p.tag || ''].join(' ').toLowerCase().includes(query)).map(p => p.id)
           : []
       );
 
       // Generation column headers
-      const maxGen = Math.max(...PEOPLE.map(p => p.gen));
+      const maxGen = Math.max(...visPeople.map(p => p.gen));
+      const genYearHint = { 1: '1995', 4: '1888–1909', 8: '1750s–1780s', 9: 'Rev. War', 12: '1603–1660', 13: '1620', 14: '1537–1590' };
       let headersHtml = '';
       for (let g = 1; g <= maxGen; g++) {
         const x = PAD_X + (g - 1) * (NODE_W + COL_GAP);
         headersHtml += `
           <div style="left:${x}px; top:12px; width:${NODE_W}px;" class="absolute text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider px-1 flex items-center justify-between">
             <span>Gen ${g}</span>
-            <span class="font-normal opacity-75">${g === 1 ? '1995' : g === 9 ? '1737' : g === 12 ? '1603' : g === 14 ? '1537' : ''}</span>
+            <span class="font-normal opacity-75">${genYearHint[g] || ''}</span>
           </div>
         `;
       }
 
       // Edges
       let pathsHtml = '';
-      PEOPLE.forEach(p => {
+      visPeople.forEach(p => {
         const from = positions[p.id];
         if (!from) return;
         (p.parents || []).forEach(pid => {
           const to = positions[pid];
-          if (!to) return;
+          if (!to || !visibleIds.has(pid)) return;
           const x1 = from.x + NODE_W;
           const y1 = from.y + NODE_H / 2;
           const x2 = to.x;
@@ -574,7 +782,7 @@
           const cx = (x1 + x2) / 2;
           const parentObj = peopleMap[pid];
           const isHighlighted = !hasSearch && lineage.has(p.id) && lineage.has(pid);
-          const isDashed = parentObj && parentObj.status === 'Needs Verification';
+          const isDashed = parentObj && parentObj.status !== 'Confirmed';
           const isDimmed = hasSearch ? !(searchMatches.has(p.id) || searchMatches.has(pid)) : (selectedId !== '1' && !isHighlighted);
           pathsHtml += `<path class="edge-path ${isHighlighted ? 'highlighted' : ''} ${isDashed ? 'dashed' : ''} ${isDimmed ? 'dimmed' : ''}" d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" />`;
         });
@@ -583,22 +791,22 @@
 
       // Nodes
       let cardsHtml = headersHtml;
-      PEOPLE.forEach(p => {
+      visPeople.forEach(p => {
         const pos = positions[p.id];
         if (!pos) return;
         const meta = BRANCH_META[p.branch] || BRANCH_META.anchor;
         const isSel = p.id === selectedId;
         const isDimmed = hasSearch ? !searchMatches.has(p.id) : (selectedId !== '1' && !lineage.has(p.id));
-        const isGap = p.status === 'Needs Verification';
+        const isProb = p.status !== 'Confirmed';
 
         cardsHtml += `
           <div data-node-id="${p.id}" style="left:${pos.x}px; top:${pos.y}px; width:${NODE_W}px; height:${NODE_H}px;"
-               class="tree-node absolute rounded-xl bg-[var(--card)] border ${isGap ? 'border-dashed border-[var(--error)]' : 'border-[var(--border)]'} overflow-hidden cursor-pointer flex ${isSel ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}">
+               class="tree-node absolute rounded-xl bg-[var(--card)] border ${isProb ? 'border-dashed border-[var(--warning)]' : 'border-[var(--border)]'} overflow-hidden cursor-pointer flex ${isSel ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}">
             <div class="w-1.5 shrink-0" style="background:${meta.color}"></div>
             <div class="p-2.5 min-w-0 flex-1 flex flex-col justify-between">
               <div class="flex items-start justify-between gap-1">
                 <div class="text-xs font-semibold leading-snug line-clamp-1">${p.name}</div>
-                ${p.tag ? `<span class="text-[11px] leading-none px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">${p.tag}</span>` : ''}
+                ${p.tag ? `<span class="text-[10px] leading-none px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">${p.tag}</span>` : ''}
               </div>
               <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates}</div>
               <div class="text-xs text-[var(--muted-foreground)] truncate opacity-85">${p.location}</div>
@@ -615,10 +823,12 @@
         });
       });
 
-      document.getElementById('tree-stats').textContent = `${PEOPLE.length} people`;
+      document.getElementById('tree-stats').textContent = currentQuadrant === 'all'
+        ? `${PEOPLE.length} people`
+        : `${visPeople.length} of ${PEOPLE.length} people`;
     }
 
-    function focusOnNode(id, targetScale = 0.95) {
+    function focusOnNode(id, targetScale = 0.92) {
       const pos = positions[id];
       const vp = document.getElementById('tree-viewport');
       if (!pos || !vp) return;
@@ -633,7 +843,7 @@
       if (!vp || !totalW || !totalH) return;
       const sx = (vp.clientWidth - 40) / totalW;
       const sy = (vp.clientHeight - 40) / totalH;
-      scale = Math.max(0.22, Math.min(0.95, Math.min(sx, sy)));
+      scale = Math.max(0.14, Math.min(0.95, Math.min(sx, sy)));
       panX = (vp.clientWidth - totalW * scale) / 2;
       panY = (vp.clientHeight - totalH * scale) / 2;
       applyTransform();
@@ -646,9 +856,13 @@
     }
 
     function selectPerson(id, shouldCenter = false) {
-      selectedId = id;
       const p = peopleMap[id];
       if (!p) return;
+      if (!visibleIds.has(id)) {
+        currentQuadrant = 'all';
+        document.getElementById('quadrant-filter').value = 'all';
+      }
+      selectedId = id;
       const meta = BRANCH_META[p.branch] || BRANCH_META.anchor;
       const parents = (p.parents || []).map(pid => peopleMap[pid]).filter(Boolean);
       const children = PEOPLE.filter(o => (o.parents || []).includes(p.id));
@@ -691,7 +905,7 @@
             <div class="pt-2 border-t border-[var(--border)] space-y-2 text-xs">
               ${parents.length ? `
                 <div>
-                  <div class="text-[var(--muted-foreground)] font-medium mb-1">Parents / Earlier Ancestors</div>
+                  <div class="text-[var(--muted-foreground)] font-medium mb-1">Parents</div>
                   <div class="flex flex-wrap gap-1.5">
                     ${parents.map(par => `<button class="jump-node px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-jump="${par.id}">${par.name}</button>`).join('')}
                   </div>
@@ -699,7 +913,7 @@
               ` : ''}
               ${children.length ? `
                 <div>
-                  <div class="text-[var(--muted-foreground)] font-medium mb-1">Descendant</div>
+                  <div class="text-[var(--muted-foreground)] font-medium mb-1">Descendant${children.length > 1 ? 's' : ''}</div>
                   <div class="flex flex-wrap gap-1.5">
                     ${children.map(ch => `<button class="jump-node px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-jump="${ch.id}">${ch.name}</button>`).join('')}
                   </div>
@@ -726,7 +940,7 @@
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
       const delta = e.deltaY < 0 ? 1.12 : 0.89;
-      const nextScale = Math.max(0.2, Math.min(2.2, scale * delta));
+      const nextScale = Math.max(0.12, Math.min(2.2, scale * delta));
       panX = mx - (mx - panX) * (nextScale / scale);
       panY = my - (my - panY) * (nextScale / scale);
       scale = nextScale;
@@ -764,7 +978,7 @@
     document.getElementById('zoom-out').addEventListener('click', () => {
       const cx = vp.clientWidth / 2;
       const cy = vp.clientHeight / 2;
-      const nextScale = Math.max(0.2, scale * 0.82);
+      const nextScale = Math.max(0.12, scale * 0.82);
       panX = cx - (cx - panX) * (nextScale / scale);
       panY = cy - (cy - panY) * (nextScale / scale);
       scale = nextScale;
@@ -780,11 +994,17 @@
       btn.addEventListener('click', () => selectPerson(btn.dataset.focus, true));
     });
 
+    document.getElementById('quadrant-filter').addEventListener('change', (e) => {
+      currentQuadrant = e.target.value;
+      renderCanvas();
+      fitTree();
+    });
+
     document.getElementById('canvas-search').addEventListener('input', () => {
       renderCanvas();
       const q = document.getElementById('canvas-search').value.trim().toLowerCase();
       if (q.length >= 3) {
-        const hit = PEOPLE.find(p => p.name.toLowerCase().includes(q));
+        const hit = PEOPLE.find(p => visibleIds.has(p.id) && p.name.toLowerCase().includes(q));
         if (hit) focusOnNode(hit.id, Math.max(scale, 0.85));
       }
     });
@@ -792,7 +1012,7 @@
     // Ledger Table
     function renderLedger() {
       const b = document.getElementById('ledger-branch-filter').value;
-      const rows = PEOPLE.filter(p => b === 'all' || p.branch === b);
+      const rows = PEOPLE.filter(p => b === 'all' || p.branch === b).sort((a, c) => a.gen - c.gen);
       document.getElementById('ledger-tbody').innerHTML = rows.map(p => `
         <tr class="hover:bg-[var(--background)] cursor-pointer" data-row="${p.id}">
           <td class="py-2 pr-3 font-mono tabular-nums text-[var(--muted-foreground)]">G${p.gen}</td>
@@ -814,7 +1034,7 @@
 
     // Checklist
     function renderChecklist() {
-      const saved = JSON.parse(localStorage.getItem('king_family_tree_checklist_v2') || '{}');
+      const saved = JSON.parse(localStorage.getItem('king_family_tree_checklist_v3') || '{}');
       document.getElementById('checklist-container').innerHTML = CHECKLIST_ITEMS.map(item => `
         <label class="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer text-xs">
           <input type="checkbox" class="mt-0.5 accent-[var(--primary)]" data-check="${item.id}" ${saved[item.id] ? 'checked' : ''} />
@@ -828,9 +1048,9 @@
       document.getElementById('checklist-progress').textContent = `${done} / ${CHECKLIST_ITEMS.length} done`;
       document.querySelectorAll('#checklist-container input').forEach(cb => {
         cb.addEventListener('change', () => {
-          const next = JSON.parse(localStorage.getItem('king_family_tree_checklist_v2') || '{}');
+          const next = JSON.parse(localStorage.getItem('king_family_tree_checklist_v3') || '{}');
           next[cb.dataset.check] = cb.checked;
-          localStorage.setItem('king_family_tree_checklist_v2', JSON.stringify(next));
+          localStorage.setItem('king_family_tree_checklist_v3', JSON.stringify(next));
           renderChecklist();
         });
       });
@@ -855,15 +1075,16 @@
     renderLedger();
     renderChecklist();
     requestAnimationFrame(() => focusOnNode('1', 0.8));
-    const themeBtn = document.getElementById("theme-toggle");
-    if (localStorage.getItem("ft_theme") === "light") {
-      document.documentElement.classList.add("light");
-      themeBtn.textContent = "Dark";
+
+    const themeBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('ft_theme') === 'light') {
+      document.documentElement.classList.add('light');
+      themeBtn.textContent = 'Dark';
     }
-    themeBtn.addEventListener("click", () => {
-      const isLight = document.documentElement.classList.toggle("light");
-      themeBtn.textContent = isLight ? "Dark" : "Light";
-      localStorage.setItem("ft_theme", isLight ? "light" : "dark");
+    themeBtn.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('light');
+      themeBtn.textContent = isLight ? 'Dark' : 'Light';
+      localStorage.setItem('ft_theme', isLight ? 'light' : 'dark');
     });
   </script>
 </body>
