@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Tree Explorer — John Lamar King III (14 Generations, 1537–Present)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0f17;
+      --card: #131a26;
+      --border: #253045;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #38bdf8;
+      --chart-2: #f97316;
+      --chart-3: #a855f7;
+      --chart-4: #ec4899;
+      --chart-5: #10b981;
+    }
+    html.light {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #ea580c;
+      --chart-3: #9333ea;
+      --chart-4: #db2777;
+      --chart-5: #059669;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .canvas-grid {
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    #tree-viewport {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    #tree-viewport.grabbing {
+      cursor: grabbing;
+    }
+    .tree-node {
+      transition: box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .tree-node:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .tree-node.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary), 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    .tree-node.dimmed {
+      opacity: 0.35;
+    }
+    .edge-path {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 2;
+      transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease;
+    }
+    .edge-path.highlighted {
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .edge-path.dashed {
+      stroke-dasharray: 6 4;
+      stroke: var(--error);
+    }
+    .edge-path.dimmed {
+      opacity: 0.2;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">AGY Brain / Projects</span>
+            <span class="text-xs text-[var(--muted-foreground)]">14 Generations &middot; 1537 &ndash; Present</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-semibold mt-1 tracking-tight">John Lamar King III &mdash; Interactive Family Tree</h1>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5" role="tablist">
+          <button class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" role="tab" aria-selected="true" data-tab="canvas">
+            Visual Tree
+          </button>
+          <button class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" role="tab" aria-selected="false" data-tab="connections">
+            Possible &amp; Famous Connections
+          </button>
+          <button class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" role="tab" aria-selected="false" data-tab="ledger">
+            Master Ledger
+          </button>
+          <button class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" role="tab" aria-selected="false" data-tab="checklist">
+            Research Queue
+          </button>
+          <button id="theme-toggle" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer" title="Toggle light/dark theme">Light</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: ZOOMABLE VISUAL TREE -->
+    <section id="panel-canvas" class="space-y-3">
+      <!-- Controls Strip -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs text-[var(--muted-foreground)] mr-1 hidden sm:inline">Jump to:</span>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="1">Subject</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="4">King / Crawford</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="5">Harrison (GA)</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="24">McGinnis / Seitzinger</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="444">Brigham (1537&ndash;1814)</button>
+          <button class="focus-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" data-focus="7">Martin / Kimball</button>
+        </div>
+        <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <input id="canvas-search" type="search" placeholder="Find ancestor..." class="w-40 sm:w-52 text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+      </div>
+
+      <!-- Canvas + Inspector Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 items-start">
+        <!-- Zoomable Viewport -->
+        <div class="xl:col-span-8 relative bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <!-- Floating Zoom Controls -->
+          <div class="absolute top-3 right-3 z-20 flex items-center gap-1 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg p-1 shadow-sm">
+            <button id="zoom-out" class="w-7 h-7 rounded hover:bg-[var(--secondary)] text-sm font-semibold flex items-center justify-center cursor-pointer" title="Zoom out">&minus;</button>
+            <span id="zoom-label" class="text-xs font-mono tabular-nums px-1.5 min-w-[44px] text-center">80%</span>
+            <button id="zoom-in" class="w-7 h-7 rounded hover:bg-[var(--secondary)] text-sm font-semibold flex items-center justify-center cursor-pointer" title="Zoom in">+</button>
+            <div class="w-px h-4 bg-[var(--border)] mx-0.5"></div>
+            <button id="zoom-fit" class="text-xs px-2 h-7 rounded hover:bg-[var(--secondary)] font-medium cursor-pointer" title="Fit entire tree">Fit</button>
+            <button id="zoom-reset" class="text-xs px-2 h-7 rounded hover:bg-[var(--secondary)] font-medium cursor-pointer" title="Center on John Lamar King III">Center</button>
+          </div>
+
+          <!-- Legend -->
+          <div class="absolute bottom-3 left-3 z-20 hidden sm:flex flex-wrap items-center gap-2.5 bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>King</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>Harrison</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>McGinnis / Seitzinger</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-5)"></span>Brigham / Willis (1537)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-4)"></span>Martin / Kimball</span>
+          </div>
+
+          <!-- Hint -->
+          <div class="absolute top-3 left-3 z-20 text-xs text-[var(--muted-foreground)] bg-[var(--card)]/90 border border-[var(--border)] rounded-lg px-2.5 py-1 pointer-events-none">
+            Scroll to zoom &middot; Drag to pan &middot; Click any card
+          </div>
+
+          <!-- Interactive Stage -->
+          <div id="tree-viewport" class="canvas-grid relative w-full h-[580px] sm:h-[660px] overflow-hidden">
+            <div id="tree-stage" class="absolute top-0 left-0 origin-top-left">
+              <svg id="tree-svg" class="absolute top-0 left-0 pointer-events-none"></svg>
+              <div id="tree-nodes" class="absolute top-0 left-0"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ancestor Detail Inspector -->
+        <aside class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Ancestor Inspector</span>
+            <span id="tree-stats" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="inspector-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: POSSIBLE & FAMOUS CONNECTIONS ("WIDER NET") -->
+    <section id="panel-connections" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold">Wider Net: Confirmed Historical Lines &amp; Possible Notable Connections</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Results from casting a wider genealogical net across DAR records, WikiTree, colonial Massachusetts archives, and Georgia county histories.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- 1. Brigham Young -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Brigham Young (1801&ndash;1877)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Collateral Cousin</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Both John Lamar King III and <strong class="text-[var(--foreground)]">Brigham Young</strong> (2nd LDS President &amp; 1st Governor of Utah Territory) descend directly from <strong class="text-[var(--foreground)]">Thomas Brigham (1603&ndash;1653)</strong> &amp; <strong class="text-[var(--foreground)]">Mercy Hurd</strong> of Yorkshire, England &rarr; Cambridge, MA (1635 voyage on the <em>Susan and Ellen</em>). Your line runs through eldest son <strong>Dr. John Brigham (1645&ndash;1721)</strong>; Brigham Young descends through younger brother <strong>Thomas Brigham Jr.</strong>
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Path:</strong> Mary Bayless Ashcroft &rarr; Rebecca Thompson &rarr; Rebecca Brigham &rarr; Joseph Brigham &rarr; Lt. Abijah Brigham &rarr; Thomas Brigham (1687) &rarr; Dr. John Brigham (1645) &rarr; <strong>Thomas Brigham (1603)</strong>.
+            </div>
+          </div>
+
+          <!-- 2. Revolutionary War Minuteman -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Lt. Abijah Brigham (1737&ndash;1814) &mdash; SAR / DAR Eligible</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct (Gen 9)</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Blacksmith and Selectman of Sudbury, MA. Marched as a <strong class="text-[var(--foreground)]">Sergeant / Minuteman at the Lexington Alarm (April 19, 1775)</strong> in Capt. Haynes' Co.; commissioned <strong class="text-[var(--foreground)]">Lieutenant</strong> in July 1776 (Fort Ticonderoga defense) and fought at the <strong class="text-[var(--foreground)]">Battle of White Plains, NY</strong> (Oct 1776) under Capt. Amasa Cranston.
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Sources:</strong> DAR Lineage Book Vol. 67 (No. 66452, p. 169); NC SAR Raleigh Chapter; WikiTree <code>Brigham-257</code>.
+            </div>
+          </div>
+
+          <!-- 3. Tudor England 1537 -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Tudor England Roots (1537) &amp; Edmund Rice Household</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed Direct (Gen 12&ndash;14)</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Via <strong class="text-[var(--foreground)]">Eunice Willis (1740&ndash;1826)</strong>, the tree extends to <strong class="text-[var(--foreground)]">Thomas Willis (b. abt. 1537)</strong> &amp; <strong class="text-[var(--foreground)]">Helen Becon</strong> (Suffolk, England) and <strong class="text-[var(--foreground)]">Thomas Gleason (1609&ndash;1686)</strong>. Additionally, after Thomas Brigham died in 1653, his widow Mercy Hurd married <strong class="text-[var(--foreground)]">Edmund Rice (1594&ndash;1663)</strong>, co-founder of Sudbury, MA.
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Sources:</strong> WikiTree <code>Willis-431</code>, <code>Brigham-257</code>; NEHGR Vol. 114 (1960).
+            </div>
+          </div>
+
+          <!-- 4. Harrison Presidential Bridge -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Presidents William Henry &amp; Benjamin Harrison</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--error)] text-[var(--error)] font-medium">Possible &mdash; Needs Verification</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Your paternal grandmother <strong class="text-[var(--foreground)]">Dorothy Jean Harrison (1930&ndash;2011)</strong> was daughter of <strong class="text-[var(--foreground)]">Thomas Ivey Harrison</strong> of Sandersville, Washington Co., GA. The 1890 Washington Co. index confirms <strong class="text-[var(--foreground)]">Ivey W. Harrison</strong> (Book 5, p. 64). Because Benjamin Harrison V's presidential line moved to OH/IN, a Georgia connection would be a <strong class="text-[var(--foreground)]">collateral Virginia Berkeley Plantation branch</strong> migrating through NC into central Georgia post-1784.
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Unlock:</strong> 1900&ndash;1940 Washington Co. Federal Censuses + Brownwood Cemetery records.
+            </div>
+          </div>
+
+          <!-- 5. William H. Crawford -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">U.S. Sen. &amp; Treasury Sec. William H. Crawford (1772&ndash;1834)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)] font-medium">Possible Lead (Oglethorpe Co.)</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Your paternal great-grandmother <strong class="text-[var(--foreground)]">Emilee Crawford</strong> (wife of William Russell King Sr.) lived in <strong class="text-[var(--foreground)]">Crawford, Oglethorpe County, GA</strong>&mdash;the very town named after <strong class="text-[var(--foreground)]">William Harris Crawford</strong> (U.S. Senator, Secretary of the Treasury, 1824 presidential candidate), who is buried at his Woodlawn estate there.
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Unlock:</strong> 1910&ndash;1930 Oglethorpe Co. Federal Censuses for William Russell King Sr. &amp; Emilee Crawford.
+            </div>
+          </div>
+
+          <!-- 6. McGinnis Ferry Road -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">McGinnis Ferry Road (James McGinnis, Early 1800s)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)] font-medium">Strong Regional Lead (Forsyth Co.)</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              One of metro Atlanta's major corridors, <strong class="text-[var(--foreground)]">McGinnis Ferry Road</strong> (Johns Creek / South Forsyth), is named for <strong class="text-[var(--foreground)]">James McGinnis</strong>, who operated a Chattahoochee River ferry in the early 1800s&mdash;the exact era and county of your verified ancestors <strong class="text-[var(--foreground)]">William Augustus McGinnis (1787&ndash;1845)</strong> and <strong class="text-[var(--foreground)]">Pvt. Oliver McGinnis (c. 1827&ndash;1906)</strong>.
+            </p>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <strong>Unlock:</strong> 1830&ndash;1850 Forsyth / Gwinnett County census &amp; estate records linking William Augustus (1787) to James McGinnis.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASTER LEDGER -->
+    <section id="panel-ledger" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold">Master Ancestor Ledger (14 Generations)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Click any row to locate and highlight that ancestor on the zoomable tree.</p>
+        </div>
+        <select id="ledger-branch-filter" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+          <option value="all">All Branches</option>
+          <option value="king">King / Crawford</option>
+          <option value="harrison">Harrison / Patrick</option>
+          <option value="mcginnis">McGinnis / Seitzinger / Ashcroft</option>
+          <option value="brigham">Brigham / Willis (Colonial &amp; England)</option>
+          <option value="martin">Martin / Kimball</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-medium">Gen</th>
+              <th class="py-2 pr-3 font-medium">Name</th>
+              <th class="py-2 pr-3 font-medium">Dates</th>
+              <th class="py-2 pr-3 font-medium">Location</th>
+              <th class="py-2 pr-3 font-medium">Status</th>
+              <th class="py-2 font-medium">Sources</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESEARCH CHECKLIST -->
+    <section id="panel-checklist" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold">Priority Research Queue</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Saved locally in your browser.</p>
+        </div>
+        <span id="checklist-progress" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]"></span>
+      </div>
+      <div id="checklist-container" class="space-y-2"></div>
+    </section>
+  </div>
+
+  <script>
+    const BRANCH_META = {
+      anchor: { label: 'Subject', color: 'var(--primary)' },
+      king: { label: 'King / Crawford', color: 'var(--chart-1)' },
+      harrison: { label: 'Harrison / Patrick', color: 'var(--chart-2)' },
+      mcginnis: { label: 'McGinnis / Seitzinger / Ashcroft', color: 'var(--chart-3)' },
+      martin: { label: 'Martin / Kimball', color: 'var(--chart-4)' },
+      brigham: { label: 'Brigham / Willis (1537–1814)', color: 'var(--chart-5)' },
+    };
+
+    const PEOPLE = [
+      { id: '1', ahn: 1, gen: 1, branch: 'anchor', name: 'John Lamar King III', dates: 'b. Jun 10, 1995', location: 'Atlanta, GA', occupation: 'Subject Anchor', status: 'Confirmed', tag: 'Anchor', sources: ['User record', 'Dorothy Jean Harrison King 2011 obituary'], notes: 'Sibling listed in 2011 grandmother obituary: Augusta Ashcraft King.', parents: ['2', '3'] },
+
+      // Paternal King
+      { id: '2', ahn: 2, gen: 2, branch: 'king', name: 'John Lamar King Jr.', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married Rebecca "Becky" McGinnis', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obituary'], notes: 'Sister: Ivey Harrison King (resided in Switzerland).', parents: ['4', '5'] },
+      { id: '4', ahn: 4, gen: 3, branch: 'king', name: 'Dr. John Lamar King (Sr.)', dates: 'c. 1920s – bef. 2013', location: 'Crawford → Griffin, GA', occupation: 'Physician', status: 'Confirmed', sources: ['Dr. W. R. King Jr. 2013 obit', 'Dorothy King 2011 obit'], notes: 'One of three physician brothers with Dr. William Russell King Jr. (1917–2013) and Dr. Harry Crawford King.', parents: ['8', '9'] },
+      { id: '8', ahn: 8, gen: 4, branch: 'king', name: 'William Russell King, Sr.', dates: 'c. 1880s–1890s', location: 'Crawford, Oglethorpe Co., GA', occupation: 'Father of 3 physicians', status: 'Confirmed', sources: ['Dr. W. R. King Jr. 2013 obit'], notes: 'Next step: 1910–1940 Oglethorpe Co. Federal Censuses.', parents: [] },
+      { id: '9', ahn: 9, gen: 4, branch: 'king', name: 'Emilee (Emily) Crawford', dates: 'TBD', location: 'Crawford, Oglethorpe Co., GA', occupation: 'Wife of William Russell King Sr.', status: 'Confirmed', tag: 'Crawford Lead', sources: ['Dr. W. R. King Jr. 2013 obit'], notes: 'Possible connection to U.S. Sen. & Treasury Sec. William H. Crawford (1772–1834), namesake of Crawford, GA.', parents: [] },
+
+      // Paternal Harrison
+      { id: '5', ahn: 5, gen: 3, branch: 'harrison', name: 'Dorothy Jean Harrison King', dates: '1930 – 2011', location: 'Sandersville → Griffin, GA', occupation: 'First Baptist Church of Griffin; buried Sandersville', status: 'Confirmed', sources: ['Conner-Westbury Funeral Home obit (Feb 2011)'], notes: 'b. Jan 30, 1930 in Sandersville, GA; d. Feb 26, 2011 in Griffin, GA.', parents: ['10', '11'] },
+      { id: '10', ahn: 10, gen: 4, branch: 'harrison', name: 'Thomas Ivey Harrison', dates: 'est. 1890s–1905 – bef. 2011', location: 'Sandersville, Washington Co., GA', occupation: 'Sandersville resident', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obit'], notes: 'Key anchor for the Washington Co. Harrison/Ivey bridge.', parents: ['20'] },
+      { id: '20', ahn: 20, gen: 5, branch: 'harrison', name: 'Harrison / Ivey Bridge (VA Presidential Lead)', dates: '19th Century (Gap)', location: 'Washington Co., GA ↔ Charles City Co., VA', occupation: 'Research Gap (1890 Index: Ivey W. Harrison)', status: 'Needs Verification', tag: 'Presidential Lead', sources: ['1890 Washington Co. Index Book 5, p. 64 (Ivey W. Harrison)'], notes: 'Washington Co. courthouse fires (1855, 1864) destroyed early deeds/wills. Pull 1900–1940 censuses & Brownwood Cemetery records to test collateral link to Berkeley Plantation Harrisons.', parents: [] },
+      { id: '11', ahn: 11, gen: 4, branch: 'harrison', name: 'Eugenia Patrick Harrison', dates: 'TBD – bef. 2011', location: 'Sandersville, Washington Co., GA', occupation: 'Wife of Thomas Ivey Harrison', status: 'Confirmed', sources: ['Dorothy Jean Harrison King 2011 obit'], notes: 'Needs 1930 & 1940 Washington Co. Census lookup.', parents: [] },
+
+      // Maternal McGinnis / Seitzinger / Ashcroft
+      { id: '3', ahn: 3, gen: 2, branch: 'mcginnis', name: 'Rebecca "Becky" McGinnis King', dates: 'Living', location: 'Atlanta, GA', occupation: 'Married John Lamar King Jr.', status: 'Confirmed', sources: ['Claude McGinnis III 2022 obit', 'Jean Lincoln 2025 obit'], notes: 'Siblings: Kim, Bill, Cary (Lemelin).', parents: ['6', '7'] },
+      { id: '6', ahn: 6, gen: 3, branch: 'mcginnis', name: 'Claude Augustus McGinnis III', dates: '1929 – 2022', location: 'Atlanta, GA / Cincinnati, OH', occupation: 'GA Tech ChemE, Korean War (Bronze Star), McGinnis Realty', status: 'Confirmed', sources: ['Legacy.com / Dignity Memorial (Dec 2022)', '1934 Atlanta Journal'], notes: '1st wife: Jean Cutler Martin. 2nd wife: Gregory Hudson Stotts (1983).', parents: ['12', '13'] },
+      { id: '12', ahn: 12, gen: 4, branch: 'mcginnis', name: 'Claude Augustus McGinnis Jr.', dates: 'est. 1900–1905 – TBD', location: '1341 Ponce de Leon Ave NE, Atlanta', occupation: 'Atlanta resident', status: 'Confirmed', sources: ['GenealogyBank (1934 Atlanta Journal)', 'AJC 2022 obit of Mary Lee McClain'], notes: 'Children: Claude III, Mary Lee ("Missie") McClain, Eleanor Robbins.', parents: ['24', '25'] },
+      { id: '24', ahn: 24, gen: 5, branch: 'mcginnis', name: 'Claude Augustus McGinnis Sr.', dates: '1876 – 1941', location: 'Gwinnett / Fulton Co., GA', occupation: 'Eldest son of William A. McGinnis', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)', 'FamilySearch', 'GenealogyBank'], notes: '1950 Atlanta Constitution confirms wife Mamie Seitzinger; verify GenealogyBank "Mary Bennett" mention.', parents: ['48', '49'] },
+      { id: '48', ahn: 48, gen: 6, branch: 'mcginnis', name: 'William Augustus McGinnis', dates: '1853 – 1935', location: 'Cumming, Forsyth Co. → Atlanta, GA', occupation: 'm. Elizabeth Cole (Oct 28, 1875)', status: 'Confirmed', sources: ['FamilySearch L1MV-YVM'], notes: 'Lived in Cumming, Forsyth Co. ~30 years; buried in Atlanta.', parents: ['96', '97'] },
+      { id: '96', ahn: 96, gen: 7, branch: 'mcginnis', name: 'Pvt. Oliver McGinnis', dates: 'c. 1827 – 1906', location: 'Forsyth / Gwinnett Co., GA', occupation: 'Forsyth Co. pioneer', status: 'Confirmed', tag: 'McGinnis Ferry', sources: ['FamilySearch', 'Atlanta History Center'], notes: 'Possible kinship to early 1800s Chattahoochee ferry operator James McGinnis (McGinnis Ferry Rd).', parents: ['192', '193'] },
+      { id: '192', ahn: 192, gen: 8, branch: 'mcginnis', name: 'William Augustus McGinnis Sr.', dates: '1787 – 1845', location: 'SC → Forsyth Co., GA', occupation: 'War of 1812 Veteran', status: 'Confirmed', tag: 'War of 1812', sources: ['FamilySearch'], notes: 'Earliest confirmed McGinnis ancestor.', parents: [] },
+      { id: '193', ahn: 193, gen: 8, branch: 'mcginnis', name: 'Sarah Shields', dates: 'late 1700s – 1800s', location: 'GA / SC', occupation: 'Wife of William A. McGinnis Sr.', status: 'Confirmed', sources: ['FamilySearch'], notes: 'Mother of Pvt. Oliver McGinnis.', parents: [] },
+      { id: '97', ahn: 97, gen: 7, branch: 'mcginnis', name: 'Mary D. Hutchins', dates: 'b. c. 1819–1820', location: 'Forsyth / Gwinnett Co., GA', occupation: 'Wife of Pvt. Oliver McGinnis', status: 'Confirmed', sources: ['FamilySearch'], notes: 'Age 33 at birth of son William Augustus in 1853.', parents: [] },
+      { id: '49', ahn: 49, gen: 6, branch: 'mcginnis', name: 'Elizabeth Cole', dates: '1857 – 1915', location: 'Gwinnett / Forsyth Co., GA', occupation: 'm. William A. McGinnis (1875)', status: 'Confirmed', sources: ['FamilySearch', 'WikiTree'], notes: 'Born and died in Georgia.', parents: [] },
+      { id: '25', ahn: 25, gen: 5, branch: 'mcginnis', name: 'Mamie (Mary) Seitzinger', dates: 'c. 1881 – 1959', location: 'Philadelphia, PA → DeKalb Co., GA', occupation: 'Sister of Rudolph & Edward Seitzinger', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)', 'Atlanta Constitution Nov 20, 1950'], notes: 'Named "Mrs. Claude McGinnis, Sr." in brother Rudolph P. Seitzinger\'s 1950 obituary.', parents: ['50', '51'] },
+      { id: '50', ahn: 50, gen: 6, branch: 'mcginnis', name: 'Thomas Foster Seitzinger', dates: '19th C. – bef. 1910', location: 'Philadelphia, PA → Atlanta, GA', occupation: 'Founder, Thomas F. Seitzinger\'s Sons foundry', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)'], notes: 'Foundry at 872 Ashby St., Atlanta.', parents: [] },
+      { id: '51', ahn: 51, gen: 6, branch: 'mcginnis', name: 'Margaret "Maggie" Partenheimer', dates: 'c. 1856 – aft. 1920', location: 'Philadelphia, PA → Atlanta, GA', occupation: 'Mother of 16 children (5 living in 1910)', status: 'Confirmed', sources: ['WikiTree (Seitzinger-42)', '1910 & 1920 Atlanta Censuses'], notes: 'Lived at 318 S Boulevard & 33 Rosalia St., Atlanta.', parents: [] },
+      { id: '13', ahn: 13, gen: 4, branch: 'mcginnis', name: 'Rebecca Bayless Ashcroft', dates: 'TBD', location: 'Atlanta, GA', occupation: 'Wife of Claude A. McGinnis Jr.', status: 'Confirmed', sources: ['GenealogyBank (1934 Atlanta Journal)', 'AJC 2022'], notes: 'Daughter of Stiles Lee Ashcroft & Mary Bayless.', parents: ['26', '27'] },
+      { id: '26', ahn: 26, gen: 5, branch: 'mcginnis', name: 'Stiles Lee Ashcroft', dates: 'TBD', location: 'Alabama / Georgia', occupation: 'Husband of Mary Bayless', status: 'Confirmed', sources: ['DAR Vol. 67 (p. 169)', 'GenealogyBank'], notes: 'Referred to as "Lee Ashcroft" in DAR Vol. 67.', parents: [] },
+      { id: '27', ahn: 27, gen: 5, branch: 'mcginnis', name: 'Mary Bayless (Ashcroft)', dates: 'b. Piedmont, AL', location: 'Piedmont, AL → GA', occupation: 'DAR Member (National No. 66452)', status: 'Confirmed', tag: 'DAR #66452', sources: ['DAR Lineage Book Vol. 67 (1908, p. 169)'], notes: 'Gateway ancestor unlocking 9 additional verified generations back to 1537 England.', parents: ['54', '55'] },
+
+      // Brigham / Willis Colonial & Tudor England Line (Gen 6 -> Gen 14)
+      { id: '54', ahn: 54, gen: 6, branch: 'brigham', name: 'William W. Bayless', dates: '19th Century', location: 'Alabama', occupation: 'Father of Mary Bayless', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Married Rebecca Thompson.', parents: [] },
+      { id: '55', ahn: 55, gen: 6, branch: 'brigham', name: 'Rebecca Thompson', dates: '19th Century', location: 'Alabama', occupation: 'Mother of Mary Bayless', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Daughter of Lawrence Thompson & Rebecca Brigham.', parents: ['110', '111'] },
+      { id: '110', ahn: 110, gen: 7, branch: 'brigham', name: 'Lawrence Thompson', dates: '18th–19th C.', location: 'TBD', occupation: 'Husband of Rebecca Brigham', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Grandfather of Mary Bayless Ashcroft.', parents: [] },
+      { id: '111', ahn: 111, gen: 7, branch: 'brigham', name: 'Rebecca Brigham', dates: '18th–19th C.', location: 'Massachusetts → South', occupation: 'Wife of Lawrence Thompson', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Daughter of Joseph Brigham & Rebecca Haynes.', parents: ['222', '223'] },
+      { id: '222', ahn: 222, gen: 8, branch: 'brigham', name: 'Joseph Brigham', dates: '18th Century', location: 'Sudbury, MA', occupation: 'Son of Lt. Abijah Brigham', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)', 'WikiTree (Brigham-257)'], notes: 'Married Rebecca Haynes.', parents: ['444', '445'] },
+      { id: '223', ahn: 223, gen: 8, branch: 'brigham', name: 'Rebecca Haynes', dates: '18th Century', location: 'Sudbury, MA', occupation: 'Wife of Joseph Brigham', status: 'Confirmed', sources: ['DAR Vol. 67 (No. 66452)'], notes: 'Sudbury Haynes colonial family.', parents: [] },
+      { id: '444', ahn: 444, gen: 9, branch: 'brigham', name: 'Lt. Abijah Brigham', dates: '1737 – 1814', location: 'Sudbury, Middlesex Co., MA', occupation: 'Blacksmith, Selectman, Revolutionary War Lt.', status: 'Confirmed', tag: 'Rev. War Patriot', sources: ['DAR Vol. 67 (No. 66452)', 'NC SAR Raleigh Chapter', 'WikiTree (Brigham-257)'], notes: 'Minuteman at Lexington Alarm (Apr 19, 1775); Lt. at Fort Ticonderoga & Battle of White Plains (1776). Buried Revolutionary War Cemetery, Sudbury, MA.', parents: ['888', '889'] },
+      { id: '445', ahn: 445, gen: 9, branch: 'brigham', name: 'Eunice Willis', dates: '1740 – 1826', location: 'Sudbury, Middlesex Co., MA', occupation: 'm. Abijah Brigham (Jun 5, 1759)', status: 'Confirmed', sources: ['WikiTree (Willis-431)', 'DAR Vol. 67'], notes: 'Born Jan 15, 1740/1 in Sudbury, MA.', parents: ['890', '891'] },
+
+      // Gen 10
+      { id: '888', ahn: 888, gen: 10, branch: 'brigham', name: 'Thomas Brigham', dates: 'b. May 6, 1687', location: 'Marlborough, Middlesex Co., MA', occupation: 'Son of Dr. John Brigham', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family (1907)'], notes: 'Father of Lt. Abijah Brigham.', parents: ['1776', '1777'] },
+      { id: '889', ahn: 889, gen: 10, branch: 'brigham', name: 'Elizabeth Bowker', dates: 'b. abt. 1700', location: 'Sudbury, Middlesex Co., MA', occupation: 'Wife of Thomas Brigham', status: 'Confirmed', sources: ['WikiTree (Brigham-257)'], notes: 'Mother of Lt. Abijah Brigham.', parents: [] },
+      { id: '890', ahn: 890, gen: 10, branch: 'brigham', name: 'Joseph Willis', dates: '1712 – bef. 1799', location: 'Sudbury, Middlesex Co., MA', occupation: 'Sudbury landowner', status: 'Confirmed', sources: ['WikiTree (Willis-431)', 'NEHGR 114 (1960)'], notes: 'Born Nov 10, 1712; buried Dec 14, 1799 in Sudbury, MA.', parents: ['1780', '1781'] },
+      { id: '891', ahn: 891, gen: 10, branch: 'brigham', name: 'Thankful Clapp', dates: '18th Century', location: 'Sudbury, MA', occupation: 'Wife of Joseph Willis', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'Confirmed in father\'s probate record.', parents: [] },
+
+      // Gen 11
+      { id: '1776', ahn: 1776, gen: 11, branch: 'brigham', name: 'Dr. John Brigham', dates: '1645 – bef. 1721', location: 'Cambridge → Sudbury/Marlborough, MA', occupation: 'Colonial physician & surveyor', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family (1907)'], notes: 'Born Mar 9, 1645 in Cambridge, MA; eldest son of Thomas Brigham the Immigrant.', parents: ['3552', '3553'] },
+      { id: '1777', ahn: 1777, gen: 11, branch: 'brigham', name: 'Sarah Davis', dates: '1646 – abt. 1698', location: 'Sudbury, MA Bay Colony', occupation: 'Daughter of Robert Davis & Bridgett Loker', status: 'Confirmed', sources: ['WikiTree (Brigham-257)'], notes: 'Born Apr 10, 1646 in Sudbury, MA.', parents: [] },
+      { id: '1780', ahn: 1780, gen: 11, branch: 'brigham', name: 'Samuel Willis', dates: '1675 – 1758', location: 'Sudbury, Middlesex Co., MA', occupation: 'Son of Roger Willis & Ruth Hill', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'b. Apr 1, 1675; d. Nov 26, 1758.', parents: ['3560', '3561'] },
+      { id: '1781', ahn: 1781, gen: 11, branch: 'brigham', name: 'Susannah Gleason', dates: '1676 – 1756', location: 'Sudbury, MA Bay Colony', occupation: 'Daughter of Joseph Gleason & Martha Russell', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'b. Mar 24, 1676; d. May 12, 1756.', parents: [] },
+
+      // Gen 12
+      { id: '3552', ahn: 3552, gen: 12, branch: 'brigham', name: 'Thomas Brigham (Immigrant)', dates: '1603 – Dec 8, 1653', location: 'Yorkshire, England → Cambridge, MA', occupation: '1635 Immigrant (ship Susan and Ellen)', status: 'Confirmed', tag: 'Brigham Young Link', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family (1907)'], notes: 'Sailed from London on the Susan and Ellen in April 1635. Shared ancestor with Brigham Young (collateral cousin).', parents: ['7104', '7105'] },
+      { id: '3553', ahn: 3553, gen: 12, branch: 'brigham', name: 'Mercy (Hurd) Brigham Rice', dates: 'abt. 1618 – 1693', location: 'England → Cambridge / Sudbury, MA', occupation: 'Later married Sudbury founder Edmund Rice (1655)', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of Sudbury (1889)'], notes: 'Mother of the American Brigham line.', parents: [] },
+      { id: '3560', ahn: 3560, gen: 12, branch: 'brigham', name: 'Roger Willis', dates: 'bef. 1635 – bef. 1701', location: 'Bury St. Edmunds, Suffolk → Sudbury, MA', occupation: 'English emigrant to Sudbury', status: 'Confirmed', tag: '1600s Immigrant', sources: ['WikiTree (Willis-431)'], notes: 'Married Ruth Hill (1644–1736, Dorchester, MA).', parents: ['7120'] },
+      { id: '3561', ahn: 3561, gen: 12, branch: 'brigham', name: 'Ruth Hill', dates: '1644 – 1736', location: 'Dorchester → Sudbury, MA', occupation: 'Daughter of John & Frances Hill', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'Lived to age 92.', parents: [] },
+
+      // Gen 13 & 14 (Tudor England)
+      { id: '7104', ahn: 7104, gen: 13, branch: 'brigham', name: 'John Brigham', dates: 'bef. 1574 – bef. 1621', location: 'Holme-on-Spalding-Moor, Yorkshire, England', occupation: 'Yorkshire yeoman', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'Yorkshire Parish & Will Records'], notes: 'Married Constance Watson Sep 30, 1599.', parents: [] },
+      { id: '7105', ahn: 7105, gen: 13, branch: 'brigham', name: 'Constance Watson', dates: '1578 – abt. 1615', location: 'Yorkshire, England', occupation: 'Daughter of James Watson', status: 'Confirmed', sources: ['WikiTree (Brigham-257)', 'History of the Brigham Family'], notes: 'Baptized Aug 17, 1578.', parents: [] },
+      { id: '7120', ahn: 7120, gen: 13, branch: 'brigham', name: 'Samuel Willis', dates: 'abt. 1578 – bef. 1642', location: 'Suffolk, England', occupation: 'Father of Roger Willis', status: 'Confirmed', sources: ['WikiTree (Willis-431)'], notes: 'Married Grace (abt. 1600–1657).', parents: ['14240'] },
+      { id: '14240', ahn: 14240, gen: 14, branch: 'brigham', name: 'Thomas Willis & Helen Becon', dates: 'abt. 1537 – 1622', location: 'England (Tudor Era)', occupation: 'Earliest verified ancestors on tree', status: 'Confirmed', tag: 'Earliest (1537)', sources: ['WikiTree (Willis-431)'], notes: 'Thomas Willis (abt. 1537–Aug 21, 1622) & Helen Becon (b. abt. 1540). 14 generations back from John Lamar King III.', parents: [] },
+
+      // Maternal Martin / Kimball
+      { id: '7', ahn: 7, gen: 3, branch: 'martin', name: 'Jean Cutler (Martin) Lincoln', dates: '1935 – 2025', location: 'Boston, MA → Atlanta, GA → York, ME', occupation: 'High Museum docent, potter, York Art Assoc.', status: 'Confirmed', sources: ['Lucas & Eaton Funeral Home obit (Nov 2025)'], notes: '1st husband: Claude A. McGinnis III. 2nd husband: David Lincoln.', parents: ['14', '15'] },
+      { id: '14', ahn: 14, gen: 4, branch: 'martin', name: 'William Curry Martin', dates: 'TBD', location: 'Boston, MA', occupation: 'Raised Jean Cutler Martin', status: 'Confirmed', sources: ['Jean C. Lincoln 2025 obit'], notes: 'Needs 1930–1950 MA Census & Vital Records.', parents: [] },
+      { id: '15', ahn: 15, gen: 4, branch: 'martin', name: 'Alice Kimball Martin', dates: 'TBD', location: 'Boston, MA', occupation: 'Mother of Jean Cutler Martin', status: 'Confirmed', sources: ['Jean C. Lincoln 2025 obit'], notes: 'Needs MA Vital Records (1900–1940) to trace Kimball line.', parents: [] },
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', branch: 'Harrison (Priority 1)', text: 'Pull 1930 & 1940 Federal Censuses for Thomas Ivey Harrison & Eugenia Patrick in Sandersville, Washington Co., GA (ED 150-8 to 150-13).' },
+      { id: 'c2', branch: 'Harrison (Priority 1)', text: 'Check Brownwood Cemetery (Sandersville, GA) & Washington County Historical Society files for Thomas Ivey Harrison\'s parents (link to 1890 Ivey W. Harrison).' },
+      { id: 'c3', branch: 'Harrison (Priority 1)', text: 'Ask John Lamar King Jr. or Ivey Harrison King for any family Bible, Sandersville DAR/SAR certificate, or handwritten lineage chart.' },
+      { id: 'c5', branch: 'King / Crawford (Priority 2)', text: 'Pull 1910–1940 Oglethorpe Co., GA Federal Censuses for William Russell King Sr. & Emilee Crawford to test link to William H. Crawford.' },
+      { id: 'c6', branch: 'McGinnis (Priority 3)', text: 'Verify Claude Augustus McGinnis Sr.\'s marriage record(s) (Mamie Seitzinger vs. Mary Bennett) and test Forsyth Co. kinship to James McGinnis (McGinnis Ferry).' },
+      { id: 'c7', branch: 'Martin / Kimball (Priority 4)', text: 'Pull 1940 & 1950 Boston Federal Censuses and MA Vital Records for William Curry Martin, Alice Kimball Martin, and Jean Cutler Martin (b. 1935).' },
+      { id: 'c10', branch: 'SAR Membership (Ready Now)', text: 'Optional: File Sons of the American Revolution (SAR) lineage package via verified patriot Lt. Abijah Brigham (1737–1814, DAR #66452).' }
+    ];
+
+    const peopleMap = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+    const NODE_W = 228;
+    const NODE_H = 82;
+    const COL_GAP = 72;
+    const ROW_GAP = 18;
+    const PAD_X = 48;
+    const PAD_Y = 56;
+
+    let positions = {};
+    let selectedId = '1';
+    let scale = 0.78;
+    let panX = 24;
+    let panY = 24;
+    let totalW = 0;
+    let totalH = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    // Compute clean tidy-tree layout (left-to-right by generation)
+    function computeLayout() {
+      positions = {};
+      let leafY = PAD_Y;
+
+      function assign(id) {
+        const p = peopleMap[id];
+        if (!p) return leafY;
+        const x = PAD_X + (p.gen - 1) * (NODE_W + COL_GAP);
+        const parents = (p.parents || []).filter(pid => peopleMap[pid]);
+        if (parents.length === 0) {
+          const y = leafY;
+          positions[id] = { x, y };
+          leafY += NODE_H + ROW_GAP;
+          return y;
+        }
+        const childYs = parents.map(pid => assign(pid));
+        const y = (childYs[0] + childYs[childYs.length - 1]) / 2;
+        positions[id] = { x, y };
+        return y;
+      }
+
+      assign('1');
+      const maxGen = Math.max(...PEOPLE.map(p => p.gen));
+      totalW = PAD_X * 2 + maxGen * (NODE_W + COL_GAP);
+      totalH = leafY + PAD_Y;
+    }
+
+    function getLineageSet(targetId) {
+      const set = new Set([targetId]);
+      // Walk down to subject (descendants)
+      let curr = targetId;
+      for (let i = 0; i < 20; i++) {
+        const child = PEOPLE.find(p => (p.parents || []).includes(curr));
+        if (!child) break;
+        set.add(child.id);
+        curr = child.id;
+      }
+      // Walk up to all ancestors
+      function addAncestors(id) {
+        const p = peopleMap[id];
+        if (!p) return;
+        (p.parents || []).forEach(pid => {
+          set.add(pid);
+          addAncestors(pid);
+        });
+      }
+      addAncestors(targetId);
+      return set;
+    }
+
+    function applyTransform() {
+      const stage = document.getElementById('tree-stage');
+      stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      document.getElementById('zoom-label').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function renderCanvas() {
+      computeLayout();
+      const svg = document.getElementById('tree-svg');
+      const nodesEl = document.getElementById('tree-nodes');
+      const stage = document.getElementById('tree-stage');
+      const query = document.getElementById('canvas-search').value.trim().toLowerCase();
+
+      stage.style.width = `${totalW}px`;
+      stage.style.height = `${totalH}px`;
+      svg.setAttribute('width', totalW);
+      svg.setAttribute('height', totalH);
+
+      const lineage = getLineageSet(selectedId);
+      const hasSearch = query.length > 0;
+      const searchMatches = new Set(
+        hasSearch
+          ? PEOPLE.filter(p => [p.name, p.dates, p.location, p.occupation, p.notes, p.tag || ''].join(' ').toLowerCase().includes(query)).map(p => p.id)
+          : []
+      );
+
+      // Generation column headers
+      const maxGen = Math.max(...PEOPLE.map(p => p.gen));
+      let headersHtml = '';
+      for (let g = 1; g <= maxGen; g++) {
+        const x = PAD_X + (g - 1) * (NODE_W + COL_GAP);
+        headersHtml += `
+          <div style="left:${x}px; top:12px; width:${NODE_W}px;" class="absolute text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider px-1 flex items-center justify-between">
+            <span>Gen ${g}</span>
+            <span class="font-normal opacity-75">${g === 1 ? '1995' : g === 9 ? '1737' : g === 12 ? '1603' : g === 14 ? '1537' : ''}</span>
+          </div>
+        `;
+      }
+
+      // Edges
+      let pathsHtml = '';
+      PEOPLE.forEach(p => {
+        const from = positions[p.id];
+        if (!from) return;
+        (p.parents || []).forEach(pid => {
+          const to = positions[pid];
+          if (!to) return;
+          const x1 = from.x + NODE_W;
+          const y1 = from.y + NODE_H / 2;
+          const x2 = to.x;
+          const y2 = to.y + NODE_H / 2;
+          const cx = (x1 + x2) / 2;
+          const parentObj = peopleMap[pid];
+          const isHighlighted = !hasSearch && lineage.has(p.id) && lineage.has(pid);
+          const isDashed = parentObj && parentObj.status === 'Needs Verification';
+          const isDimmed = hasSearch ? !(searchMatches.has(p.id) || searchMatches.has(pid)) : (selectedId !== '1' && !isHighlighted);
+          pathsHtml += `<path class="edge-path ${isHighlighted ? 'highlighted' : ''} ${isDashed ? 'dashed' : ''} ${isDimmed ? 'dimmed' : ''}" d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" />`;
+        });
+      });
+      svg.innerHTML = pathsHtml;
+
+      // Nodes
+      let cardsHtml = headersHtml;
+      PEOPLE.forEach(p => {
+        const pos = positions[p.id];
+        if (!pos) return;
+        const meta = BRANCH_META[p.branch] || BRANCH_META.anchor;
+        const isSel = p.id === selectedId;
+        const isDimmed = hasSearch ? !searchMatches.has(p.id) : (selectedId !== '1' && !lineage.has(p.id));
+        const isGap = p.status === 'Needs Verification';
+
+        cardsHtml += `
+          <div data-node-id="${p.id}" style="left:${pos.x}px; top:${pos.y}px; width:${NODE_W}px; height:${NODE_H}px;"
+               class="tree-node absolute rounded-xl bg-[var(--card)] border ${isGap ? 'border-dashed border-[var(--error)]' : 'border-[var(--border)]'} overflow-hidden cursor-pointer flex ${isSel ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}">
+            <div class="w-1.5 shrink-0" style="background:${meta.color}"></div>
+            <div class="p-2.5 min-w-0 flex-1 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-1">
+                <div class="text-xs font-semibold leading-snug line-clamp-1">${p.name}</div>
+                ${p.tag ? `<span class="text-[11px] leading-none px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] shrink-0">${p.tag}</span>` : ''}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates}</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate opacity-85">${p.location}</div>
+            </div>
+          </div>
+        `;
+      });
+      nodesEl.innerHTML = cardsHtml;
+
+      document.querySelectorAll('.tree-node').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectPerson(el.dataset.nodeId, false);
+        });
+      });
+
+      document.getElementById('tree-stats').textContent = `${PEOPLE.length} ancestors`;
+    }
+
+    function focusOnNode(id, targetScale = 0.95) {
+      const pos = positions[id];
+      const vp = document.getElementById('tree-viewport');
+      if (!pos || !vp) return;
+      scale = targetScale;
+      panX = vp.clientWidth / 2 - (pos.x + NODE_W / 2) * scale;
+      panY = vp.clientHeight / 2 - (pos.y + NODE_H / 2) * scale;
+      applyTransform();
+    }
+
+    function fitTree() {
+      const vp = document.getElementById('tree-viewport');
+      if (!vp || !totalW || !totalH) return;
+      const sx = (vp.clientWidth - 40) / totalW;
+      const sy = (vp.clientHeight - 40) / totalH;
+      scale = Math.max(0.22, Math.min(0.95, Math.min(sx, sy)));
+      panX = (vp.clientWidth - totalW * scale) / 2;
+      panY = (vp.clientHeight - totalH * scale) / 2;
+      applyTransform();
+    }
+
+    function statusBadge(status) {
+      if (status === 'Confirmed') return `<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] text-[var(--success)] font-medium">Confirmed</span>`;
+      if (status === 'Probable') return `<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)] font-medium">Probable</span>`;
+      return `<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--error)] text-[var(--error)] font-medium">Needs Verification</span>`;
+    }
+
+    function selectPerson(id, shouldCenter = false) {
+      selectedId = id;
+      const p = peopleMap[id];
+      if (!p) return;
+      const meta = BRANCH_META[p.branch] || BRANCH_META.anchor;
+      const parents = (p.parents || []).map(pid => peopleMap[pid]).filter(Boolean);
+      const children = PEOPLE.filter(o => (o.parents || []).includes(p.id));
+
+      document.getElementById('inspector-body').innerHTML = `
+        <div class="space-y-3.5">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+                Gen ${p.gen} &middot; #${p.ahn} &middot; ${meta.label}
+              </span>
+              ${statusBadge(p.status)}
+            </div>
+            <h2 class="text-base font-semibold pt-1">${p.name}</h2>
+            <div class="text-xs text-[var(--muted-foreground)]">${p.dates}</div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-medium mb-0.5">Location</div>
+              <div>${p.location}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-medium mb-0.5">Role / Occupation</div>
+              <div>${p.occupation}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-medium mb-0.5">Notes &amp; Context</div>
+              <div class="leading-relaxed">${p.notes}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-medium mb-1">Sources</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                ${(p.sources || []).map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          ${parents.length || children.length ? `
+            <div class="pt-2 border-t border-[var(--border)] space-y-2 text-xs">
+              ${parents.length ? `
+                <div>
+                  <div class="text-[var(--muted-foreground)] font-medium mb-1">Parents / Earlier Ancestors</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${parents.map(par => `<button class="jump-node px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-jump="${par.id}">${par.name}</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              ${children.length ? `
+                <div>
+                  <div class="text-[var(--muted-foreground)] font-medium mb-1">Descendant</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${children.map(ch => `<button class="jump-node px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" data-jump="${ch.id}">${ch.name}</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.querySelectorAll('.jump-node').forEach(btn => {
+        btn.addEventListener('click', () => selectPerson(btn.dataset.jump, true));
+      });
+
+      renderCanvas();
+      if (shouldCenter) focusOnNode(id, Math.max(scale, 0.85));
+    }
+
+    // Pan & Zoom Interaction
+    const vp = document.getElementById('tree-viewport');
+    vp.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = vp.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const delta = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextScale = Math.max(0.2, Math.min(2.2, scale * delta));
+      panX = mx - (mx - panX) * (nextScale / scale);
+      panY = my - (my - panY) * (nextScale / scale);
+      scale = nextScale;
+      applyTransform();
+    }, { passive: false });
+
+    vp.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.tree-node')) return;
+      isDragging = true;
+      vp.classList.add('grabbing');
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      vp.setPointerCapture(e.pointerId);
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyTransform();
+    });
+    vp.addEventListener('pointerup', () => {
+      isDragging = false;
+      vp.classList.remove('grabbing');
+    });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      const cx = vp.clientWidth / 2;
+      const cy = vp.clientHeight / 2;
+      const nextScale = Math.min(2.2, scale * 1.2);
+      panX = cx - (cx - panX) * (nextScale / scale);
+      panY = cy - (cy - panY) * (nextScale / scale);
+      scale = nextScale;
+      applyTransform();
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      const cx = vp.clientWidth / 2;
+      const cy = vp.clientHeight / 2;
+      const nextScale = Math.max(0.2, scale * 0.82);
+      panX = cx - (cx - panX) * (nextScale / scale);
+      panY = cy - (cy - panY) * (nextScale / scale);
+      scale = nextScale;
+      applyTransform();
+    });
+    document.getElementById('zoom-fit').addEventListener('click', fitTree);
+    document.getElementById('zoom-reset').addEventListener('click', () => {
+      selectPerson('1', false);
+      focusOnNode('1', 0.85);
+    });
+
+    document.querySelectorAll('.focus-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectPerson(btn.dataset.focus, true));
+    });
+
+    document.getElementById('canvas-search').addEventListener('input', () => {
+      renderCanvas();
+      const q = document.getElementById('canvas-search').value.trim().toLowerCase();
+      if (q.length >= 3) {
+        const hit = PEOPLE.find(p => p.name.toLowerCase().includes(q));
+        if (hit) focusOnNode(hit.id, Math.max(scale, 0.85));
+      }
+    });
+
+    // Ledger Table
+    function renderLedger() {
+      const b = document.getElementById('ledger-branch-filter').value;
+      const rows = PEOPLE.filter(p => b === 'all' || p.branch === b);
+      document.getElementById('ledger-tbody').innerHTML = rows.map(p => `
+        <tr class="hover:bg-[var(--background)] cursor-pointer" data-row="${p.id}">
+          <td class="py-2 pr-3 font-mono tabular-nums text-[var(--muted-foreground)]">G${p.gen}</td>
+          <td class="py-2 pr-3 font-medium">${p.name}</td>
+          <td class="py-2 pr-3 text-[var(--muted-foreground)] whitespace-nowrap">${p.dates}</td>
+          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${p.location}</td>
+          <td class="py-2 pr-3 whitespace-nowrap">${statusBadge(p.status)}</td>
+          <td class="py-2 text-[var(--muted-foreground)]">${(p.sources || []).join('; ')}</td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('#ledger-tbody tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          switchTab('canvas');
+          selectPerson(tr.dataset.row, true);
+        });
+      });
+    }
+
+    // Checklist
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem('king_family_tree_checklist_v2') || '{}');
+      document.getElementById('checklist-container').innerHTML = CHECKLIST_ITEMS.map(item => `
+        <label class="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer text-xs">
+          <input type="checkbox" class="mt-0.5 accent-[var(--primary)]" data-check="${item.id}" ${saved[item.id] ? 'checked' : ''} />
+          <div class="min-w-0 flex-1">
+            <span class="font-semibold">${item.branch}:</span>
+            <span class="${saved[item.id] ? 'line-through text-[var(--muted-foreground)]' : ''}"> ${item.text}</span>
+          </div>
+        </label>
+      `).join('');
+      const done = CHECKLIST_ITEMS.filter(i => saved[i.id]).length;
+      document.getElementById('checklist-progress').textContent = `${done} / ${CHECKLIST_ITEMS.length} done`;
+      document.querySelectorAll('#checklist-container input').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const next = JSON.parse(localStorage.getItem('king_family_tree_checklist_v2') || '{}');
+          next[cb.dataset.check] = cb.checked;
+          localStorage.setItem('king_family_tree_checklist_v2', JSON.stringify(next));
+          renderChecklist();
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+      });
+      ['canvas', 'connections', 'ledger', 'checklist'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('ledger-branch-filter').addEventListener('change', renderLedger);
+
+    // Init
+    selectPerson('1', false);
+    renderLedger();
+    renderChecklist();
+    requestAnimationFrame(() => focusOnNode('1', 0.8));
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("ft_theme") === "light") {
+      document.documentElement.classList.add("light");
+      themeBtn.textContent = "Dark";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isLight = document.documentElement.classList.toggle("light");
+      themeBtn.textContent = isLight ? "Dark" : "Light";
+      localStorage.setItem("ft_theme", isLight ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
